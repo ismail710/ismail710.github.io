@@ -1,0 +1,956 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Selected projects · Ismail Moussaoui</title>
+    <link rel="icon" href="./assets/ui/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./assets/fonts/fonts.css">
+    <link rel="stylesheet" href="./workspace.css">
+    <link rel="stylesheet" href="./projects.css">
+</head>
+<body class="gallery-page">
+    <header class="gallery-masthead">
+        <strong>Ismail Moussaoui</strong>
+        <span>Software &amp; AI engineer, Casablanca</span>
+        <a id="studio-link" href="./index.html" hidden>3D studio</a>
+        <a id="gallery-resume" target="_blank" rel="noopener">Résumé ↗</a>
+    </header>
+    <dialog id="project-dialog" class="project-dialog" aria-labelledby="project-panel-title">
+        <div class="panel-shell">
+            <header class="panel-header">
+                <h2 id="project-panel-title" tabindex="-1">Selected projects</h2>
+                <div class="panel-controls">
+                    <button id="project-panel-back" class="icon-button" type="button" hidden>Back to projects</button>
+                    <button id="project-panel-close" class="icon-button close-button" type="button" aria-label="Close projects">✕</button>
+                </div>
+            </header>
+            <div id="project-panel-body"></div>
+        </div>
+    </dialog>
+    <script>
+    (() => {
+        'use strict';
+        const evidence = name => './assets/projects/evidence/' + name + '.webp';
+
+const projects = [
+    {
+        // Added in the redesign: the Moroccan history project, its 3D diorama and its case study (./moroccan-history/).
+        id: 'qissat', topic: 'AI', appId: 'qissat', featured: true, title: 'Qissat lmaghreb',
+        caseStudy: './moroccan-history/index.html', caseStudyLabel: 'Open the interactive case study ↗',
+        category: 'Generative AI and retrieval', color: '#c1440e', icon: 'QL',
+        desc: 'Answers questions about Moroccan history in Darija, with its sources.',
+        tags: ['RAG', 'bge-m3', 'Qdrant', 'QLoRA', 'Ollama', 'FastAPI'],
+        notesLabel: 'Training and test scores',
+        summary: "I wanted to ask about Moroccan history in Darija and see where the answer came from. I paired 13 illustrated chapters with a local assistant that searches 55,535 passages of Darija Wikipedia and links each answer to its sources.",
+        features: [
+            'Retrieve Darija Wikipedia passages with bge-m3 and Qdrant, using the places, years and article titles named in the question.',
+            'Fine-tune Atlas-Chat-2B with QLoRA on a 4 GB GTX 1650: the overall score rose from 0.508 to 0.930 on 110 test questions.',
+            'Refuse when the passages do not hold the answer: correct refusals rose from 0.000 to 0.933, with no false refusals.',
+            'Stream answers from FastAPI over Server-Sent Events into a right-to-left Darija chat with source links.',
+            'Tell Moroccan history in 13 ink-painted parallax chapters, with generated music and a question-to-chapter matcher.'
+        ],
+        artwork: './moroccan-history/assets/demo/story-demo-thumbnail.webp', artworkLabel: 'Qissat lmaghreb story page',
+        video: './moroccan-history/assets/demo/story-demo.mp4', videoLabel: 'Demo of the story page',
+        videoPoster: './moroccan-history/assets/demo/story-demo-thumbnail.webp', videoFirst: true,
+        images: ['s00-opening', 's05-almohads', 's07-saadians', 's11-independence', 's13-heritage', 's06-chat']
+            .map(name => './moroccan-history/assets/screens/' + name + '.webp'),
+        galleryLabel: 'Screen', galleryAspect: '1440 / 900',
+        // One image per feature in the room reader: the chat with its sources, then the story site.
+        featureImages: ['s06-chat', null, null, null, 's13-heritage']
+            .map(name => name && './moroccan-history/assets/screens/' + name + '.webp'),
+        imageCaptions: [
+            'Opening scene: the Amazigh and Volubilis',
+            'Chapter 5, the Almohads: an ink route across the Maghreb',
+            'Chapter 7, the Saadians: from the Draa valley',
+            'Chapter 11, independence: the return of Mohammed V',
+            'Chapter 13, heritage: Jemaa el-Fna and the Koutoubia',
+            'The Darija assistant open over the story'
+        ],
+        repository: 'https://github.com/ismail710/qissat-lmaghreb', repositoryLabel: 'View the Qissat lmaghreb source',
+        sourceLinks: [{ label: 'Interactive case study with the 3D storybook', href: './moroccan-history/index.html' }],
+        mediaCredit: 'Screens captured from my local build of the story site, and my recorded demo.'
+    },
+    {
+        id: 'inbox', topic: 'Automation', appId: 'inbox', title: 'Outlook Email Classifier',
+        category: 'Workflow automation', color: '#71c7ba', icon: '@',
+        desc: 'Sorts incoming messages into Outlook folders by subject matter.',
+        tags: ['Power Automate', 'Microsoft Outlook', 'AI classification', 'JSON'],
+        notesLabel: 'From inbox to folder',
+        summary: "How do you separate job applications from support requests in a shared inbox? I built a Power Automate flow that reads each email, assigns an Outlook category and files it in the right folder.",
+        features: ['Trigger the flow when a message arrives in Outlook.', 'Parse the AI response as JSON and apply the corresponding Outlook category.', 'Look up the matching mail folder before routing the message.'],
+        artwork: './assets/projects/identity/email-icons.webp', artworkLabel: 'Email classification icons',
+        images: ['./assets/projects/email-classification/route.png'],
+        galleryLabel: 'Demo frame', galleryAspect: '1080 / 1320',
+        imageCaptions: ['The flow from a new Outlook message to category and folder selection'],
+        mediaCredit: 'Frames from my recorded Outlook walkthrough.',
+        sourceLinks: [{ label: 'View the original routing demo frame', href: './assets/projects/email-classification/route.png' }]
+    },
+    {
+        id: 'coderag', topic: 'AI', appId: 'coderag', title: 'CodeRAG',
+        category: 'Generative AI', color: '#a0baff', icon: '{}',
+        desc: 'Answers questions about a GitHub repository using its own code.',
+        tags: ['LangChain', 'ChromaDB', 'Hugging Face', 'Streamlit', 'LangSmith'],
+        notesLabel: 'Indexing and retrieval',
+        summary: "I built CodeRAG so I could ask “Where is this class used?” on a specific GitHub branch. Each answer includes the source snippets I need to check it.",
+        features: ['Split repository files into searchable passages and index their embeddings in ChromaDB.', 'Retrieve related code with LangChain and Hugging Face embeddings.', 'Use LangSmith to evaluate retrieval and answer quality.'],
+        repository: 'https://github.com/ismail710/CodeRAG-Engine', repositoryLabel: 'Explore the CodeRAG source'
+    },
+    {
+        id: 'financial', topic: 'Data', appId: 'showcase', title: 'Financial Dashboard',
+        category: 'Data and machine learning', color: '#80b4cf', icon: '↗',
+        desc: 'Stock analysis, interactive charts and forecasting.',
+        tags: ['Python', 'Streamlit', 'ARIMA', 'XGBoost', 'LSTM'],
+        videoPoster: evidence('returns'), videoFirst: true,
+        images: ['returns', 'performance', 'forecast'].map(evidence),
+        imageCaptions: ['Daily returns and price history', 'Comparing stock performance', 'LSTM price forecast'],
+        featureImages: [evidence('returns'), null, evidence('forecast')],
+        notesLabel: 'Comparing forecasts',
+        summary: "I built a Streamlit dashboard to compare stocks, look at daily returns and test forecasts. It lets me check how ARIMA, XGBoost and LSTM perform on the same price history.",
+        features: ['Inspect price history with candlesticks and support lines, then export the data as CSV.', 'Compare companies using financial ratios.', 'Evaluate ARIMA, XGBoost and LSTM forecasting models with cross-validation and performance visualizations.'],
+        video: './Stock/1751247399304.mp4', videoLabel: 'Stock analysis and forecasting in Streamlit',
+        repository: 'https://github.com/ismail710/Finance_Analysis_Forecast',
+        repositoryLabel: 'View source code',
+        sourceLinks: [{ label: 'Project documentation', href: 'https://github.com/ismail710/Finance_Analysis_Forecast#readme' }]
+    },
+    {
+        artwork: './assets/projects/identity/brilliant-emblem.png', artworkLabel: 'Enhanced project logo',
+        id: 'brilliant', topic: 'Software', appId: 'brilliant_minds', title: 'Brilliant Minds',
+        category: 'Education platform', color: '#f4aa9d', icon: 'B',
+        desc: 'A shared learning space for teachers and students.',
+        tags: ['Laravel', 'Angular', 'REST API'],
+        videoPoster: './brilliant/1.webp', videoFirst: true,
+        notesLabel: 'Inside the classroom',
+        summary: "Teachers can share a lesson, set a quiz and discuss an assignment with their class. I connected the Angular classroom to a Laravel API so teachers and students work from the same material.",
+        features: ['Laravel backend with a RESTful API and Angular frontend.', 'Manage classes, assignments, quizzes, discussions and shared files.', 'Explore the platform through its presentation and demonstration video.'],
+        images: Array.from({ length: 8 }, (_, i) => './brilliant/' + (i + 1) + '.webp'),
+        video: './brilliant_minds.mp4', videoLabel: 'Brilliant Minds presentation video',
+        document: './Brilliant%20minds.pdf', documentLabel: 'Open the original presentation'
+    },
+    {
+        id: 'workspace', topic: 'Software', appId: 'projects', title: '3D Portfolio',
+        category: 'Interactive web experience', color: '#a5b8a2', icon: '3D',
+        desc: 'The interactive workspace you are exploring now.',
+        tags: ['Three.js', 'WebGL', 'JavaScript'],
+        images: ['./assets/studio-layout.png'], imageCaptions: ['Studio floor plan'],
+        notesLabel: 'Things to try in the room',
+        summary: "I turned this room into a map of my work. The books open, the laptop runs a little desktop, and the objects on my desk tell the story of my internships.",
+        features: ['Open the laptop and explore the portfolio apps.', 'Click the cup or avatar to take a coffee break.', 'Orbit the room and return to a curated workspace view.'],
+        sourceLinks: [{ label: 'View the studio floor plan', href: './assets/studio-layout.png' }]
+    },
+    {
+        id: 'projecthub', topic: 'Automation', appId: 'projecthub', caseStudy: './assets/projects/case-studies/projecthub/index.html', title: 'ProjectHub',
+        category: 'Enterprise automation', color: '#36856a', icon: 'PH',
+        desc: 'Project portfolio management for OCP ManufacturiX.',
+        tags: ['Power Apps', 'Dataverse', 'Power Automate', 'AI'],
+        featureImages: [evidence('project-list'), null, evidence('project-form'), evidence('budget')],
+        notesLabel: 'From contract to report',
+        summary: "During my internship at OCP ManufacturiX, I built ProjectHub to track research projects from contract to reporting. Teams review data extracted from PDFs, follow milestones and generate project sheets from the same records.",
+        features: ['Power Apps Canvas interface backed by a governed Dataverse data model.', 'AI-assisted extraction of project information from PDF documents, with human review.', 'Technology Readiness Level tracking and research partnership follow-up.', 'Dashboards, Excel exports, PowerPoint project sheets and per-user access permissions.'],
+        images: ['./assets/projects/identity/projecthub-cover.webp', ...['portfolio-overview','project-list','project-form','budget'].map(evidence)],
+        imageCaptions: ['French final-year report cover', 'Portfolio overview', 'Project list in Power Apps', 'Project details and milestones', 'Budget reporting'],
+        artwork: './assets/projects/identity/ocp-logo-mark.png', artworkLabel: 'OCP',
+        document: './assets/documents/ProjectHub-Report.pdf', documentLabel: 'Read the ProjectHub report'
+    },
+    {
+        id: 'graphs', topic: 'AI', appId: 'graphs', caseStudy: './assets/projects/case-studies/graphs/index.html', title: 'Dynamic Graph Embeddings',
+        category: 'Graph machine learning', color: '#c4a2fa', icon: 'G',
+        desc: 'Temporal link prediction with beta-Random Walk.',
+        tags: ['Python', 'Temporal Graphs', 'NetworkX', 'Machine Learning'],
+        images: [evidence('graph-pipeline'), evidence('node-weights')],
+        imageCaptions: ['From timestamped contacts to predicted links', 'How the node weights evolved over time'],
+        featureImages: [evidence('graph-pipeline'), null, null, evidence('node-weights')],
+        notesLabel: 'How we predicted links',
+        summary: "Can yesterday’s contacts predict who will meet tomorrow? Our five-person team at ENSAM tested this on a high-school contact network, using β-Random Walk to follow the way relationships changed over time.",
+        features: ['Our five-person team split timestamped interactions into a sequence of network snapshots.', 'Adapt node weights and random-walk sampling across snapshots so the embeddings reflect how contacts change.', 'Predict links with cosine similarity and logistic regression.', 'Visualize weight convergence and changing node influence over time.'],
+        document: './assets/documents/Beta-Random-Walk-Report.pdf', documentLabel: 'Read the graph embeddings report',
+        repository: 'https://github.com/ilias363/beta-random-walk-link-prediction',
+        sourceLinks: [{ label: 'Team write-up on Achraf Chakir’s LinkedIn profile', href: 'https://fr.linkedin.com/in/achraf-chakir-40349b29a' }]
+    },
+    {
+        id: 'hamgenai', topic: 'AI', appId: 'hamgenai', caseStudy: './assets/projects/case-studies/hamgenai/index.html', title: 'HamGenAI',
+        category: 'Generative AI research', color: '#ef9ca8', icon: 'AI',
+        desc: 'Conditional generation of synthetic skin-lesion images.',
+        tags: ['PyTorch', 'cGAN', 'cVAE', 'HAM10000'],
+        notesLabel: 'Training and evaluation',
+        summary: "I trained two models to generate skin-lesion images by class. Using the HAM10000 dataset, I compared a conditional VAE with a conditional GAN that produces 64 × 64 pixel samples.",
+        features: ['Condition generation on lesion classes to explore dataset imbalance.', 'Implement convolutional encoders, decoders and adversarial training in PyTorch.', 'Alongside visual inspection, my project post describes comparing generated and reference images with FID and class-conditional FID.', 'Academic research exploring data scarcity and class imbalance in image synthesis.'],
+        document: './assets/documents/HamGenAI-Report.pdf', documentLabel: 'Read the HamGenAI report',
+        repository: 'https://github.com/ismail710/HamGenAI', repositoryLabel: 'View source code',
+        images: ['example_custom_labels.png', 'example_melanoma_images.png', 'example_random_images.png'].map(name => './assets/projects/hamgenai/' + name),
+        galleryLabel: 'Image', galleryAspect: '1',
+        imageCaptions: ['Synthetic samples conditioned on seven lesion classes', 'Class-conditioned synthetic melanoma samples', 'Synthetic samples with randomly selected classes'],
+        mediaCredit: 'Original generated samples from my HamGenAI repository.',
+        sourceLinks: [{ label: 'Original LinkedIn project post', href: 'https://fr.linkedin.com/posts/ismail-moussaoui-167a3120a_deeplearning-gan-vae-activity-7420151871245352960-8VXH' }]
+    },
+    {
+        id: 'automation', topic: 'Automation', appId: 'automation', title: 'AI Project Operations',
+        category: 'Workflow automation', color: '#f3aa86', icon: 'n8n',
+        desc: 'Three n8n workflows for prioritization, risk and planning.',
+        tags: ['n8n', 'Airtable', 'Gemini AI', 'Slack', 'Gmail'],
+        notesLabel: 'The three workflows',
+        summary: "I connected Airtable to three n8n workflows. One ranks tasks by urgency, one flags risks, and the third sends capacity plans and weekly progress reports to Slack and Gmail.",
+        features: ['Score task urgency, impact, deadlines and dependencies, then route Slack alerts.', 'Analyze task risk with Gemini, record assessments in Airtable and notify the team.', 'Produce planning scenarios and scheduled progress summaries for Slack and email.'],
+        artwork: './assets/projects/identity/n8n-planning.webp', artworkLabel: 'Scheduled planning workflow in n8n',
+        images: ['./assets/projects/identity/n8n-planning.webp', './assets/projects/automation/workflow-overview.svg'], galleryLabel: 'Workflow',
+        imageCaptions: ['Monthly capacity planning and weekly progress reporting in n8n', 'Task prioritization, AI risk assessment and scheduled planning'],
+        mediaCredit: 'Original workflow screenshot and architecture diagram.',
+        repository: 'https://github.com/ismail710/AI-powered-Project-Management-system-with-n8n', repositoryLabel: 'View workflow files',
+        sourceLinks: [{ label: 'Workflow documentation', href: 'https://github.com/ismail710/AI-powered-Project-Management-system-with-n8n#readme' }]
+    },
+    {
+        id: 'quant', topic: 'Data', appId: 'quant', title: 'Coca-Cola Market Analysis',
+        results: {
+            title: 'Log returns and normality tests',
+            columns: ['Statistic', 'Value', 'p-value'],
+            rows: [['Mean', '0.00042', '0.312'], ['Variance', '0.00018', '—'], ['Skewness', '−0.39', '0.008'], ['Excess kurtosis', '2.83', '<0.001'], ['Jarque–Bera', '187.52', '<0.001']]
+        },
+        category: 'Quantitative finance', color: '#81bbeb', icon: 'R',
+        desc: 'An R study of stock returns, volatility and risk.',
+        tags: ['R', 'R Markdown', 'GARCH', 'Time Series'],
+        notesLabel: 'Volatility and risk estimates',
+        summary: "I studied Coca-Cola’s daily stock returns from 2022 to 2025. The returns were skewed to the left and had heavier tails than a normal distribution. I compared empirical risk estimates with a Student-t model.",
+        features: ['Daily log returns show negative skew (−0.39) and excess kurtosis (2.83). The report compares the empirical distribution with a normal curve.', 'Compare empirical and Student-t risk estimates. The report gives a daily 5% VaR of −1.55% and expected shortfall of −2.29%.', 'Fit ARMA and GARCH models, inspect residuals, forecast volatility and simulate paths.'],
+        repository: 'https://github.com/ismail710/CocaCola_Market_Analysis', repositoryLabel: 'View R Markdown source',
+        sourceLinks: [{ label: 'Analysis notebook', href: 'https://github.com/ismail710/CocaCola_Market_Analysis/blob/main/CocaColaMarketAnalysis.Rmd' }]
+    },
+    {
+        id: 'tableau', topic: 'Data', appId: 'tableau', title: 'Sales & Customer Dashboard',
+        category: 'Business intelligence', color: '#81c9b5', icon: 'BI',
+        artwork: './assets/projects/identity/sales.webp', artworkLabel: 'Sales Dashboard 2020',
+        images: ['./assets/projects/identity/sales.webp', './assets/projects/identity/customers.webp'], galleryLabel: 'Dashboard', imageCaptions: ['Sales, profit and quantity in 2020', 'Customer distribution, top customers and filters'],
+        desc: 'Interactive sales and customer analytics in Tableau.',
+        tags: ['Tableau', 'Data Visualization', 'Business Intelligence'],
+        notesLabel: 'Reading the dashboards',
+        summary: 'I built this Tableau workbook to explore a 2020 sales dataset with $484K in revenue and $50K in profit. The dashboard lets a reader drill down from those totals to sales trends and customer distributions.',
+        features: ['Explore the dashboard with drill-downs and a custom side-filter menu.', 'Compare trends with sparklines and bullet charts.', 'Inspect customer distribution histograms.'],
+        sourceLinks: [{ label: 'Tableau update on my LinkedIn profile', href: 'https://ma.linkedin.com/in/ismail-moussaoui-167a3120a' }]
+    },
+    {
+        artwork: './assets/projects/identity/atlaskick-mark.png', artworkLabel: 'Enhanced project logo',
+        id: 'atlaskick', topic: 'Software', appId: 'atlaskick', title: 'AtlasKick',
+        category: 'Football and Web3', color: '#c1272d', icon: 'AK',
+        desc: 'A Moroccan football marketplace, captured in a live demo.',
+        tags: ['Next.js', 'TypeScript', 'Three.js', 'Spring Boot', 'Solidity'],
+        notesLabel: 'Stadium, shop and tickets',
+        summary: "I built a marketplace for Moroccan football fans. From a 3D stadium, visitors can browse club gear, pick a match ticket or connect a wallet to see their digital collectibles.",
+        features: ['Interactive stadium presentation and football merchandise catalog.', 'Match ticket listings with booking actions.', 'Digital collectibles, wallet connection and an owned-NFT collection.'],
+        video: './assets/projects/atlaskick/atlaskick-demo.mp4', videoLabel: 'Full demo (3:09)',
+        videoPoster: './assets/projects/atlaskick/stadium.jpg', videoFirst: true,
+        images: ['stadium', 'store', 'tickets', 'collectibles'].map(name => './assets/projects/atlaskick/' + name + '.jpg'),
+        galleryLabel: 'Frame',
+        imageCaptions: ['Stadium landing page · 0:12', 'Football merchandise store · 1:02', 'Match ticket listings · 1:27', 'NFT collectibles · 2:46'],
+        mediaCredit: 'Actual frames from my AtlasKick demo video.'
+    }
+];
+
+for (const project of projects.filter(project => !project.artwork)) {
+    project.artwork = './assets/projects/illustrations/' + project.id + '.webp';
+}
+
+const projectColors = new Map(projects.map(project => [project.id, project.color]));
+function projectColor(id) { return projectColors.get(id); }
+
+function projectCardAt(win, x, y) {
+    if (x < win.x + 25 || x > win.x + win.w - 25 || y < win.y + 30 || y > win.y + win.h) return null;
+    const relativeY = y - (win.y + 110 - (win.scrollY || 0));
+    const index = Math.floor(relativeY / 115);
+    return relativeY >= 0 && relativeY % 115 <= 100 ? projects[index] || null : null;
+}
+
+const profile = {
+    name: 'Ismail Moussaoui',
+    title: 'Software & AI Engineer',
+    location: 'Casablanca, Morocco',
+    phone: '+212718489687',
+    strengths: ['Teamwork', 'Communication', 'Adaptability', 'Technological curiosity', 'Critical thinking', 'Problem solving'],
+    email: 'moussaouiismail26@gmail.com',
+    linkedin: 'https://www.linkedin.com/in/ismail-moussaoui-167a3120a',
+    portrait: './assets/profile/ismail-moussaoui.webp',
+    resume: './assets/documents/Ismail-Moussaoui-Resume.pdf',
+    resumePreview: './assets/documents/official-resume-page.webp',
+    summary: 'I’m a software and AI engineer in Casablanca. At OCP ManufacturiX, I built an app that turns contract PDFs into project records. At XAI-TECH, I worked on tools for running language models locally. My own projects include CodeRAG, a search assistant for GitHub repositories, and a Power Automate workflow that sorts incoming email.',
+    experience: [
+        { role: 'Software Engineering Intern', id: 'ocp', logo: './assets/projects/identity/ocp-logo-mark.png', cover: './assets/projects/identity/projecthub-cover.webp', project: 'ProjectHub', company: 'OCP ManufacturiX', location: 'El Jadida', dates: 'Mar–Jun 2026', description: 'Designed a Power Platform application for project tracking, deliverables, KPIs and reporting. Built an AI-assisted Power Automate workflow to extract document information into Dataverse.' },
+        { role: 'AI / Software Engineering Intern', id: 'xai', project: 'Local model monitoring', company: 'XAI-TECH', location: 'Casablanca', dates: 'Aug-Sep 2025', description: 'Helped host open-source language models locally with Ollama. Worked on a Django API gateway and a Next.js dashboard to monitor model usage and GPU memory.' },
+        { role: 'Full-Stack Development Intern', id: 'green', logo: './assets/projects/identity/green-logo-mark.png', cover: './assets/projects/identity/green-cover.webp', project: 'Integrated collaboration platform', company: 'GreenGenius Energy', dates: 'Jul-Aug 2025', description: 'Built a collaboration platform with React, TypeScript and ASP.NET Core. Integrated video calls with Agora and WebRTC, and implemented sign-in and session management with OAuth 2.0 and Google Identity.' }
+    ],
+    education: [
+        'Engineering Degree · Computer Engineering & Artificial Intelligence — ENSAM Casablanca, 2023–2026',
+        'Preparatory Cycle — ENSAM Casablanca, 2021–2023',
+        'Baccalaureate · Mathematical Sciences A, French Option — Groupe Scolaire Berrada, 2020–2021'
+    ],
+    skills: {
+        'AI & data science': ['Python', 'Scikit-learn', 'PyTorch', 'Keras', 'R', 'Statistics', 'PACE', 'Machine Learning', 'Deep Learning', 'LLMs'],
+        'Language models & retrieval': ['Ollama', 'LangChain', 'Hugging Face embeddings', 'ChromaDB', 'LangSmith'],
+        'Automation & business apps': ['Power Apps', 'Power Automate', 'AI Builder', 'SharePoint', 'Dataverse', 'Power BI', 'n8n', 'Entra ID', 'Copilot Studio'],
+        'Data & analytics': ['SQL', 'PostgreSQL', 'OracleDB', 'MySQL', 'PySpark', 'Tableau', 'Seaborn', 'Streamlit'],
+        'Software engineering': ['Java', 'Spring Boot', 'Angular', 'JavaScript', 'TypeScript', 'React', 'Laravel', 'Next.js', 'Three.js', 'ASP.NET Core', 'Django', 'REST APIs', 'WebRTC', 'Docker']
+    },
+    certifications: [
+        { title: 'Google Advanced Data Analytics', issuer: 'Google / Coursera', date: 'October 18, 2025', type: 'Professional certificate', document: 'Google_Data_Analytics', previewRatio: 812/1050, verification: 'https://coursera.org/verify/professional-cert/RPVSRBGTIMM3' },
+        { title: 'Data Scientist', issuer: 'DataCamp', date: 'June 30, 2025', type: 'Professional certification', document: 'Data_Science_Python', previewRatio: 604/1050 },
+        { title: 'BCG X Data Science Job Simulation', issuer: 'Forage', date: 'June 24, 2025', type: 'Certificate of completion', document: 'BCGX_Data_Science_certificate', previewRatio: 742/1050 },
+        { title: 'Machine Learning with Tree-Based Models in Python', issuer: 'DataCamp', date: 'April 26, 2025', type: 'Course certificate', document: 'Mahine_Learning', previewRatio: 606/1050 },
+        { title: 'Data Analyst', issuer: 'DataCamp', date: 'April 25, 2025', type: 'Professional certification', document: 'Data_Analyst_Python', previewRatio: 604/1050 },
+        { title: 'Programming Essentials in Python', issuer: 'Cisco Networking Academy' },
+        { title: 'Data Analyst with Python', issuer: 'DataCamp', date: '2025' },
+        { title: 'Data Scientist with R', issuer: 'DataCamp', date: '2025' }
+    ],
+    languages: ['French (B2)', 'English (B2)', 'Arabic (C2)']
+};
+
+
+
+function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+}
+
+const paths = {
+    back: 'M20 12H4m7-7-7 7 7 7',
+    next: 'M4 12h16m-7-7 7 7-7 7',
+    open: 'M5 19 19 5M6 5h13v13',
+    close: 'M5 5l14 14M19 5 5 19',
+    pin: 'M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
+    zoom: 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6M7 10h6m-3-3v6'
+};
+function icon(name) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('class', 'work-icon');
+    svg.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS(svg.namespaceURI, 'path');
+    path.setAttribute('d', paths[name]);
+    svg.append(path);
+    return svg;
+}
+
+function button(className, label, action, symbol) {
+    const node = element('button', className, symbol ? '' : label);
+    node.type = 'button';
+    if (symbol) {
+        node.append(icon(symbol));
+        node.setAttribute('aria-label', label);
+        node.title = label;
+    }
+    node.addEventListener('click', action);
+    return node;
+}
+
+const number = index => String(index).padStart(2, '0');
+
+function previewSource(project) {
+    if (project.id === 'quant') return './assets/projects/illustrations/quant.3d.webp';
+    if (project.id === 'inbox') return project.artwork;
+    if (project.id === 'projecthub') return project.images[1];
+    return project.videoPoster || project.images?.[0] || project.artwork;
+}
+
+function report(results) {
+    const table = element('table', 'work-results');
+    table.createCaption().textContent = results.title;
+    const headings = table.createTHead().insertRow();
+    for (const text of results.columns) {
+        const th = element('th', '', text);
+        th.scope = 'col';
+        headings.append(th);
+    }
+    const rows = table.createTBody();
+    for (const [name, ...values] of results.rows) {
+        const row = rows.insertRow();
+        const th = element('th', '', name);
+        th.scope = 'row';
+        row.append(th);
+        for (const value of values) row.insertCell().textContent = value;
+    }
+    return table;
+}
+
+// Use real functions in this build for an illustrative retrieval example.
+// No request to a model, repository or third-party service is needed.
+function codeExample() {
+    const demo = element('section', 'work-code');
+    const choices = element('div', 'work-questions');
+    const code = element('code');
+    const pre = element('pre');
+    pre.append(code);
+    const answer = element('p');
+    answer.setAttribute('aria-live', 'polite');
+    const examples = [
+        ['Which project did I click?', projectCardAt, 'The laptop offsets the pointer by the window’s scroll position. Each project gets 115 pixels, including a 15-pixel gap. A click in that gap returns null.'],
+        ['Where does its color come from?', projectColor, 'Each project has a color in projects.js. The room looks it up by project ID to highlight the matching object.']
+    ];
+    function select(i) {
+        for (const [j, node] of Array.from(choices.children).entries()) {
+            node.setAttribute('aria-pressed', String(i === j));
+        }
+        const [, snippet, explanation] = examples[i];
+        code.textContent = snippet.toString();
+        answer.textContent = explanation;
+    }
+    examples.forEach(([question], i) => choices.append(button('', question, () => select(i))));
+    demo.append(element('span', '', 'Example questions about this portfolio'), choices,
+        element('small', '', 'projects.js'), pre, answer);
+    select(0);
+    return demo;
+}
+
+function slidesFor(project) {
+    if (project.results) return [{ create: () => report(project.results), caption: 'Coca-Cola daily returns, 2022–2025' }];
+    if (project.id === 'coderag') return [{ create: codeExample, caption: 'Illustrative retrieval example using the code of this site' }];
+    const slides = (project.images || []).map((src, index) => ({
+        src, caption: project.imageCaptions?.[index] || project.title + ' · Slide ' + (index + 1)
+    }));
+    // The report cover is the physical object's front page. Lead with the app here.
+    if (project.id === 'projecthub') slides.push(slides.shift());
+    if (project.video) {
+        const video = { video: project.video, poster: project.videoPoster, caption: project.videoLabel };
+        if (project.videoFirst) slides.unshift(video);
+        else slides.push(video);
+    }
+    if (!slides.length) slides.push({ src: project.artwork, caption: project.artworkLabel || 'Concept illustration' });
+    return slides;
+}
+
+// Keep the gallery on the current slide while visitors inspect small labels and charts.
+function inspectImage(figure, slide) {
+    const viewer = element('dialog', 'work-inspect');
+    viewer.setAttribute('aria-label', slide.caption);
+    const bar = element('div', 'work-inspect-bar');
+    const pane = element('div', 'work-inspect-pane');
+    const photo = element('img');
+    photo.src = slide.src;
+    photo.alt = slide.caption;
+    const original = element('a', '', 'Original');
+    original.href = slide.src;
+    original.target = '_blank';
+    original.rel = 'noopener';
+    original.append(icon('open'));
+    const zoom = button('', 'Zoom in', () => toggle());
+    const close = button('work-step', 'Close image', () => viewer.close(), 'close');
+    function toggle(event) {
+        const rect = photo.getBoundingClientRect();
+        const x = event ? (event.clientX - rect.left) / rect.width : .5;
+        const y = event ? (event.clientY - rect.top) / rect.height : .5;
+        const enlarged = pane.classList.toggle('is-zoomed');
+        zoom.textContent = enlarged ? 'Fit image' : 'Zoom in';
+        if (enlarged) {
+            pane.scrollLeft = x * photo.width - pane.clientWidth / 2;
+            pane.scrollTop = y * photo.height - pane.clientHeight / 2;
+        }
+    }
+    photo.addEventListener('click', toggle);
+    viewer.addEventListener('close', () => viewer.remove(), {once:true});
+    viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
+    bar.append(element('span', '', slide.caption), original, zoom, close);
+    pane.append(photo);
+    viewer.append(bar, pane);
+    figure.append(viewer);
+    viewer.showModal();
+    close.focus();
+}
+
+function createGallery(project) {
+    const slides = slidesFor(project);
+    const figure = element('figure', 'work-gallery');
+    figure.dataset.projectId = project.id;
+    const stage = element('div', 'work-stage');
+    const footer = element('figcaption');
+    const caption = element('span', 'work-caption');
+    caption.setAttribute('aria-live', 'polite');
+    footer.append(caption);
+    const count = element('span', 'work-count');
+    const strip = element('div', 'work-strip');
+    figure.append(stage, footer);
+    let index = 0;
+    function show(step) {
+        stage.querySelector('video')?.pause();
+        index = (index + step + slides.length) % slides.length;
+        const slide = slides[index];
+        Array.from(strip.children).forEach((thumbnail, i) => {
+            thumbnail.setAttribute('aria-pressed', String(i === index));
+        });
+        stage.replaceChildren();
+        if (slide.create) {
+            stage.append(slide.create());
+        } else if (slide.video) {
+            const video = element('video');
+            video.controls = true;
+            video.playsInline = true;
+            video.preload = 'none';
+            video.setAttribute('aria-label', slide.caption);
+            if (slide.poster) video.poster = slide.poster;
+            video.src = slide.video;
+            stage.append(video);
+        } else {
+            const full = button('work-shot', '', () => inspectImage(figure, slide));
+            full.setAttribute('aria-label', 'Enlarge ' + slide.caption);
+            const image = element('img');
+            image.src = slide.src;
+            image.alt = slide.caption;
+            image.decoding = 'async';
+            full.append(image, icon('zoom'));
+            stage.append(full);
+        }
+        count.textContent = number(index + 1) + ' / ' + number(slides.length);
+        caption.textContent = slide.caption;
+    }
+    if (slides.length > 1) {
+        for (const [i, slide] of slides.entries()) {
+            const thumbnail = button('', '', () => { if (i !== index) show(i - index); });
+            thumbnail.setAttribute('aria-label', 'Show ' + slide.caption);
+            thumbnail.title = slide.caption;
+            const image = element('img');
+            image.alt = '';
+            image.loading = 'lazy';
+            image.src = slide.poster || slide.src;
+            thumbnail.append(image);
+            if (slide.video) thumbnail.className = 'work-demo';
+            strip.append(thumbnail);
+        }
+        figure.append(strip);
+        figure.tabIndex = 0;
+        figure.setAttribute('aria-label', 'Gallery for ' + project.title + '. Use the left and right arrows to browse.');
+        footer.append(button('work-step', 'Previous slide', () => show(-1), 'back'), count,
+            button('work-step', 'Next slide', () => show(1), 'next'));
+        figure.addEventListener('keydown', event => {
+            if (event.target.tagName === 'VIDEO' || event.target.closest('.work-inspect') || event.altKey || event.metaKey || event.ctrlKey) return;
+            if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+            event.preventDefault();
+            show(event.key === 'ArrowLeft' ? -1 : 1);
+        });
+        let start;
+        stage.addEventListener('touchstart', event => {
+            start = event.touches.length === 1 ? event.touches[0] : null;
+        }, {passive:true});
+        stage.addEventListener('touchend', event => {
+            if (!start) return;
+            const dx = event.changedTouches[0].clientX - start.clientX;
+            const dy = event.changedTouches[0].clientY - start.clientY;
+            start = null;
+            if (Math.abs(dx) > 48 && Math.abs(dx) > 1.6 * Math.abs(dy)) {
+                if (event.cancelable) event.preventDefault();
+                show(dx < 0 ? 1 : -1);
+            }
+        }, {passive:false});
+    }
+    show(0);
+    return figure;
+}
+
+
+
+
+
+function createProjectPanel({ onLaptop } = {}) {
+    const dialog = document.getElementById('project-dialog');
+    const body = document.getElementById('project-panel-body');
+    const title = document.getElementById('project-panel-title');
+    const back = document.getElementById('project-panel-back');
+    const close = document.getElementById('project-panel-close');
+    let ready = false;
+    let backToExperience = false;
+    let backToCertificates = false;
+    let backToSkills = false;
+    let returnFocus = null;
+    let filter = 'All';
+    let selectedId;
+    let listScroll = 0;
+    let roomObjects = new Map();
+    let focusRoom;
+    const controls = close.parentElement;
+    const header = controls.parentElement;
+    close.replaceChildren(icon('close'));
+
+    function pauseMedia() {
+        body.querySelectorAll('video').forEach(video => video.pause());
+    }
+    function clear() {
+        if (title.parentElement !== header) header.prepend(title);
+        delete dialog.dataset.view;
+        controls.querySelector('.work-pager')?.remove();
+        back.textContent = 'Back to projects';
+        backToExperience = backToCertificates = backToSkills = false;
+        dialog.classList.remove('certificate-dialog');
+        pauseMedia();
+        body.replaceChildren();
+        body.style.removeProperty('--project-color');
+        body.scrollTop = 0;
+    }
+    function open() {
+        if (!dialog.open) {
+            returnFocus = document.activeElement;
+            dialog.showModal();
+            body.scrollTop = 0;
+        }
+        title.focus({preventScroll:true});
+    }
+    function hide() { pauseMedia(); dialog.close(); }
+
+    const filtered = () => projects.filter(project => filter === 'All' || project.topic === filter);
+
+    function showList(restore = false) {
+        clear();
+        if (!restore) {
+            filter = 'All';
+            selectedId = projects[0].id;
+            listScroll = 0;
+        }
+        dialog.dataset.view = 'index';
+        title.textContent = 'Selected projects';
+        back.hidden = true;
+        const topics = element('div', 'work-topics');
+        topics.setAttribute('role', 'group');
+        topics.setAttribute('aria-label', 'Filter projects');
+        const total = element('span', 'work-total');
+        total.setAttribute('aria-live', 'polite');
+        const layout = element('div', 'work-index');
+        const list = element('ol', 'work-list');
+        const preview = button('work-preview', '', () => showProject(selectedId));
+        const photo = element('img');
+        photo.alt = '';
+        const label = element('span', 'work-label');
+        const name = element('strong');
+        const description = element('span', 'work-description');
+        const read = element('span', 'work-read', 'View project');
+        read.append(icon('next'));
+        preview.append(photo, label, name, description, read);
+        let active;
+        function select(row, project) {
+            if (active === row) return;
+            active?.classList.remove('is-active');
+            active = row;
+            row.classList.add('is-active');
+            selectedId = project.id;
+            preview.dataset.projectPreview = selectedId;
+            preview.setAttribute('aria-label', 'View ' + project.title);
+            photo.src = previewSource(project);
+            label.textContent = project.category;
+            name.textContent = project.title;
+            description.textContent = project.desc;
+        }
+        function drawList() {
+            const entries = filtered();
+            if (!entries.some(project => project.id === selectedId)) selectedId = entries[0].id;
+            for (const node of topics.querySelectorAll('button')) {
+                node.setAttribute('aria-pressed', String(node.textContent === filter));
+            }
+            total.textContent = entries.length + ' projects';
+            list.replaceChildren();
+            entries.forEach((project, i) => {
+                const row = button('work-row', '', () => showProject(project.id));
+                row.dataset.project = project.id;
+                row.setAttribute('aria-label', project.title + ', ' + project.topic);
+                const thumbnail = element('img');
+                thumbnail.loading = 'lazy';
+                thumbnail.alt = '';
+                thumbnail.src = previewSource(project);
+                row.append(element('span', 'work-number', number(i + 1)), thumbnail,
+                    element('span', 'work-name', project.title), element('span', 'work-topic', project.topic), icon('next'));
+                row.addEventListener('pointerenter', event => {
+                    if (event.pointerType !== 'touch') select(row, project);
+                });
+                row.addEventListener('focus', () => select(row, project));
+                const item = element('li');
+                item.append(row);
+                list.append(item);
+                if (project.id === selectedId) select(row, project);
+            });
+        }
+
+        for (const topic of ['All', 'AI', 'Data', 'Software', 'Automation']) {
+            topics.append(button('', topic, () => {
+                filter = topic;
+                body.scrollTop = 0;
+                drawList();
+            }));
+        }
+        topics.append(total);
+        layout.append(preview, list);
+        body.append(topics, layout);
+        drawList();
+        open();
+        if (restore && active) {
+            body.scrollTop = listScroll;
+            active.focus({preventScroll:true});
+            active.scrollIntoView({block:'nearest'});
+        }
+    }
+
+    function showProject(id) {
+        const project = projects.find(item => item.id === id);
+        if (!project) return;
+        if (dialog.open && dialog.dataset.view === 'index') listScroll = body.scrollTop;
+        if (!dialog.open || !dialog.dataset.view || (filter !== 'All' && filter !== project.topic)) {
+            filter = 'All';
+            listScroll = 0;
+        }
+        selectedId = id;
+        const entries = filtered();
+        const index = entries.indexOf(project);
+        clear();
+        dialog.dataset.view = 'project';
+        title.textContent = project.title;
+        back.hidden = false;
+        back.replaceChildren(icon('back'), 'Projects');
+        const pager = element('nav', 'work-pager');
+        pager.setAttribute('aria-label', 'Browse projects');
+        const move = step => {
+            const next = entries[(index + step + entries.length) % entries.length];
+            showProject(next.id);
+            controls.querySelector(step > 0 ? '.work-next' : '.work-previous').focus({preventScroll:true});
+        };
+        const position = element('span', 'work-count', number(index + 1) + ' / ' + number(entries.length));
+        const previous = button('work-step work-previous', 'Previous project', () => move(-1), 'back');
+        const next = button('work-step work-next', 'Next project', () => move(1), 'next');
+        pager.append(previous, position, next);
+        controls.insertBefore(pager, close);
+
+        const sheet = element('article', 'work-sheet');
+        const intro = element('header', 'work-heading');
+        intro.append(element('span', 'work-label', project.category), title);
+        const description = element('div', 'work-copy');
+        description.append(element('p', 'work-summary', project.summary));
+        const tools = element('p', 'work-tools', project.tags.join('  ·  '));
+        description.append(tools);
+
+        const links = element('div', 'work-links');
+        function external(href, label) {
+            if (!href) return;
+            const link = element('a', '', label);
+            link.href = href;
+            link.target = '_blank';
+            link.rel = 'noopener';
+            link.append(icon('open'));
+            links.append(link);
+        }
+        // The interactive story loads ES modules over HTTP. Its demo and stills
+        // are available in the gallery even when opened directly from disk.
+        if (!project.caseStudyLabel || document.location.protocol !== 'file:') {
+            external(project.caseStudy, project.caseStudyLabel ? 'Interactive case study' : 'Read case study');
+        }
+        external(project.repository, 'GitHub');
+        external(project.document, project.id === 'brilliant' ? 'Presentation PDF' : 'Report PDF');
+        for (const {href, label} of project.sourceLinks || []) {
+            if (href === project.caseStudy || project.images?.includes(href)) continue;
+            external(href, href.includes('linkedin.com') ? (href.includes('/posts/') ? 'LinkedIn post' : 'LinkedIn profile') : label);
+        }
+        if (links.childElementCount) description.append(links);
+
+        const notes = element('details', 'work-notes');
+        const list = element('ul');
+        project.features.forEach(feature => list.append(element('li', '', feature)));
+        notes.append(element('summary', '', project.notesLabel || 'How it works'), list);
+        if (project.mediaCredit) notes.append(element('p', '', project.mediaCredit));
+        description.append(notes);
+
+        const actions = element('div', 'work-actions');
+        const locate = button('work-locate', 'Find in room', () => {
+            const object = roomObjects.get(id);
+            if (!object) return;
+            returnFocus = null;
+            hide();
+            focusRoom(object);
+        });
+        locate.prepend(icon('pin'));
+        locate.dataset.locate = id;
+        locate.hidden = !roomObjects.has(id);
+        if (onLaptop) {
+            const laptop = button('', ready ? 'Open on laptop' : 'Laptop loading…', () => {
+                returnFocus = null;
+                hide();
+                onLaptop(project.appId);
+            });
+            laptop.disabled = !ready;
+            laptop.dataset.action = 'laptop';
+            actions.append(locate, laptop);
+            if (id === 'projecthub') actions.append(button('', 'My role at OCP', () => showExperience('ocp')));
+            description.append(actions);
+        }
+        sheet.append(intro, createGallery(project), description);
+        body.append(sheet);
+        open();
+    }
+    function connectRoom(objects, focus) {
+        roomObjects = new Map(objects.map(object => [object.userData.action, object]));
+        focusRoom = focus;
+        const locate = body.querySelector('[data-locate]');
+        if (locate) locate.hidden = !roomObjects.has(locate.dataset.locate);
+    }
+    function showSkills() {
+        clear();title.textContent='Skills & technologies';back.hidden=false;
+        body.append(element('p','panel-intro','Skills from my résumé, with projects where I apply them.'));
+        const examples = { 'AI & data science':['hamgenai','graphs'], 'Language models & retrieval':['qissat','coderag'], 'Automation & business apps':['inbox','projecthub','automation'], 'Data & analytics':['financial','tableau','quant'], 'Software engineering':['brilliant','atlaskick','workspace'] };
+        for(const [category,skills] of Object.entries(profile.skills)) {
+            const section = element('section','skill-group');
+            section.append(element('h3','',category), element('p','',skills.join(' · ')));
+            for (const id of examples[category] || []) {
+                const project = projects.find(item => item.id === id);
+                const link = button('', project.title, () => {
+                    showProject(id);
+                    backToSkills = true;
+                    back.replaceChildren(icon('back'), 'Skills');
+                });
+                link.append(icon('next'));
+                section.append(link);
+            }
+            body.append(section);
+        }
+        open();title.focus();
+    }
+    function showCertifications(documentId) {
+        clear();title.textContent='Certifications';back.hidden=false;
+        dialog.classList.add('certificate-dialog');
+        const documents=profile.certifications.filter(certificate=>certificate.document);
+        const selected=documents.find(certificate=>certificate.document===documentId);
+        if(selected){
+            title.textContent=selected.title;
+            backToCertificates=true;back.textContent='All certificates';
+            body.append(element('p','panel-intro','Original certificate document. Open the PDF to view it at full size.'));
+        }else{
+            body.append(element('p','panel-intro',`${documents.length} original certificates in data science, analytics and machine learning. Select any certificate to view the original PDF.`));
+        }
+        const gallery=element('div','certificate-gallery');
+        for (const certificate of selected?[selected]:documents) {
+            const card=element('article','certificate-card');
+            const base='./assets/certificates/'+certificate.document;
+            const preview=element('a','certificate-preview');
+            preview.href=base+'.pdf';preview.target='_blank';preview.rel='noopener';
+            preview.setAttribute('aria-label','Open '+certificate.title+' certificate PDF');
+            const image=element('img');image.src=base+'.webp';image.alt=certificate.title+' — original certificate';image.loading='lazy';image.decoding='async';
+            preview.append(image);
+            const details=element('div','certificate-details');
+            details.append(element('span','certificate-issuer',certificate.issuer+' · '+certificate.type),element('h3','certificate-title',certificate.title),element('p','certificate-date',certificate.date));
+            const actions=element('div','certificate-actions');
+            const pdf=element('a','primary-button','Open PDF');pdf.href=base+'.pdf';pdf.target='_blank';pdf.rel='noopener';actions.append(pdf);
+            if (certificate.verification) {
+                const verify=element('a','secondary-button','Verify credential');verify.href=certificate.verification;verify.target='_blank';verify.rel='noopener';actions.append(verify);
+            }
+            details.append(actions);card.append(preview,details);gallery.append(card);
+        }
+        body.append(gallery);
+        if(selected){
+            const browse=element('button','secondary-button certificate-browse','View all certificates');
+            browse.type='button';browse.addEventListener('click',()=>showCertifications());body.append(browse);
+            open();title.focus();return;
+        }
+        body.append(element('h3','','Additional training listed on my resume'));
+        const list=element('ul','project-features');
+        for(const certificate of profile.certifications.filter(c=>!c.document))list.append(element('li','',`${certificate.title} — ${certificate.issuer}${certificate.date?' ('+certificate.date+')':''}`));
+        body.append(list);
+        const link=element('a','primary-button','Open official resume');
+        link.href=profile.resume;link.target='_blank';link.rel='noopener';
+        body.append(link);open();title.focus();
+    }
+    function experienceTable() {
+        const table = element('table', 'experience-table');
+        table.setAttribute('aria-label', 'Professional experience');
+        const head = table.createTHead().insertRow();
+        for (const label of ['Employer', 'Role and dates', 'Project']) {
+            const heading = element('th', '', label);
+            heading.scope = 'col';
+            head.append(heading);
+        }
+        const rows = table.createTBody();
+        for (const job of profile.experience) {
+            const row = rows.insertRow();
+            const employer = row.insertCell();
+            if (job.logo) {
+                const logo = element('img'); logo.src = job.logo; logo.alt = '';
+                employer.append(logo);
+            }
+            employer.append(element('strong', '', job.company));
+            const role = row.insertCell();
+            role.append(element('strong', '', job.role), element('small','', [job.dates, job.location].filter(Boolean).join(', ')));
+            const link = element('button','experience-link',job.project);
+            link.type = 'button';
+            link.addEventListener('click', () => showExperience(job.id));
+            row.insertCell().append(link, element('p', '', job.description));
+        }
+        return table;
+    }
+    function showExperience(id) {
+        clear();
+        back.hidden = false;
+        const job = profile.experience.find(item => item.id === id);
+        if (!job) {
+            title.textContent = 'Professional experience';
+            body.append(experienceTable());
+        } else {
+            backToExperience = true; back.textContent='All experience';
+            title.textContent = job.project;
+            body.append(element('p','project-category',job.company), element('h3','',job.role),
+                element('p','',job.dates), element('p','project-summary',job.description));
+            if (job.cover) {
+                const link = element('a', 'experience-cover'); link.href = job.cover; link.target = '_blank'; link.rel = 'noopener';
+                const image = element('img'); image.src=job.cover; image.alt=job.project+' report cover, open full size';
+                link.append(image); body.append(link);
+            }
+            if (job.id === 'ocp') {
+                const link = element('button','primary-button','Explore ProjectHub');
+                link.onclick = () => { showProject('projecthub'); backToExperience = true; back.textContent='All experience'; };
+                body.append(link);
+            }
+        }
+        open(); title.focus();
+    }
+    function showProfile() {
+        clear(); title.textContent = profile.name; back.hidden = false;
+        const photo = element('img', 'profile-photo'); photo.src = profile.portrait; photo.alt = profile.name;
+        body.append(photo, element('p', 'project-category', profile.title + ' · ' + profile.location), element('p', 'project-summary', profile.summary));
+        const actions = element('div', 'project-actions');
+        for (const [label, href] of [['Read my résumé ↗', profile.resume], ['Email me', 'mailto:' + profile.email], ['Call me', 'tel:' + profile.phone], ['LinkedIn ↗', profile.linkedin]]) {
+            const link = element('a', 'secondary-button', label); link.href = href; link.target = '_blank'; link.rel = 'noopener'; actions.append(link);
+        }
+        body.append(actions, element('h3', '', 'Experience'));
+        body.append(experienceTable());
+        for (const [heading, values] of [['Education', profile.education], ...Object.entries(profile.skills), ['Certifications', profile.certifications.map(c=>`${c.title} — ${c.issuer}${c.date?' ('+c.date+')':''}`)], ['Languages', profile.languages], ['Strengths', profile.strengths]]) {
+            body.append(element('h3', '', heading)); const list = element('ul', 'project-features');
+            values.forEach(value => list.append(element('li', '', value))); body.append(list);
+        }
+        open(); title.focus();
+    }
+    close.addEventListener('click', hide);
+    back.addEventListener('click', () => {
+        if (backToCertificates) showCertifications();
+        else if (backToExperience) showExperience();
+        else if (backToSkills) showSkills();
+        else showList(dialog.dataset.view === 'project');
+    });
+    dialog.addEventListener('click', event => { if (event.target === dialog && onLaptop) hide(); });
+    dialog.addEventListener('close', () => {
+        if (dialog.open) return;
+        pauseMedia();
+        returnFocus?.focus();
+    });
+    return {
+        connectRoom, showList, showProject, showProfile, showSkills, showExperience, showCertifications,
+        setReady(value) {
+            ready = value;
+            const button = body.querySelector('[data-action="laptop"]');
+            if (button) { button.disabled = !ready; button.textContent = ready ? 'Open on laptop' : 'Laptop loading…'; }
+        }
+    };
+}
+
+        const gallery = createProjectPanel();
+        const page = document.getElementById('project-dialog');
+        page.show();
+        document.getElementById('project-panel-close').hidden = true;
+        document.getElementById('gallery-resume').href = profile.resume;
+        document.getElementById('studio-link').hidden = location.protocol === 'file:';
+        const id = location.hash.slice(1);
+        if (projects.some(item => item.id === id)) gallery.showProject(id);
+        else gallery.showList();
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && page.dataset.view === 'project' && !page.querySelector('dialog[open]')) {
+                document.getElementById('project-panel-back').click();
+            }
+        });
+    })();
+    </script>
+</body>
+</html>

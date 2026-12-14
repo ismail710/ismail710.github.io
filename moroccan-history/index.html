@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Qissat lmaghreb · Moroccan history in Darija · Case study</title>
+    <meta name="description" content="A Moroccan history assistant that answers in Darija from the Darija Wikipedia, with a fine-tuned 2B model running on a 4 GB laptop GPU, and a 13-chapter scroll-story site.">
+    <link rel="stylesheet" href="./page.css">
+    <link rel="modulepreload" href="./page.js">
+    <link rel="modulepreload" href="../chunks/chunk-RIKG7N5I.js">
+    <link rel="modulepreload" href="../chunks/chunk-22AWKQ47.js">
+    <link rel="modulepreload" href="../chunks/chunk-VC46IEJQ.js">
+    <link rel="modulepreload" href="../chunks/chunk-QXTWSLUH.js">
+    <link rel="modulepreload" href="../chunks/chunk-TVWNRDNR.js">
+    <link rel="modulepreload" href="../chunks/chunk-PLQBBKOG.js">
+    <link rel="icon" href="../assets/ui/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+    <nav class="topbar" aria-label="Page">
+        <a class="back" href="../index.html">← Back to the studio</a>
+        <span class="topbar-title">Qissat lmaghreb <span lang="ar" dir="rtl">قصة لمغريب</span></span>
+        <a class="topbar-link" href="https://github.com/ismail710/qissat-lmaghreb" rel="noopener">Source on GitHub ↗</a>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-text">
+            <p class="eyebrow">Generative AI · Retrieval · Darija</p>
+            <h1>
+                <span class="ar-title" lang="ar" dir="rtl">قصة لمغريب</span>
+                <span class="en-title">Qissat lmaghreb</span>
+            </h1>
+            <p class="subtitle">The story of Morocco, told in Darija.</p>
+            <p class="lead">An assistant that answers questions about Moroccan history in Moroccan Arabic (Darija), from the Darija Wikipedia, and shows its sources. Alongside it, a scroll-story site tells the history in 13 ink-painted chapters. Everything runs locally on a laptop with a 4 GB GPU, without paid APIs.</p>
+            <ul class="hero-facts">
+                <li><strong>0.508 → 0.930</strong><span>overall score, base model → fine-tuned v9</span></li>
+                <li><strong>55,535</strong><span>Darija Wikipedia passages searched</span></li>
+                <li><strong>4 GB</strong><span>GPU used for training and serving</span></li>
+            </ul>
+            <div class="hero-actions">
+                <a class="button primary" href="https://github.com/ismail710/qissat-lmaghreb" rel="noopener">View the source</a>
+                <a class="button" href="#story">Watch the demo</a>
+            </div>
+        </div>
+
+        <figure class="viewer" id="viewer">
+            <div class="night-sky" aria-hidden="true"></div>
+            <canvas id="stage" aria-label="Interactive 3D model: the project's storybook on a zellige plinth with the Koutoubia minaret and a lantern. Drag to orbit."></canvas>
+            <p class="viewer-status" id="viewer-status" role="status">Building the diorama…</p>
+            <figcaption class="viewer-bar">
+                <p class="readout" aria-live="polite">
+                    <span class="readout-num" id="readout-num"></span>
+                    <span class="readout-ar" id="readout-ar" lang="ar" dir="rtl"></span>
+                    <span class="readout-en" id="readout-en"></span>
+                </p>
+                <div class="viewer-controls">
+                    <button type="button" id="previous-page" disabled>Previous</button>
+                    <button type="button" id="next-page" class="accent" disabled>Next chapter</button>
+                    <button type="button" id="read-toggle" aria-pressed="false" disabled>Read up close</button>
+                    <button type="button" id="lantern-toggle" aria-pressed="false" disabled>Light the lantern</button>
+                </div>
+                <p class="viewer-hint">Drag to orbit · <kbd>←</kbd> next page, <kbd>→</kbd> previous: the book reads right to left</p>
+            </figcaption>
+        </figure>
+    </header>
+
+    <main class="study">
+        <aside class="toc" aria-label="Contents">
+            <p class="toc-title">On this page</p>
+            <ol>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#goals">Goals</a></li>
+                <li><a href="#pipeline">How an answer is made</a></li>
+                <li><a href="#data">Data</a></li>
+                <li><a href="#finetune">Fine-tuning on 4 GB</a></li>
+                <li><a href="#results">Results</a></li>
+                <li><a href="#story">The story site</a></li>
+                <li><a href="#chapters">The 13 chapters</a></li>
+                <li><a href="#backend">Chat and API</a></li>
+                <li><a href="#model">The 3D model</a></li>
+                <li><a href="#credits">Stack and credits</a></li>
+            </ol>
+        </aside>
+
+        <div class="study-body">
+            <section id="overview" class="section">
+                <p class="label">01 · Overview</p>
+                <h2>What it is</h2>
+                <p><strong>Qissat lmaghreb</strong> (<span lang="ar" dir="rtl">قصة لمغريب</span>, “the story of Morocco” in Darija) is a question-answering assistant for Moroccan history. A visitor asks in Darija. The assistant searches the Moroccan Darija Wikipedia, a fine-tuned 2-billion-parameter model writes the answer from the passages it found, and the answer links to the articles it used. If the passages don't contain the answer, it says so rather than inventing one.</p>
+                <p>Around the assistant I built a scroll-story website. It tells Moroccan history from the Amazigh and Volubilis to today in 13 illustrated chapters, and each chapter ends with a question the assistant can answer.</p>
+                <dl class="glance">
+                    <div><dt>What I built</dt><dd>Data pipeline, retrieval, fine-tuning, evaluation, API, chat page and story site</dd></div>
+                    <div><dt>Language</dt><dd>Moroccan Darija in Arabic script, right to left</dd></div>
+                    <div><dt>Answer model</dt><dd>Atlas-Chat-2B, fine-tuned with QLoRA (v9), served by Ollama</dd></div>
+                    <div><dt>Retrieval</dt><dd>bge-m3 embeddings in a Qdrant index</dd></div>
+                    <div><dt>Knowledge</dt><dd>23,540 Darija Wikipedia articles, split into 55,535 passages</dd></div>
+                    <div><dt>Hardware</dt><dd>A laptop with an NVIDIA GTX 1650 (4 GB)</dd></div>
+                    <div><dt>Answer time</dt><dd>3–15 s; about 50 s for the first answer while the model loads</dd></div>
+                    <div><dt>Code</dt><dd><a href="https://github.com/ismail710/qissat-lmaghreb" rel="noopener">github.com/ismail710/qissat-lmaghreb</a></dd></div>
+                </dl>
+            </section>
+
+            <section id="goals" class="section">
+                <p class="label">02 · Goals</p>
+                <h2>Four requirements</h2>
+                <ol class="goals">
+                    <li><strong>Answer in Darija.</strong> The evaluation counts every answer written in Modern Standard Arabic instead of Darija.</li>
+                    <li><strong>Only use the sources.</strong> Facts come from the retrieved passages, and the articles are shown next to the answer.</li>
+                    <li><strong>Refuse when the sources are silent.</strong> When the passages don't hold the answer, saying so is the correct answer. Refusing when the answer <em>was</em> there counts as an error.</li>
+                    <li><strong>Run locally.</strong> One laptop GPU with 4 GB, open models and no paid APIs.</li>
+                </ol>
+            </section>
+
+            <section id="pipeline" class="section">
+                <p class="label">03 · Architecture</p>
+                <h2>How an answer is made</h2>
+                <ol class="pipeline" aria-label="Answer pipeline">
+                    <li><span class="step-tag">Question</span><strong>Darija in</strong><span>Split into up to 3 parts if it asks several things; short follow-ups reuse the subject of the conversation.</span></li>
+                    <li><span class="step-tag">Embed</span><strong>bge-m3</strong><span>Each part becomes a vector (cached, so repeated questions are instant).</span></li>
+                    <li><span class="step-tag">Search</span><strong>Qdrant</strong><span>55,535 passages; best passages from different articles, at most 2 per article.</span></li>
+                    <li><span class="step-tag">Answer</span><strong>Atlas-Chat-2B v9</strong><span>Fine-tuned model in Ollama, guided by the question type.</span></li>
+                    <li><span class="step-tag">Reply</span><strong>Answer + sources</strong><span>Streamed token by token, with links to the articles used.</span></li>
+                </ol>
+                <h3>What makes retrieval work in Darija</h3>
+                <ul class="detail-list">
+                    <li><strong>A lower score threshold.</strong> bge-m3 gives Darija questions low cosine scores: the right article often scores 0.33–0.45. The minimum went from 0.45 to 0.30, so those questions still get context.</li>
+                    <li><strong>Filters from the question, as a hint.</strong> Places, article types and years or centuries (“القرن 19”) found in the question become Qdrant filters. A filtered search is kept only if it stays close to the plain search, and its results are merged with the plain results, never substituted.</li>
+                    <li><strong>Named articles.</strong> When the question names an article (“السعديين”, “وليلي”), that article's first passage is added. The match handles Darija prefixes such as ف, ل, ب and و glued to the word.</li>
+                    <li><strong>Rare words first.</strong> A lexical score puts the passage that contains the question's rare words at the top, because a 2B model reads the start of its context most carefully.</li>
+                    <li><strong>Fast search.</strong> Searches run on an int8 copy of the vectors and rescore candidates with the full float16 vectors, which keeps accuracy close to float32.</li>
+                    <li><strong>A focused retry, gated.</strong> If the model refuses although the best match is strong, it retries on the best passages. Below the gate it would “answer” questions about events that never happened.</li>
+                </ul>
+            </section>
+
+            <section id="data" class="section">
+                <p class="label">04 · Data</p>
+                <h2>Knowledge and training data</h2>
+                <div class="tiles">
+                    <div class="tile"><strong>23,540</strong><span>Darija Wikipedia articles</span></div>
+                    <div class="tile"><strong>55,535</strong><span>passages in the index</span></div>
+                    <div class="tile"><strong>7,974</strong><span>fine-tuning examples</span></div>
+                    <div class="tile"><strong>110</strong><span>held-out test questions</span></div>
+                </div>
+                <p>The knowledge base is the Moroccan Darija Wikipedia (CC BY-SA 4.0), chunked into passages that keep each article's places, types and years as searchable metadata.</p>
+                <p>The fine-tuning set has <strong>7,974 examples</strong>: 6,971 for training, 637 for validation and 366 for testing. Of these, 3,786 are rule-based question–answer pairs built from the articles, and 1,740 were written with Claude (an AI assistant). Every example was checked against the dataset rules. The examples cover single questions, multi-part questions, partial answers, unanswerable questions, small talk and follow-ups.</p>
+            </section>
+
+            <section id="finetune" class="section">
+                <p class="label">05 · Fine-tuning</p>
+                <h2>Training a 2B model on a 4 GB GPU</h2>
+                <table class="spec">
+                    <tbody>
+                        <tr><th scope="row">Base model</th><td>Atlas-Chat-2B (MBZUAI-Paris), a Darija model</td></tr>
+                        <tr><th scope="row">Method</th><td>QLoRA: 4-bit base weights, LoRA rank 8</td></tr>
+                        <tr><th scope="row">v9 run</th><td>1,600 training examples, 1 epoch, about 6 hours</td></tr>
+                        <tr><th scope="row">Memory</th><td>3.29 GB peak on the 4 GB GTX 1650; best eval loss 0.188</td></tr>
+                        <tr><th scope="row">Output</th><td>A 40 MB LoRA adapter, merged and converted to GGUF Q8_0 (about 2.6 GB) for Ollama</td></tr>
+                    </tbody>
+                </table>
+                <h3>What it took to fit</h3>
+                <ul class="detail-list">
+                    <li><strong>fp32 maths, not fp16.</strong> In fp16 the model needs 5.2 GB. On this GPU, measured fp16 matrix products ran at 0.37 TFLOPS and fp32 at 1.90 TFLOPS. Training computes in fp32 on 4-bit weights.</li>
+                    <li><strong>A chunked loss.</strong> The scores over the full 256k-word vocabulary for one 375-token answer took about 1.3 GB. The answer loss is computed 64 tokens at a time with checkpointing, and the result matches the full loss to within 0.0003.</li>
+                    <li><strong>Surviving the laptop.</strong> One run was lost to Windows sleep and an update restart. Later runs checkpoint every 25 steps and resume automatically from the newest checkpoint.</li>
+                </ul>
+            </section>
+
+            <section id="results" class="section">
+                <p class="label">06 · Results</p>
+                <h2>Base model vs. fine-tuned v9</h2>
+                <p>Both models answered the same 110 test questions from the same retrieved passages.</p>
+
+                <figure class="chart" id="comparison-chart">
+                    <figcaption>
+                        <span class="chart-title">Scores on 110 test questions, by metric</span>
+                        <span class="legend"><span class="key base">Base Atlas-Chat-2B</span><span class="key tuned">Fine-tuned v9</span></span>
+                    </figcaption>
+                    <div class="bars" role="list"></div>
+                    <div class="axis" aria-hidden="true"><span>0</span><span>0.25</span><span>0.50</span><span>0.75</span><span>1.00</span></div>
+                    <p class="chart-note">Overall = (answer F1 + correct refusals + (1 − false refusals)) / 3. Neither model gave a false refusal or answered in Modern Standard Arabic (both 0.000). The 2 missed refusals are labelling errors in the test set, not model errors.</p>
+                    <details class="table-view">
+                        <summary>Table view</summary>
+                        <table>
+                            <thead><tr><th scope="col">Metric</th><th scope="col">Base</th><th scope="col">v9</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row">Overall score</th><td>0.508</td><td>0.930</td></tr>
+                                <tr><th scope="row">Answer F1 (vs. reference answers)</th><td>0.525</td><td>0.856</td></tr>
+                                <tr><th scope="row">Answer F1, single questions</th><td>0.579</td><td>0.875</td></tr>
+                                <tr><th scope="row">Grounding (answer words found in the passages)</th><td>0.974</td><td>0.998</td></tr>
+                                <tr><th scope="row">Correct refusals (answer not in the passages)</th><td>0.000</td><td>0.933</td></tr>
+                                <tr><th scope="row">False refusals (answer was there)</th><td>0.000</td><td>0.000</td></tr>
+                                <tr><th scope="row">Answers in Modern Standard Arabic</th><td>0.000</td><td>0.000</td></tr>
+                            </tbody>
+                        </table>
+                    </details>
+                </figure>
+
+                <div class="two-col">
+                    <figure class="chart" id="progress-chart">
+                        <figcaption><span class="chart-title">Overall score of each training run</span></figcaption>
+                        <svg viewBox="0 0 440 210" role="img" aria-label="Overall score by training run: v6 0.859, v7 0.855, v8 0.918, v9 0.930"></svg>
+                        <p class="chart-note">The axis starts at 0.80. Training stopped at v9: refusals had reached their ceiling and more data brought smaller gains.</p>
+                    </figure>
+                    <div class="ragas">
+                        <p class="chart-title">The full RAG system, judged by RAGAS</p>
+                        <div class="tiles small">
+                            <div class="tile"><strong>0.86</strong><span>context recall</span></div>
+                            <div class="tile"><strong>0.69</strong><span>answer correctness</span></div>
+                            <div class="tile"><strong>0.67</strong><span>faithfulness</span></div>
+                            <div class="tile"><strong>2.4%</strong><span>false refusals</span></div>
+                        </div>
+                        <p class="chart-note">Retrieval and answer together, scored by a local Qwen3-4B as judge.</p>
+                    </div>
+                </div>
+                <div class="chart-tip" id="chart-tip" role="tooltip" hidden></div>
+            </section>
+
+            <section id="story" class="section">
+                <p class="label">07 · Front end</p>
+                <h2>The story site</h2>
+                <p>The story page is a long parallax scroll in a Sumi-e ink style. The visitor scrolls, or lets it play by itself, through 13 chapters of four scenes each. Every chapter has its own light, season and weather, and its own generated music.</p>
+                <figure class="video">
+                    <video controls preload="none" playsinline poster="./assets/demo/story-demo-thumbnail.webp" src="./assets/demo/story-demo.mp4"></video>
+                    <figcaption>Demo of the story page, recorded from the site.</figcaption>
+                </figure>
+                <ul class="feature-grid">
+                    <li><strong>Ink parallax</strong>Each scene is built from painted layers (sky, landscape, architecture, figures, foreground) that move at different depths.</li>
+                    <li><strong>Living scenes</strong>21 particle effects on a canvas, from blossom, snow and rain to sandstorms, gunsmoke and fireworks, with figures that walk, gallop or sail.</li>
+                    <li><strong>Ink routes</strong>Marches, journeys and exiles are drawn as routes across the sky between named cities.</li>
+                    <li><strong>Battles without blood</strong>A battle is told by two opposing groups of figures facing each other, without blood.</li>
+                    <li><strong>Generated sound</strong>Web Audio music in a musical mode for each chapter, with ambience that follows the weather.</li>
+                    <li><strong>Ask from the story</strong>Each chapter links to a question for the assistant, and a local matcher takes a question back to the right chapter.</li>
+                </ul>
+                <div class="gallery">
+                    <figure><img src="./assets/screens/s00-opening.webp" alt="The opening screen: the title in red Ruq'ah calligraphy over the ruins of Volubilis at sunset" loading="lazy" width="1440" height="900"><figcaption>Opening: the Amazigh and Volubilis</figcaption></figure>
+                    <figure><img src="./assets/screens/s05-almohads.webp" alt="Chapter 5: Almohad soldiers with ladders storm the red walls of Marrakech in the snow; an ink route links Marrakech, Fes, Tlemcen, Tunis and Tripoli" loading="lazy" width="1440" height="900"><figcaption>Chapter 5 · an ink route across the Maghreb</figcaption></figure>
+                    <figure><img src="./assets/screens/s07-saadians.webp" alt="Chapter 7: Saadian riders cross a sandstorm under a pale sun" loading="lazy" width="1440" height="900"><figcaption>Chapter 7 · from the Draa valley</figcaption></figure>
+                    <figure><img src="./assets/screens/s11-independence.webp" alt="Chapter 11: people with Moroccan flags cheer before a palace gate in Rabat" loading="lazy" width="1440" height="900"><figcaption>Chapter 11 · independence</figcaption></figure>
+                    <figure><img src="./assets/screens/s13-heritage.webp" alt="Chapter 13: a storyteller in Jemaa el-Fna with the Koutoubia behind" loading="lazy" width="1440" height="900"><figcaption>Chapter 13 · Jemaa el-Fna and the Koutoubia</figcaption></figure>
+                    <figure><img src="./assets/screens/s06-chat.webp" alt="The assistant open over a harbour scene, with suggested questions in Darija" loading="lazy" width="1440" height="900"><figcaption>The assistant, open over the story</figcaption></figure>
+                </div>
+            </section>
+
+            <section id="chapters" class="section">
+                <p class="label">08 · Content</p>
+                <h2>The 13 chapters</h2>
+                <p>Select a chapter to turn the 3D book to it.</p>
+                <ol class="timeline" id="timeline"></ol>
+            </section>
+
+            <section id="backend" class="section">
+                <p class="label">09 · Chat and API</p>
+                <h2>The chat page and the backend</h2>
+                <div class="two-col">
+                    <div>
+                        <h3>Chat page</h3>
+                        <ul class="detail-list compact">
+                            <li>Right-to-left Darija conversation; answers stream in as they are written (Server-Sent Events read with <code>fetch</code>).</li>
+                            <li>Source chips under each answer link to the Darija Wikipedia articles.</li>
+                            <li>Follow-up questions use the session's history.</li>
+                            <li>Plain HTML, CSS and JavaScript, with 26 Node tests.</li>
+                            <li>The public build runs the chat in an offline mode, because the model runs on my laptop.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>FastAPI backend</h3>
+                        <table class="spec api">
+                            <tbody>
+                                <tr><th scope="row"><code>POST /api/chat</code></th><td>One answer with its sources</td></tr>
+                                <tr><th scope="row"><code>POST /api/chat/stream</code></th><td>Token streaming (SSE)</td></tr>
+                                <tr><th scope="row"><code>GET /api/sessions/{id}</code></th><td>A conversation; <code>DELETE</code> ends it</td></tr>
+                                <tr><th scope="row"><code>GET /api/health</code></th><td>Agent and server state</td></tr>
+                                <tr><th scope="row"><code>GET /api/examples</code></th><td>Suggested questions</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="small">One GPU serves every visitor through an answer queue. The service ships with Docker Compose and tests.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="model" class="section">
+                <p class="label">10 · For the portfolio</p>
+                <h2>The 3D model</h2>
+                <p>The model at the top of this page is the project's desk object for the 3D portfolio studio. Like the studio's other objects it is built entirely in code (Three.js) with no model files, at real scale: about 40 cm across.</p>
+                <ul class="feature-grid">
+                    <li><strong>Zellige plinth</strong>The star-and-cross pattern of the site's background, painted on a canvas. Each glazed tile gets its own slight tilt in a normal map, so the glaze catches the light tile by tile.</li>
+                    <li><strong>The storybook</strong>Reads right to left like an Arabic book. Pages are drawn from the chapter data and the site's own art, and turn with a curl.</li>
+                    <li><strong>Koutoubia minaret</strong>The Almohad minaret of chapter 5, with painted arch panels, a relief map, stepped merlons and three golden spheres.</li>
+                    <li><strong>Storyteller's lantern</strong>Brass panels pierced with stars by an alpha map. Lit, its candle casts the star pattern across the tiles.</li>
+                </ul>
+                <p class="small">Modules: <code>model/diorama.js</code>, <code>plinth.js</code>, <code>storybook.js</code>, <code>koutoubia.js</code>, <code>lantern.js</code>, <code>chapters.js</code>.</p>
+            </section>
+
+            <section id="credits" class="section">
+                <p class="label">11 · Stack</p>
+                <h2>Stack and credits</h2>
+                <ul class="chips">
+                    <li>Python</li><li>Qdrant</li><li>bge-m3</li><li>Atlas-Chat-2B</li><li>QLoRA · TRL</li><li>llama.cpp · GGUF</li><li>Ollama</li><li>FastAPI · SSE</li><li>Docker</li><li>RAGAS</li><li>HTML · CSS · JavaScript</li><li>Web Audio</li><li>Three.js</li><li>Vercel</li>
+                </ul>
+                <ul class="credits">
+                    <li>Atlas-Chat-2B by MBZUAI-Paris (Gemma terms of use).</li>
+                    <li>Moroccan Darija Wikipedia, CC BY-SA 4.0.</li>
+                    <li>bge-m3 by BAAI; Qdrant; Ollama; llama.cpp; RAGAS; FastAPI.</li>
+                    <li>Fonts: Amiri Quran by Khaled Hosny; Aref Ruqaa and Aref Ruqaa Ink (SIL Open Font License 1.1).</li>
+                </ul>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <a href="../index.html">← Back to the studio</a>
+        <a href="https://github.com/ismail710/qissat-lmaghreb" rel="noopener">github.com/ismail710/qissat-lmaghreb</a>
+    </footer>
+
+    <script type="module" src="./page.js"></script>
+</body>
+</html>

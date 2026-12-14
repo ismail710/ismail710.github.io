@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Ismail Moussaoui · Software &amp; AI Engineer</title>
+    <meta name="description" content="Explore Ismail Moussaoui’s software and AI work in Casablanca, including Qissat lmaghreb, CodeRAG, Outlook email classification and project management with Microsoft Power Platform.">
+    <meta name="theme-color" content="#f4f1eb">
+    <link rel="icon" href="./assets/ui/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="./assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./assets/fonts/literata-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./assets/fonts/fonts.css">
+    <link rel="stylesheet" href="./workspace.css">
+    <link rel="stylesheet" href="./phone-tour.css">
+    <link rel="stylesheet" href="./assets/projects/case-studies/case-studies.css">
+    <link rel="stylesheet" href="./projects.css">
+    <link rel="stylesheet" href="./studio-play.css">
+    <link rel="preload" href="./assets/models/office_desk_with_drawers.glb" as="fetch" crossorigin>
+    <link rel="preload" href="./assets/models/Walnut.glb" as="fetch" crossorigin>
+    <link rel="preload" href="./assets/models/macbook_pro_14-inch_m5.glb" as="fetch" crossorigin>
+    <link rel="preload" href="./assets/models/Ismail.glb" as="fetch" crossorigin>
+    <link rel="modulepreload" href="./page-shell.js">
+    <link rel="modulepreload" href="./chunks/chunk-XYLYTUQ6.js">
+    <link rel="modulepreload" href="./chunks/chunk-VC46IEJQ.js">
+    <link rel="modulepreload" href="./script.js">
+    <link rel="modulepreload" href="./chunks/chunk-RIKG7N5I.js">
+    <link rel="modulepreload" href="./chunks/chunk-22AWKQ47.js">
+    <link rel="modulepreload" href="./chunks/chunk-TVWNRDNR.js">
+</head>
+<body data-stage="loading" data-view="room">
+    <!-- The entrance: a plaster façade with a horseshoe arch. The workstation appears through
+         the arch while it loads, then the arch opens onto the room. -->
+    <div id="threshold" aria-hidden="true">
+        <div class="threshold-wall"></div>
+        <div class="threshold-frame">
+            <p class="threshold-name">Ismail Moussaoui</p>
+            <svg class="threshold-arch" viewBox="-7 0 114 170" focusable="false">
+                <path class="arch-alfiz" d="M-17 170V-11H117V170"/>
+                <path class="arch-alfiz" d="M-13.5 170V-7.5H113.5V170"/>
+                <path class="arch-sill" d="M-27 170H127"/>
+                <path class="arch-star" d="M-3.00 -3.00L-1.24 -1.24L1.24 -1.24L1.24 1.24L3.00 3.00L1.24 4.76L1.24 7.24L-1.24 7.24L-3.00 9.00L-4.76 7.24L-7.24 7.24L-7.24 4.76L-9.00 3.00L-7.24 1.24L-7.24 -1.24L-4.76 -1.24Z"/>
+                <path class="arch-star" d="M103.00 -3.00L104.76 -1.24L107.24 -1.24L107.24 1.24L109.00 3.00L107.24 4.76L107.24 7.24L104.76 7.24L103.00 9.00L101.24 7.24L98.76 7.24L98.76 4.76L97.00 3.00L98.76 1.24L98.76 -1.24L101.24 -1.24Z"/>
+                <path class="arch-line" d="M0 170V84.37A57 57 0 1 1 100 84.37V170"/>
+                <path class="arch-progress" pathLength="1" d="M0 170V84.37A57 57 0 1 1 100 84.37V170"/>
+            </svg>
+            <p class="threshold-role">Software and AI engineer, Casablanca</p>
+        </div>
+    </div>
+    <div class="room-vignette" aria-hidden="true"></div>
+
+    <header class="workspace-header">
+        <div class="brand">
+            <svg class="brand-mark" viewBox="-12 -6 124 182" aria-hidden="true" focusable="false"><path d="M0 170V84.37A57 57 0 1 1 100 84.37V170"/></svg>
+            <span class="brand-text"><strong>Ismail Moussaoui</strong><span>Software &amp; AI engineer, Casablanca</span></span>
+        </div>
+        <a class="tour-cv" href="./assets/documents/Ismail-Moussaoui-Resume.pdf" target="_blank" rel="noopener" aria-label="Open CV as PDF">My CV <span aria-hidden="true">↗</span></a>
+        <nav class="workspace-nav" aria-label="Workspace navigation">
+            <button id="about-button" class="nav-button" type="button">About</button>
+            <button id="skills-button" class="nav-button" type="button">Skills</button>
+            <button id="projects-button" class="nav-button is-primary" type="button">Projects</button>
+            <span class="nav-rule" aria-hidden="true"></span>
+            <button id="room-button" class="nav-button with-icon" type="button">Reset view</button>
+            <button id="sip-button" class="nav-button with-icon" type="button" hidden>Take a sip</button>
+        </nav>
+    </header>
+    <div id="tour-overlay" hidden>
+        <div id="tour-pins"></div>
+        <button id="tour-reset" type="button" hidden></button>
+        <span id="tour-gesture" aria-hidden="true">Drag to look around</span>
+    </div>
+    <section id="phone-tour" aria-label="Studio tour" hidden>
+        <div class="tour-copy" aria-live="polite" aria-atomic="true">
+            <div class="tour-label"><span id="tour-place"></span><span id="tour-count"></span></div>
+            <h1 id="tour-title"></h1>
+            <p id="tour-summary"></p>
+            <button id="tour-certificates" type="button" hidden>View certificates</button>
+            <button id="tour-play" type="button" hidden>Play AtlasKick</button>
+            <button id="tour-write" type="button" hidden>Open notebook</button>
+            <button id="tour-turn" type="button" hidden>Turn the page</button>
+        </div>
+        <div class="tour-controls">
+            <button type="button" id="tour-more"></button>
+            <button type="button" id="tour-back" aria-label="Previous view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+            <button type="button" id="tour-next"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        </div>
+    </section>
+    <label class="room-picker"><span class="room-picker-label">Explore the room</span>
+        <select id="room-object-select" aria-label="Zoom to a portfolio object" disabled><option value="">Choose an object…</option></select>
+    </label>
+    <svg id="object-tether" aria-hidden="true"><line/><circle r="4"/></svg>
+    <div id="room-hover" aria-hidden="true" hidden></div>
+    <dialog id="kick-game" aria-label="AtlasKick, three shots">
+        <header>
+            <button data-project-link type="button">View AtlasKick <span aria-hidden="true">↗</span></button>
+            <ol aria-label="Shot results"><li></li><li></li><li></li></ol>
+            <button type="button" data-exit aria-label="Return to the room">×</button>
+        </header>
+        <footer>
+            <output aria-live="polite">Kick when the ring turns gold</output>
+            <button data-kick type="button" autofocus>Kick</button>
+        </footer>
+    </dialog>
+    <dialog id="desk-notes" aria-labelledby="notes-title">
+        <section class="notes-sheet">
+            <header>
+                <h2 id="notes-title">Desk notes</h2>
+                <button type="button" data-exit aria-label="Close notebook">×</button>
+            </header>
+            <textarea rows="8" dir="auto" aria-label="Write a note" placeholder="Jot something down…" maxlength="4000" autofocus></textarea>
+            <footer>
+                <span data-save></span>
+                <nav aria-label="Notebook pages">
+                    <button type="button" aria-label="Previous page">←</button>
+                    <output aria-live="polite"></output>
+                    <button type="button" aria-label="Next page">→</button>
+                </nav>
+            </footer>
+        </section>
+    </dialog>
+    <section id="object-inspector" class="object-inspector" aria-labelledby="object-title" hidden>
+        <span id="object-zone" class="object-zone"></span>
+        <h2 id="object-title"></h2>
+        <p id="object-medium" class="object-medium" hidden></p>
+        <button type="button" id="object-description"></button>
+        <div id="object-skills" class="object-skills" aria-label="Related skills"></div>
+        <div class="object-actions">
+            <button id="object-open" class="primary-button" type="button">Explore project</button>
+            <button id="story-turn" class="secondary-button" type="button" hidden>Turn the page</button>
+            <button id="object-project" class="secondary-button" type="button" hidden>Project details</button>
+            <button id="zone-next" type="button" class="ghost-button" hidden>Next object →</button>
+            <button id="object-back" class="ghost-button" type="button">Back to room</button>
+        </div>
+    </section>
+    <div id="loading-panel" role="status" aria-live="polite">
+        <p id="loading-status">Opening the studio…</p>
+        <progress id="loading-progress" max="5" value="0" aria-label="Loading the 3D studio"></progress>
+        <p id="loading-error"></p>
+        <div id="loading-recovery" hidden>
+            <a class="primary-button" id="project-fallback" href="./projects.html">Browse projects</a>
+            <a class="primary-button" href="./">Reload the studio</a>
+            <a class="secondary-button" href="./assets/documents/Ismail-Moussaoui-Resume.pdf" target="_blank" rel="noopener">Open the CV (PDF)</a>
+        </div>
+    </div>
+    <p id="workspace-hint" class="hint">Kick the ball, write in the notebook, or pick an object to look closer.</p>
+    <dialog id="room-reader" aria-labelledby="reader-title">
+        <header><img id="reader-brand" hidden alt=""><h2 id="reader-title"></h2><button type="button" id="reader-close" class="secondary-button" autofocus>Close</button></header>
+        <img id="reader-resume" alt="Ismail Moussaoui’s English résumé, reproduced from the original PDF" hidden>
+        <div id="reader-layout">
+            <div id="exhibit-stage" aria-hidden="true"></div>
+            <section id="reader-caption" aria-live="polite" hidden>
+                <nav id="reader-chapters" aria-label="Project sections"></nav>
+                <figure id="reader-figure" hidden><img alt=""><figcaption class="illustration-credit" hidden>AI-generated concept illustration</figcaption></figure>
+                <h3></h3><p></p>
+            </section>
+        </div>
+        <details id="reader-text"><summary>Read as text</summary><h3></h3><p></p></details>
+        <nav id="reader-sources" aria-label="Project sources" hidden></nav>
+        <footer><div id="reader-pages"><button id="reader-prev" class="secondary-button">Previous</button><span id="reader-count" aria-live="polite"></span><button id="reader-next" class="secondary-button">Next</button></div><button id="reader-details" class="primary-button">Full project</button><a id="reader-pdf" class="primary-button" target="_blank" rel="noopener">Open PDF</a></footer>
+    </dialog>
+    <dialog id="project-dialog" class="project-dialog" aria-labelledby="project-panel-title">
+        <div class="panel-shell">
+            <header class="panel-header">
+                <h2 id="project-panel-title" tabindex="-1">Selected projects</h2>
+                <div class="panel-controls">
+                    <button id="project-panel-back" class="icon-button" type="button" hidden>Back to projects</button>
+                    <button id="project-panel-close" class="icon-button close-button" type="button" aria-label="Close projects">✕</button>
+                </div>
+            </header>
+            <div id="project-panel-body"></div>
+        </div>
+    </dialog>
+    <script type="module">
+        const status = document.getElementById('loading-status');
+        try {
+            const { showRoomError } = await import('./page-shell.js');
+            status.textContent = 'Starting the 3D renderer…';
+            try {
+                await import('./script.js');
+            } catch (error) {
+                showRoomError(error);
+            }
+        } catch (error) {
+            const fromDisk = location.protocol === 'file:';
+            status.textContent = fromDisk ? 'Open the studio or browse the projects' : 'The studio could not start.';
+            document.getElementById('loading-error').textContent = fromDisk
+                ? 'Run Start-Portfolio.cmd for the 3D room. The gallery opens directly from this folder.'
+                : error.message;
+            if (fromDisk) document.querySelector('#loading-recovery [href="./"]').hidden = true;
+            document.getElementById('loading-recovery').hidden = false;
+            document.getElementById('loading-panel').dataset.failed = 'true';
+        }
+    </script>
+</body>
+</html>
