@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zellige Pairs · Ismail Moussaoui</title>
+<style>
+:root{--font-ui:"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#101e36;color:#fff9e8;font-family:var(--font-ui)}
+canvas{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:77% center;z-index:-2}
+main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:6vw;background:linear-gradient(90deg,#101e3699,transparent 72%)}
+small{letter-spacing:.19em;text-transform:uppercase;color:#f7c580;font-weight:bold}
+h1{font-size:clamp(36px,6vw,88px);line-height:1.1;margin:.34em 0 .24em}
+p{font-size:clamp(16px,1.7vw,26px);margin:0 0 1.5em;max-width:25em}
+main button{background:#fff9e8;border:0;border-radius:10px;cursor:pointer;font:600 19px var(--font-ui);padding:15px 30px;color:#152342}
+main button:hover{background:#f7c580}
+@media(orientation:portrait){main{justify-content:flex-end;padding-bottom:10vh;background:linear-gradient(transparent 33%,#101e36 84%)}}
+
+.studio-window {
+    margin:auto; padding:0; color:#fff9e8; background:#152342;
+    width:min(94vw,540px); max-width:none; max-height:96vh; max-height:96dvh;
+    border:1px solid #e6c691; border-radius:15px; font:500 17px var(--font-ui);
+    box-shadow:0 18px 80px #09163266; overscroll-behavior:contain;
+}
+.studio-window::backdrop { background:#111c34a0 }
+.studio-window header, .studio-window footer {
+    display:flex; justify-content:space-between; align-items:center; padding-left:18px;
+}
+.studio-window button {font:inherit; color:inherit; cursor:pointer; background:none; border:0; min-height:44px; touch-action:manipulation}
+.studio-window button:focus-visible {outline:3px solid #f7c580; outline-offset:2px}
+.studio-window h2 {font:inherit; margin:0}
+.studio-window [data-close] {font-size:26px; width:48px; line-height:1}
+.studio-window [data-close]:hover {background:#bf4544}
+.studio-scene {height:clamp(90px,26dvh,220px); overflow:hidden}
+.studio-scene canvas {width:100%;height:100%;object-fit:cover;object-position:78% 56%}
+#phone-laptop section {padding:16px 22px 20px}
+#phone-laptop h2 {font-weight:600;font-size:clamp(24px,6vw,32px)}
+#phone-laptop p {margin:0 0 18px;font-size:16px;color:#dae1f5}
+#phone-laptop section div {display:flex;gap:12px}
+#phone-laptop section div button {border:1px solid #fff9e899;border-radius:8px; flex:1}
+#phone-laptop [data-projects], #zellige [data-restart] {color:#152342; background:#fff9e8}
+#phone-laptop [data-play] {color:#f7c580; margin-top:9px; padding:0}
+#zellige {width:min(94vw, max(365px, 112dvh - 160px), 630px)}
+#zellige section {padding:0 clamp(12px,2vw,22px) 12px; background:linear-gradient(#152342,#233758)}
+#zellige output {display:block; text-align:center; padding:4px 0 14px; color:#f7c580; font-size:clamp(16px,3dvh,22px)}
+.tile-board {
+    display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(6px,1.3vmin,11px);
+    width:min(100%, max(238px, 131dvh - 216px)); margin:auto;
+}
+.tile-board button {
+    position:relative; aspect-ratio:1; padding:0; width:100%; border-radius:7px; 
+    background:repeating-linear-gradient(45deg,#17325a 0 7px,#203e66 7px 9px);
+    border:1px solid #ceaa6d; box-shadow:0 3px 0 #0a142b; transition:transform .18s ease;
+}
+.tile-board button::before,.tile-board button::after {
+    content:""; position:absolute; inset:24%; border:2px solid #ecc685; border-radius:2px;
+}
+.tile-board button::after {transform:rotate(45deg)}
+.tile-board span {position:absolute; inset:0; overflow:hidden; border-radius:6px; transform:rotateY(90deg); transition:transform .18s ease-in}
+.tile-board svg {display:block;width:100%;height:100%}
+.tile-board .up span {transform:rotateY(0); z-index:1}
+.tile-board .paired {transform:scale(.94);cursor:default;border-color:#77d2bd;box-shadow:0 0 0 2px #77d2bd}
+@media(hover:hover) { .tile-board button:not(.up):hover {transform:translateY(-3px);background:#305388} }
+#zellige footer {padding:14px 0 0;gap:5px;font-size:clamp(13px,3.6vw,16px)}
+#zellige [data-restart] {padding:0 13px;border-radius:8px;flex-shrink:0}
+#zellige.complete [data-restart] {background:#f7c580}
+@media (max-height:410px) and (orientation:landscape) {
+    #zellige {width:min(95vw,690px)}
+    #zellige section {display:grid; grid-template-columns:1fr 36%; column-gap:14px; padding:2px 14px 12px}
+    .tile-board {grid-column:1;grid-row:1/3;width:min(100%, 121dvh - 76px)}
+    #zellige output {align-self:end}
+    #zellige footer {align-self:start;flex-direction:column;padding:0;gap:10px}
+    #phone-laptop {width:min(96vw,700px)}
+    #phone-laptop[open] {display:grid;grid-template-columns:36% 1fr}
+    #phone-laptop header {grid-column:span 2}
+    .studio-scene {height:100%;position:relative}
+    .studio-scene canvas {position:absolute}
+    #phone-laptop section {padding:8px 16px}
+}
+@media(prefers-reduced-motion:reduce) { .tile-board button,.tile-board span {transition:none} }
+
+</style>
+    <link rel="icon" href="./assets/ui/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<canvas aria-hidden="true" width="1024" height="600"></canvas>
+<main><small>Ismail Moussaoui · Casablanca</small><h1>Zellige Pairs</h1>
+<p>Find six matching pairs of Moroccan tiles in as few moves as you can.</p>
+<button type="button" id="play">Play game &nbsp; →</button></main>
+<dialog id="zellige" class="studio-window" aria-labelledby="pairs-title">
+        <header><h2 id="pairs-title">Zellige Pairs</h2><button type="button" data-close aria-label="Close game">×</button></header>
+        <section>
+            <output aria-live="polite"></output>
+            <div class="tile-board"></div>
+            <footer><span data-score></span><button type="button" data-restart>Shuffle</button></footer>
+        </section>
+    </dialog>
+<script>
+'use strict';
+function paintSkyline(c, night='#152342', paper='#fff9e8', gold='#f7c580') {
+    const path=(points,color)=>{
+        c.fillStyle=color; c.beginPath();
+        for(const [x,y] of points)c.lineTo(x,y);
+        c.closePath(); c.fill();
+    };
+    const disk=(x,y,r,color)=>{
+        c.fillStyle=color; c.beginPath(); c.arc(x,y,r,0,Math.PI*2); c.fill();
+    };
+    const rect=(x,y,w,h,color)=>{ c.fillStyle=color; c.fillRect(x,y,w,h); };
+    let seed=4831;
+    const random=()=> (seed=seed*16807%2147483647)/2147483647;
+    const sky=c.createRadialGradient(790,337,10,790,337,670);
+    for(const [t,color] of [[0,'#ffce88'],[.25,'#f7976c'],[.49,'#945374'],[.75,'#394779'],[1,night]])sky.addColorStop(t,color);
+    rect(0,0,1024,600,sky);
+    for(let i=0;i<118;i++)disk(random()*1024,random()*220,random()*1.2,'#ffe8b888');
+    for(const [x,y,r] of [[635,118,4],[927,70,5],[500,63,3],[235,102,4],[104,469,3]]){
+        path([[x-r,y],[x-1,y-1],[x,y-1.6*r],[x+1,y-1],[x+r,y],[x+1,y+1],[x,y+1.6*r],[x-1,y+1]],paper);
+    }
+    disk(796,239,102,'#ffdd9327'); disk(796,239,85,'#ffedaf');
+    for(const [x,y,s] of [[697,177,1],[740,146,.68],[671,152,.5],[871,220,.6]]){
+        c.save(); c.translate(x,y); c.scale(s,s); c.rotate(-.2);
+        c.fillStyle=night; c.beginPath(); c.moveTo(-15,0);
+        c.quadraticCurveTo(-8,-3,0,3); c.quadraticCurveTo(5,-6,16,-5);
+        c.quadraticCurveTo(4,-2,1,7); c.quadraticCurveTo(-5,1,-15,0); c.fill(); c.restore();
+    }
+    const ridge=(pts,color)=>path([...pts,[1024,600],[0,600]],color);
+    ridge([[0,443],[396,263],[519,334],[647,235],[694,274],[726,254],[810,316],[939,223],[1024,277]],'#b96562');
+    ridge([[0,340],[380,430],[536,323],[617,346],[743,282],[790,306],[861,286],[951,342],[1024,276]],'#85495d');
+    ridge([[0,453],[410,353],[581,408],[687,351],[776,366],[982,291],[1024,314]],'#523f64');
+    function houses(start,level,amplitude,color,shade,size) {
+        for(let x=start;x<1024;){
+            const w=32+random()*size, y=Math.floor(level+amplitude*Math.sin(x/112)+random()*44);
+            const edge=w*.3;
+            rect(x,y,w,600-y,color); rect(x,y,edge,600-y,shade);
+            rect(x-2,y-3,w+4,5,color);
+            if(random()<.44)rect(x+w*.36,y-15,w*.5,13,color);
+            for(let i=0;i<2;i++)for(let j=0;j<3;j++) {
+                if(random()<.52)continue;
+                rect(x+w*(.42+i*.27),y+12+j*20,4,9,random()>.5?'#faba6f':shade);
+            }
+            x+=w-1;
+        }
+    }
+    houses(335,378,29,'#ab5858','#e08359',34);
+    function tower(x,y,w) {
+        const front='#743954', side='#cb7258', trim='#482f4e';
+        rect(x,y,w,285,front); rect(x,y,w*.34,285,side);
+        rect(x-3,y-6,w+6,8,trim); rect(x,y+8,w,4,trim);
+        for(let i=0;i<6;i++)rect(x+i*w/5-1,y-11,4,6,trim);
+        rect(x+.26*w,y-34,w*.48,29,front); rect(x+.26*w,y-34,w*.15,29,side);
+        path([[x+.16*w,y-34],[x+w*.5,y-49],[x+.84*w,y-34]],'#174350');
+        rect(x+w*.5-1,y-70,2,22,trim);
+        [4,3,2].forEach((r,i)=>disk(x+w*.5,y-51-i*7,r,trim));
+        for(let i=0;i<3;i++){
+            const cy=y+29+37*i;
+            for(const a of [.53,.79]) {
+                disk(x+w*a,cy,4,trim); rect(x+w*a-4,cy,8,12,trim);
+                rect(x+w*a-2,cy+2,4,10,gold);
+            }
+            rect(x+w*.34,cy+21,w*.66,2,side);
+        }
+    }
+    tower(894,224,46);
+    houses(128,422,24,'#513653','#843f55',59);
+    disk(748,429,47,'#392f50'); rect(699,430,98,112,'#392f50');
+    rect(747,365,2,21,'#392f50'); disk(748,373,4,'#392f50');
+    houses(0,474,30,'#25274a','#3b3055',67);
+    function palm(x,y,s,angle) {
+        c.save(); c.translate(x,y); c.scale(s,s); c.rotate(angle);
+        const ink='#101e36';
+        path([[-4,0],[4,0],[14,228],[-5,228]],ink);
+        for(let i=0;i<10;i++){
+            c.save(); c.rotate(-2.35+i*.51);
+            const l=52+random()*38;
+            c.fillStyle=ink; c.beginPath(); c.moveTo(0,0);
+            c.quadraticCurveTo(20,-l*.84,4,-l); c.quadraticCurveTo(36,-l*.62,0,0); c.fill();
+            for(let j=0;j<10;j++){
+                const t=j/11, a=10*Math.sin(t*3.14);
+                path([[a,-l*t],[a+14,-l*t-18],[a+6,-l*t+4]],ink);
+            }
+            c.restore();
+        }
+        c.restore();
+    }
+    palm(602,401,.87,-.17); palm(540,463,.6,.25); palm(1026,388,1.08,.16);
+    ridge([[0,477],[172,515],[366,488],[637,554],[761,528],[934,538],[1024,481]],'#101e36');
+    const dusk=c.createLinearGradient(0,0,705,0);
+    dusk.addColorStop(0,'#101e36aa'); dusk.addColorStop(.56,'#101e3675'); dusk.addColorStop(1,'#101e3600');
+    rect(0,0,1024,600,dusk);
+}
+// Six ceramic motifs, each identifiable by shape as well as colour.
+const motifs = [
+    ['Jade star','#126d66',8,30,19],
+    ['Saffron sun','#aa531e',12,25,14],
+    ['Cobalt flower','#2747a3',6,21,22],
+    ['Ruby diamond','#9e3850',4,22,15],
+    ['Violet rosette','#633d89',10,34,23],
+    ['Ocean cross','#166487',4,38,26]
+];
+
+function star(n,inner,outer,offset=0) {
+    return Array.from({length:n*2},(_,i)=>{
+        const angle=i*Math.PI/n + offset;
+        const r=i%2 ? inner : outer;
+        return [50+Math.cos(angle)*r,50+Math.sin(angle)*r].map(Math.round).join(',');
+    }).join(' ');
+}
+
+function ceramic([,color,n,inner,center]) {
+    return `<svg viewBox="0 0 100 100" aria-hidden="true">
+        <rect width="100" height="100" fill="#fff7dd"/>
+        <path fill="${color}" d="M0 0h30L0 30zM100 0H70l30 30zM0 100V70l30 30zM100 100V70L70 100z"/>
+        <polygon points="${star(n,inner,47)}" fill="${color}" stroke="#fff7dd" stroke-width="2"/>
+        <polygon points="${star(n,inner*.86,40)}" fill="none" stroke="#f8c778" stroke-width="1.5"/>
+        <polygon points="${star(n,center*.61,center,Math.PI/n)}" fill="#fff7dd"/>
+        <circle cx="50" cy="50" r="6" fill="#ce8844"/>
+    </svg>`;
+}
+
+function shufflePairs(random=Math.random) {
+    const deck=Array.from({length:12},(_,i)=>i%6);
+    for(let i=deck.length-1;i>0;i--){
+        const j=Math.floor(random()*(i+1));
+        [deck[i],deck[j]]=[deck[j],deck[i]];
+    }
+    return deck;
+}
+
+function createLaptopDialogs({wall, panel}={}) {
+    const mobile=document.getElementById('phone-laptop');
+    const game=document.getElementById('zellige');
+    const grid=game.querySelector('.tile-board');
+    const status=game.querySelector('output');
+    const reset=game.querySelector('[data-restart]');
+    const score=game.querySelector('[data-score]');
+    const bestKey='portfolio.zellige.best';
+    let first, moves, pairs, best, timer;
+    try { best=Number(localStorage.getItem(bestKey)) || 0; } catch {}
+    function report() {
+        score.textContent=moves+' '+(moves===1?'move':'moves')+'   ·   '+pairs+'/6 pairs'+(best?'   ·   Best '+best:'');
+    }
+    function flip(tile,id,index) {
+        if(timer || tile.classList.contains('up'))return;
+        tile.classList.add('up');
+        tile.setAttribute('aria-label','Tile '+index+', '+motifs[id][0]);
+        if(!first){
+            first={tile,id,index};
+            status.textContent=motifs[id][0]+'. Find its pair.';
+            return;
+        }
+        moves++;
+        const other=first;
+        first=null;
+        if(other.id===id) {
+            pairs++;
+            for(const t of [tile,other.tile]){
+                t.classList.add('paired');
+                t.setAttribute('aria-disabled','true');
+                t.setAttribute('aria-label',motifs[id][0]+', matched');
+            }
+            status.textContent='A match! '+(6-pairs)+' to go.';
+            if(pairs===6){
+                const record=!best || moves<best;
+                if(record){
+                    best=moves;
+                    try { localStorage.setItem(bestKey,String(best)); } catch {}
+                }
+                game.classList.add('complete');
+                status.textContent=moves===6?'Perfect round!':record?'Mosaic complete. New best!':'Mosaic complete!';
+                reset.textContent='Play again';
+                reset.focus({preventScroll:true});
+            }
+        } else {
+            status.textContent='Try another pair.';
+            timer=setTimeout(()=>{
+                for(const [t,i] of [[tile,index],[other.tile,other.index]]){
+                    t.classList.remove('up');
+                    t.setAttribute('aria-label','Tile '+i+', hidden');
+                }
+                timer=null;
+            },850);
+        }
+        report();
+    }
+    function restart() {
+        clearTimeout(timer);
+        first=timer=null;
+        moves=pairs=0;
+        game.classList.remove('complete');
+        grid.replaceChildren();
+        status.textContent='Turn over two tiles to find a pair.';
+        reset.textContent='Shuffle';
+        shufflePairs().forEach((id,i)=>{
+            const tile=document.createElement('button');
+            tile.type='button';
+            tile.setAttribute('aria-label','Tile '+(i+1)+', hidden');
+            tile.innerHTML='<span>'+ceramic(motifs[id])+'</span>';
+            tile.onclick=()=>flip(tile,id,i+1);
+            grid.append(tile);
+        });
+        report();
+    }
+    function play(){
+        if(!grid.children.length)restart();
+        game.showModal();
+        (grid.querySelector('button:not(.paired)') || reset).focus({preventScroll:true});
+    }
+    reset.onclick=()=>{restart();grid.firstElementChild.focus({preventScroll:true});};
+    for(const dialog of [game,mobile].filter(Boolean)){
+        dialog.querySelector('[data-close]').onclick=()=>dialog.close();
+        dialog.addEventListener('click',e=>{
+            if(e.target!==dialog)return;
+            const r=dialog.getBoundingClientRect();
+            if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom)dialog.close();
+        });
+    }
+    if(!mobile)return {play};
+    mobile.querySelector('[data-play]').onclick=play;
+    mobile.querySelector('[data-projects]').onclick=()=>{mobile.close();panel.showList();};
+    mobile.querySelector('[data-about]').onclick=()=>{mobile.close();panel.showProfile();};
+    function open(){
+        // Reuse the GPU screen's backing artwork in the phone window.
+        if(!wall.parentNode)mobile.querySelector('.studio-scene').prepend(wall);
+        mobile.showModal();
+    }
+    return {play,open,get active(){return game.open || mobile.open;}};
+}
+
+paintSkyline(document.querySelector('canvas').getContext('2d'));
+const puzzle=createLaptopDialogs();
+const launch=document.getElementById('play');
+launch.onclick=puzzle.play;
+document.getElementById('zellige').onclose=()=>launch.textContent='Return to game';
+</script>
+</body>
+</html>

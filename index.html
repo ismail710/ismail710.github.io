@@ -20,12 +20,12 @@
     <link rel="preload" href="./assets/models/macbook_pro_14-inch_m5.glb" as="fetch" crossorigin>
     <link rel="preload" href="./assets/models/Ismail.glb" as="fetch" crossorigin>
     <link rel="modulepreload" href="./page-shell.js">
-    <link rel="modulepreload" href="./chunks/chunk-XYLYTUQ6.js">
+    <link rel="modulepreload" href="./chunks/chunk-G2Y7HXH7.js">
     <link rel="modulepreload" href="./chunks/chunk-VC46IEJQ.js">
     <link rel="modulepreload" href="./script.js">
-    <link rel="modulepreload" href="./chunks/chunk-RIKG7N5I.js">
-    <link rel="modulepreload" href="./chunks/chunk-22AWKQ47.js">
-    <link rel="modulepreload" href="./chunks/chunk-TVWNRDNR.js">
+    <link rel="modulepreload" href="./chunks/chunk-D7VHHW25.js">
+    <link rel="modulepreload" href="./chunks/chunk-MOJOB6SS.js">
+    <link rel="modulepreload" href="./chunks/chunk-5AY5BOPV.js">
 </head>
 <body data-stage="loading" data-view="room">
     <!-- The entrance: a plaster façade with a horseshoe arch. The workstation appears through
@@ -63,6 +63,14 @@
             <button id="sip-button" class="nav-button with-icon" type="button" hidden>Take a sip</button>
         </nav>
     </header>
+    <div id="ambience" role="group" aria-label="Room controls" hidden>
+        <button type="button" id="lamp-switch" aria-label="Floor lamp" title="Turn on the lamp" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l4 10H4L8 3Zm4 10v8m-4 0h8m1-8v4"/></svg>
+        </button>
+        <button type="button" id="music-switch" aria-label="Studio music" title="Play music" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-3v12M9 10l11-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></svg>
+        </button>
+    </div>
     <div id="tour-overlay" hidden>
         <div id="tour-pins"></div>
         <button id="tour-reset" type="button" hidden></button>
@@ -76,6 +84,7 @@
             <button id="tour-certificates" type="button" hidden>View certificates</button>
             <button id="tour-play" type="button" hidden>Play AtlasKick</button>
             <button id="tour-write" type="button" hidden>Open notebook</button>
+            <button id="tour-laptop" type="button" hidden>Open laptop</button>
             <button id="tour-turn" type="button" hidden>Turn the page</button>
         </div>
         <div class="tour-controls">
@@ -89,6 +98,24 @@
     </label>
     <svg id="object-tether" aria-hidden="true"><line/><circle r="4"/></svg>
     <div id="room-hover" aria-hidden="true" hidden></div>
+    <dialog id="phone-laptop" class="studio-window" aria-labelledby="phone-title">
+        <header>Portfolio desktop<button type="button" data-close aria-label="Close laptop">×</button></header>
+        <div class="studio-scene" aria-hidden="true"></div>
+        <section>
+            <h2 id="phone-title">Ismail Moussaoui</h2>
+            <p>Software &amp; AI Engineer · Casablanca</p>
+            <div><button type="button" data-projects>Projects</button><button type="button" data-about>About me</button></div>
+            <button type="button" data-play>✦ &nbsp;Play Zellige Pairs</button>
+        </section>
+    </dialog>
+    <dialog id="zellige" class="studio-window" aria-labelledby="pairs-title">
+        <header><h2 id="pairs-title">Zellige Pairs</h2><button type="button" data-close aria-label="Close game">×</button></header>
+        <section>
+            <output aria-live="polite"></output>
+            <div class="tile-board"></div>
+            <footer><span data-score></span><button type="button" data-restart>Shuffle</button></footer>
+        </section>
+    </dialog>
     <dialog id="kick-game" aria-label="AtlasKick, three shots">
         <header>
             <button data-project-link type="button">View AtlasKick <span aria-hidden="true">↗</span></button>
@@ -137,6 +164,7 @@
         <p id="loading-error"></p>
         <div id="loading-recovery" hidden>
             <a class="primary-button" id="project-fallback" href="./projects.html">Browse projects</a>
+                <a class="secondary-button" href="./Zellige-Pairs.html">Play Zellige Pairs</a>
             <a class="primary-button" href="./">Reload the studio</a>
             <a class="secondary-button" href="./assets/documents/Ismail-Moussaoui-Resume.pdf" target="_blank" rel="noopener">Open the CV (PDF)</a>
         </div>

@@ -251,11 +251,10 @@ for (const project of projects.filter(project => !project.artwork)) {
 const projectColors = new Map(projects.map(project => [project.id, project.color]));
 function projectColor(id) { return projectColors.get(id); }
 
+// Keep picking in sync with the last painted layout, including filtered results.
 function projectCardAt(win, x, y) {
-    if (x < win.x + 25 || x > win.x + win.w - 25 || y < win.y + 30 || y > win.y + win.h) return null;
-    const relativeY = y - (win.y + 110 - (win.scrollY || 0));
-    const index = Math.floor(relativeY / 115);
-    return relativeY >= 0 && relativeY % 115 <= 100 ? projects[index] || null : null;
+    if(y<win.y+88 || y>win.y+win.h) return null;
+    return win.cards?.find(card=>x>=card.x && x<=card.x+card.w && y>=card.y && y<=card.y+card.h)?.project || null;
 }
 
 const profile = {
