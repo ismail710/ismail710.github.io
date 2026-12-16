@@ -20,7 +20,7 @@
     <link rel="preload" href="./assets/models/macbook_pro_14-inch_m5.glb" as="fetch" crossorigin>
     <link rel="preload" href="./assets/models/Ismail.glb" as="fetch" crossorigin>
     <link rel="modulepreload" href="./page-shell.js">
-    <link rel="modulepreload" href="./chunks/chunk-G2Y7HXH7.js">
+    <link rel="modulepreload" href="./chunks/chunk-RKXCARX6.js">
     <link rel="modulepreload" href="./chunks/chunk-VC46IEJQ.js">
     <link rel="modulepreload" href="./script.js">
     <link rel="modulepreload" href="./chunks/chunk-D7VHHW25.js">
@@ -34,6 +34,13 @@
         <div class="threshold-wall"></div>
         <div class="threshold-frame">
             <p class="threshold-name">Ismail Moussaoui</p>
+            <div class="entry-portrait"><img src="./assets/profile/ismail-moussaoui.webp" fetchpriority="high" alt=""></div>
+            <div class="entry-rotate">
+                <svg viewBox="0 0 36 36" aria-hidden="true">
+                    <rect x="10" y="5" width="16" height="26" rx="3" transform="rotate(-40 18 18)"/>
+                    <path d="M21 3q11 1 12 13l-4-4m4 4 2-5M15 33Q4 32 3 20l4 4m-4-4-2 5"/>
+                </svg> Rotate for a wider view
+            </div>
             <svg class="threshold-arch" viewBox="-7 0 114 170" focusable="false">
                 <path class="arch-alfiz" d="M-17 170V-11H117V170"/>
                 <path class="arch-alfiz" d="M-13.5 170V-7.5H113.5V170"/>
@@ -43,7 +50,7 @@
                 <path class="arch-line" d="M0 170V84.37A57 57 0 1 1 100 84.37V170"/>
                 <path class="arch-progress" pathLength="1" d="M0 170V84.37A57 57 0 1 1 100 84.37V170"/>
             </svg>
-            <p class="threshold-role">Software and AI engineer, Casablanca</p>
+            <p class="threshold-role">Software &amp; AI engineer · Casablanca</p>
         </div>
     </div>
     <div class="room-vignette" aria-hidden="true"></div>
@@ -77,18 +84,23 @@
         <span id="tour-gesture" aria-hidden="true">Drag to look around</span>
     </div>
     <section id="phone-tour" aria-label="Studio tour" hidden>
-        <div class="tour-copy" aria-live="polite" aria-atomic="true">
-            <div class="tour-label"><span id="tour-place"></span><span id="tour-count"></span></div>
-            <h1 id="tour-title"></h1>
+        <div id="tour-details" hidden>
             <p id="tour-summary"></p>
-            <button id="tour-certificates" type="button" hidden>View certificates</button>
-            <button id="tour-play" type="button" hidden>Play AtlasKick</button>
-            <button id="tour-write" type="button" hidden>Open notebook</button>
-            <button id="tour-laptop" type="button" hidden>Open laptop</button>
-            <button id="tour-turn" type="button" hidden>Turn the page</button>
+            <div class="tour-actions">
+                <button type="button" id="tour-more"></button>
+                <button id="tour-certificates" type="button" hidden>View certificates</button>
+                <button id="tour-play" type="button" hidden>Play AtlasKick</button>
+                <button id="tour-write" type="button" hidden>Open notebook</button>
+                <button id="tour-laptop" type="button" hidden>Open laptop</button>
+                <button id="tour-turn" type="button" hidden>Turn the page</button>
+            </div>
         </div>
         <div class="tour-controls">
-            <button type="button" id="tour-more"></button>
+            <button type="button" id="tour-toggle" aria-expanded="false" aria-controls="tour-details">
+                <span class="tour-meta"><span id="tour-count"></span> <span id="tour-place"></span></span>
+                <span id="tour-title" aria-live="polite"></span>
+                <span class="tour-reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg><span id="tour-prompt">Details</span></span>
+            </button>
             <button type="button" id="tour-back" aria-label="Previous view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
             <button type="button" id="tour-next"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
         </div>
@@ -99,13 +111,21 @@
     <svg id="object-tether" aria-hidden="true"><line/><circle r="4"/></svg>
     <div id="room-hover" aria-hidden="true" hidden></div>
     <dialog id="phone-laptop" class="studio-window" aria-labelledby="phone-title">
-        <header>Portfolio desktop<button type="button" data-close aria-label="Close laptop">×</button></header>
-        <div class="studio-scene" aria-hidden="true"></div>
-        <section>
-            <h2 id="phone-title">Ismail Moussaoui</h2>
-            <p>Software &amp; AI Engineer · Casablanca</p>
-            <div><button type="button" data-projects>Projects</button><button type="button" data-about>About me</button></div>
-            <button type="button" data-play>✦ &nbsp;Play Zellige Pairs</button>
+        <header><h2 id="phone-title">Ismail Moussaoui</h2><button type="button" data-about>About me</button><button type="button" data-close aria-label="Close laptop">&times;</button></header>
+        <section class="phone-explorer" aria-label="File Explorer">
+            <div class="phone-path"><strong>Projects</strong><button type="button" data-projects>View all &rsaquo;</button></div>
+            <div data-featured></div>
+            <button type="button" data-play><span aria-hidden="true">&#10023;</span> Zellige Pairs <b>Play &#9656;</b></button>
+        </section>
+        <section class="phone-player" aria-label="Studio radio">
+            <div class="studio-scene" aria-hidden="true"></div>
+            <div class="phone-track"><strong data-track aria-live="polite"></strong><small>Studio radio &middot; Local music</small></div>
+            <div class="phone-transport">
+                <button type="button" data-track-step="-1" aria-label="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h3v14H4zM20 5v14L8 12z"/></svg></button>
+                <button type="button" data-music aria-label="Play music" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9Z"/><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
+                <button type="button" data-track-step="1" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5h3v14h-3zM4 5v14l12-7z"/></svg></button>
+            </div>
+            <a href="https://open.spotify.com/" target="_blank" rel="noopener">Open Spotify &nearr;</a>
         </section>
     </dialog>
     <dialog id="zellige" class="studio-window" aria-labelledby="pairs-title">
