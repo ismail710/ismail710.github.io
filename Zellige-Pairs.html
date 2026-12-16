@@ -49,6 +49,10 @@ main button:hover{background:#f7c580}
 .phone-player {display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;background:linear-gradient(#673f4e,#121212 85%);color:white;padding:12px 12px 7px}
 .studio-scene {width:64px;height:64px;border-radius:5px;overflow:hidden}
 .studio-scene canvas {width:100%;height:100%;object-fit:cover}
+.phone-track {min-width:0;max-width:100%}
+.phone-track strong {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.phone-sources {display:flex;align-items:center;justify-content:center;gap:4px}
+#phone-laptop .phone-sources button {padding:0 6px;font-size:14px}
 .phone-track small {display:block;color:#ddd;font-size:13px;margin-top:3px}
 .phone-transport {display:flex;align-items:center}
 .phone-transport button {width:44px;display:grid;place-items:center}
@@ -58,8 +62,10 @@ main button:hover{background:#f7c580}
 .phone-player a {color:white;text-decoration:none;display:flex;align-items:center;justify-content:center;font-size:14px;min-height:44px;padding:0 8px}
 @media (orientation:portrait), (max-width:559px) {
     .phone-player {grid-template-columns:64px 1fr auto}
+    .phone-sources {grid-column:1/-1}
+    .phone-player .phone-transport {grid-column:1/-1;justify-content:center}
+    .phone-player {row-gap:2px}
     .phone-track {grid-column:2/-1}
-    .phone-transport {grid-column:1/3}
 }
 @media (orientation:landscape) and (min-width:560px) {
     #phone-laptop[open] {width:min(96vw,740px);grid-template-columns:1.24fr 1fr}
@@ -99,6 +105,57 @@ main button:hover{background:#f7c580}
     #zellige footer {align-self:start;flex-direction:column;padding:0;gap:10px}
 }
 @media(prefers-reduced-motion:reduce) { .tile-board button,.tile-board span {transition:none} }
+
+/* The wall's slate doubles as a drawing surface, including on touch screens. */
+#chalk-editor {
+    width:min(94vw,852px,calc((100dvh - 152px) * 1.347 + 20px));
+    min-width:min(94vw,340px); max-width:none;max-height:96dvh;margin:auto;
+    background:#f9f5ec;color:var(--ink);padding:0 10px;border:0;border-radius:15px;
+    box-shadow:0 18px 70px #131d3470;font:500 16px var(--font-ui);
+    overscroll-behavior:contain;
+}
+#chalk-editor::backdrop {background:#111d34a1}
+#chalk-editor :is(header,.chalk-tray,[role=group],button) {display:flex;align-items:center}
+#chalk-editor header {padding:6px 0 6px 6px;gap:6px}
+#chalk-title {font:500 clamp(16px,3vw,21px)/1.1 var(--font-ui);margin:0 auto 0 0}
+#chalk-editor button {
+    color:var(--ink);background:transparent;min-height:44px;min-width:44px;justify-content:center;
+    gap:7px;padding:0 10px;border:0;border-radius:8px;cursor:pointer;font:inherit;touch-action:manipulation;
+}
+#chalk-editor button:disabled {opacity:.38;cursor:default}
+#chalk-editor button:focus-visible {outline:2px solid var(--cobalt)}
+#chalk-editor button:hover:enabled {background:#e5dfd2}
+#chalk-editor [data-done] {background:var(--cobalt);color:white;padding-inline:16px}
+#chalk-editor [data-done]:hover {background:var(--cobalt-deep)}
+#chalk-editor [data-skills] {color:var(--cobalt);white-space:nowrap}
+.chalk-frame {background:#614834;padding:7px;border-radius:5px;box-shadow:inset 0 0 0 2px #423129}
+.chalk-frame canvas {width:100%;height:auto;touch-action:none;user-select:none;cursor:crosshair}
+.chalk-tray {padding:5px 0;gap:3px;flex-wrap:wrap}
+.chalk-tray [role=group] {margin-right:auto;background:#2d3734;border-radius:9px}
+#chalk-editor [data-chalk]:hover {background:#445250}
+#chalk-editor [data-chalk]::before {
+    content:"";background:var(--chalk);width:23px;height:10px;border-radius:2px;
+    transform:rotate(-32deg);box-shadow:inset -4px -3px #0002;
+}
+#chalk-editor [data-chalk][aria-pressed=true]::before {outline:1.5px solid white;outline-offset:4px}
+.chalk-tray [data-theme] span {background:var(--slate);width:21px;height:21px;border-radius:50%;border:1px solid #18243766}
+@media (max-width:550px), (max-height:490px) {
+    #chalk-editor {font-size:14px}
+    #chalk-editor button {padding-inline:6px}
+    #chalk-editor [data-theme] {font-size:0;gap:0}
+    .chalk-tray {gap:0}
+    #chalk-editor [data-done] {padding-inline:10px}
+}
+@media (max-height:440px) and (orientation:landscape) {
+    #chalk-editor[open] {
+        width:min(96vw,calc((94dvh - 69px)*1.347 + 161px));display:grid;grid-template-columns:1fr 130px;
+        align-items:center;padding-bottom:8px;
+    }
+    #chalk-editor header {grid-column:1/-1;padding:2px 0}
+    #chalk-editor .chalk-tray {flex-direction:column;padding:0}
+    .chalk-tray [role=group] {margin:auto}
+    #chalk-editor .chalk-tray [data-theme] {font-size:14px;gap:5px}
+}
 
 </style>
     <link rel="icon" href="./assets/ui/favicon.svg" type="image/svg+xml">
@@ -348,13 +405,15 @@ function createLaptopDialogs({wall, panel, invalidate, music, tracks, featured=[
     const control=mobile.querySelector('[data-music]');
     function syncMusic(){
         if(!music)return;
-        const {track,playing}=music.status();
+        const {track,playing,title,error}=music.status();
         control.setAttribute('aria-pressed',String(playing));
         control.setAttribute('aria-label',playing?'Pause music':'Play music');
-        mobile.querySelector('[data-track]').textContent=tracks[track].title;
-        wall.style.objectPosition=['80% 56%','48% 56%','66% 56%'][track];
+        mobile.querySelector('[data-track]').textContent=title || tracks[track].title;
+        mobile.querySelector('.phone-track small').textContent=error || (title?'From this device':'Studio radio \u00b7 Local music');
+        wall.style.objectPosition=['80% 56%','48% 56%','66% 56%'][track%tracks.length];
     }
     control.onclick=()=>music();
+    mobile.querySelector('[data-open-audio]').onclick=()=>music.pickFile();
     for(const button of mobile.querySelectorAll('[data-track-step]')){
         button.onclick=()=>music.select(music.status().track+Number(button.dataset.trackStep));
     }

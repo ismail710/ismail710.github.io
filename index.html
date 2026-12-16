@@ -20,12 +20,12 @@
     <link rel="preload" href="./assets/models/macbook_pro_14-inch_m5.glb" as="fetch" crossorigin>
     <link rel="preload" href="./assets/models/Ismail.glb" as="fetch" crossorigin>
     <link rel="modulepreload" href="./page-shell.js">
-    <link rel="modulepreload" href="./chunks/chunk-RKXCARX6.js">
+    <link rel="modulepreload" href="./chunks/chunk-7MFIFOL2.js">
     <link rel="modulepreload" href="./chunks/chunk-VC46IEJQ.js">
     <link rel="modulepreload" href="./script.js">
-    <link rel="modulepreload" href="./chunks/chunk-D7VHHW25.js">
-    <link rel="modulepreload" href="./chunks/chunk-MOJOB6SS.js">
-    <link rel="modulepreload" href="./chunks/chunk-5AY5BOPV.js">
+    <link rel="modulepreload" href="./chunks/chunk-TCE4GXTA.js">
+    <link rel="modulepreload" href="./chunks/chunk-KGHGRMR4.js">
+    <link rel="modulepreload" href="./chunks/chunk-ZXBAPLCX.js">
 </head>
 <body data-stage="loading" data-view="room">
     <!-- The entrance: a plaster façade with a horseshoe arch. The workstation appears through
@@ -90,6 +90,7 @@
                 <button type="button" id="tour-more"></button>
                 <button id="tour-certificates" type="button" hidden>View certificates</button>
                 <button id="tour-play" type="button" hidden>Play AtlasKick</button>
+                <button id="tour-draw" type="button" hidden>Draw on board</button>
                 <button id="tour-write" type="button" hidden>Open notebook</button>
                 <button id="tour-laptop" type="button" hidden>Open laptop</button>
                 <button id="tour-turn" type="button" hidden>Turn the page</button>
@@ -125,7 +126,10 @@
                 <button type="button" data-music aria-label="Play music" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9Z"/><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
                 <button type="button" data-track-step="1" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5h3v14h-3zM4 5v14l12-7z"/></svg></button>
             </div>
-            <a href="https://open.spotify.com/" target="_blank" rel="noopener">Open Spotify &nearr;</a>
+            <div class="phone-sources">
+                <button type="button" data-open-audio>Open MP3</button>
+                <a href="https://open.spotify.com/" target="_blank" rel="noopener">Spotify &nearr;</a>
+            </div>
         </section>
     </dialog>
     <dialog id="zellige" class="studio-window" aria-labelledby="pairs-title">
@@ -147,6 +151,25 @@
             <button data-kick type="button" autofocus>Kick</button>
         </footer>
     </dialog>
+    <dialog id="chalk-editor" aria-labelledby="chalk-title">
+        <header>
+            <h2 id="chalk-title">Draw on the board</h2>
+            <button type="button" data-skills>All skills</button>
+            <button type="button" data-done>Done</button>
+        </header>
+        <div class="chalk-frame"></div>
+        <div class="chalk-tray">
+            <div role="group" aria-label="Chalk colour">
+                <button type="button" data-chalk="#fff9e5" aria-label="White chalk" aria-pressed="true"></button>
+                <button type="button" data-chalk="#ffd088" aria-label="Gold chalk" aria-pressed="false"></button>
+                <button type="button" data-chalk="#90dfef" aria-label="Blue chalk" aria-pressed="false"></button>
+            </div>
+            <button type="button" data-theme aria-label="Change background gradient" title="Change background gradient"><span aria-hidden="true"></span>Background</button>
+            <button type="button" data-undo disabled>Undo</button>
+            <button type="button" data-clear disabled>Clear</button>
+        </div>
+    </dialog>
+
     <dialog id="desk-notes" aria-labelledby="notes-title">
         <section class="notes-sheet">
             <header>
