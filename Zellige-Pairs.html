@@ -106,55 +106,71 @@ main button:hover{background:#f7c580}
 }
 @media(prefers-reduced-motion:reduce) { .tile-board button,.tile-board span {transition:none} }
 
-/* The wall's slate doubles as a drawing surface, including on touch screens. */
-#chalk-editor {
-    width:min(94vw,852px,calc((100dvh - 152px) * 1.347 + 20px));
-    min-width:min(94vw,340px); max-width:none;max-height:96dvh;margin:auto;
-    background:#f9f5ec;color:var(--ink);padding:0 10px;border:0;border-radius:15px;
-    box-shadow:0 18px 70px #131d3470;font:500 16px var(--font-ui);
-    overscroll-behavior:contain;
+/* White wall relief. The transparent square sits over its real 3D surface. */
+#wall-panel {
+    --side:min(92vw,calc(100dvh - 154px));
+    inset:0; width:100%; height:100dvh; max-width:none; max-height:none;
+    margin:0; padding:0; border:0; background:none; overflow:hidden;
+    color:var(--ink); font:500 16px/1.3 var(--font-ui); user-select:none;
 }
-#chalk-editor::backdrop {background:#111d34a1}
-#chalk-editor :is(header,.chalk-tray,[role=group],button) {display:flex;align-items:center}
-#chalk-editor header {padding:6px 0 6px 6px;gap:6px}
-#chalk-title {font:500 clamp(16px,3vw,21px)/1.1 var(--font-ui);margin:0 auto 0 0}
-#chalk-editor button {
-    color:var(--ink);background:transparent;min-height:44px;min-width:44px;justify-content:center;
-    gap:7px;padding:0 10px;border:0;border-radius:8px;cursor:pointer;font:inherit;touch-action:manipulation;
+#wall-panel::backdrop {background:transparent}
+#wall-panel[open] {display:grid;place-items:center}
+.relief-layout {display:grid;justify-items:center;align-items:center;gap:18px}
+#wall-panel [data-relief] {
+    width:var(--side); height:var(--side); padding:0; cursor:pointer; touch-action:none;
+    background:transparent; border:0; position:relative; display:block;
+    box-shadow:0 6px 25px #3423132b,0 0 0 150vmax #211e1b54;
 }
-#chalk-editor button:disabled {opacity:.38;cursor:default}
-#chalk-editor button:focus-visible {outline:2px solid var(--cobalt)}
-#chalk-editor button:hover:enabled {background:#e5dfd2}
-#chalk-editor [data-done] {background:var(--cobalt);color:white;padding-inline:16px}
-#chalk-editor [data-done]:hover {background:var(--cobalt-deep)}
-#chalk-editor [data-skills] {color:var(--cobalt);white-space:nowrap}
-.chalk-frame {background:#614834;padding:7px;border-radius:5px;box-shadow:inset 0 0 0 2px #423129}
-.chalk-frame canvas {width:100%;height:auto;touch-action:none;user-select:none;cursor:crosshair}
-.chalk-tray {padding:5px 0;gap:3px;flex-wrap:wrap}
-.chalk-tray [role=group] {margin-right:auto;background:#2d3734;border-radius:9px}
-#chalk-editor [data-chalk]:hover {background:#445250}
-#chalk-editor [data-chalk]::before {
-    content:"";background:var(--chalk);width:23px;height:10px;border-radius:2px;
-    transform:rotate(-32deg);box-shadow:inset -4px -3px #0002;
+#wall-panel button:focus-visible {outline:3px solid #3666cd;outline-offset:3px}
+.relief-card {
+    position:relative;background:var(--paper); border-radius:16px;
+    padding:13px 16px 10px; box-shadow:0 8px 28px #2c211939;
 }
-#chalk-editor [data-chalk][aria-pressed=true]::before {outline:1.5px solid white;outline-offset:4px}
-.chalk-tray [data-theme] span {background:var(--slate);width:21px;height:21px;border-radius:50%;border:1px solid #18243766}
-@media (max-width:550px), (max-height:490px) {
-    #chalk-editor {font-size:14px}
-    #chalk-editor button {padding-inline:6px}
-    #chalk-editor [data-theme] {font-size:0;gap:0}
-    .chalk-tray {gap:0}
-    #chalk-editor [data-done] {padding-inline:10px}
+.relief-head,.relief-actions,.relief-buttons,[data-paints] {display:flex;align-items:center}
+.relief-head {font-size:14px;color:var(--ink-soft);justify-content:space-between;gap:14px;margin:0 4px 6px}
+.relief-head output {font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px}
+.relief-actions {gap:20px}
+.relief-buttons {gap:5px}
+.relief-card button {
+    min-height:44px;min-width:44px;padding:0 12px;border:0;border-radius:9px;
+    font:inherit;color:inherit;background:none;cursor:pointer;touch-action:manipulation;
 }
-@media (max-height:440px) and (orientation:landscape) {
-    #chalk-editor[open] {
-        width:min(96vw,calc((94dvh - 69px)*1.347 + 161px));display:grid;grid-template-columns:1fr 130px;
-        align-items:center;padding-bottom:8px;
-    }
-    #chalk-editor header {grid-column:1/-1;padding:2px 0}
-    #chalk-editor .chalk-tray {flex-direction:column;padding:0}
-    .chalk-tray [role=group] {margin:auto}
-    #chalk-editor .chalk-tray [data-theme] {font-size:14px;gap:5px}
+.relief-card button:disabled {opacity:.4;cursor:default}
+.relief-buttons button:hover:enabled {background:#ece9df}
+.relief-buttons [data-done] {color:#fff;background:var(--cobalt);padding:0 18px}
+.relief-buttons [data-done]:hover:enabled {background:var(--cobalt-deep)}
+.relief-buttons [data-fill] {color:var(--cobalt)}
+[data-paints] button {padding:0;display:grid;place-items:center}
+[data-paints] button::after {
+    content:'';display:block;width:29px;height:29px;border-radius:50%;
+    background:var(--paint);box-shadow:inset 0 1px 2px #0002;
+}
+[data-paints] button[aria-pressed=true]::after {outline:2px solid var(--paint);outline-offset:3px}
+[data-paints] button:hover::after {transform:scale(1.08)}
+@media(max-width:540px) {
+    #wall-panel {--side:min(92vw,calc(100dvh - 203px))}
+    .relief-card {width:min(92vw,354px);padding:12px 10px}
+    .relief-layout {gap:13px}
+    .relief-head {font-size:13px}
+    .relief-actions {flex-direction:column;gap:6px}
+    .relief-buttons,[data-paints] {justify-content:space-between;width:100%}
+}
+@media(orientation:landscape) and (max-height:540px) and (min-width:501px) {
+    #wall-panel {--side:min(calc(100vw - 288px),calc(100dvh - 36px))}
+    .relief-layout {grid-template-columns:auto auto;gap:14px}
+    .relief-card {width:244px;padding:12px}
+    .relief-actions {flex-direction:column;gap:12px}
+    .relief-head {font-size:14px;margin-bottom:14px}
+    .relief-card button {font-size:15px}
+    .relief-buttons {width:100%;justify-content:space-between}
+}
+@media(orientation:landscape) and (max-width:500px) {
+    #wall-panel {--side:min(calc(100vw - 200px),calc(100dvh - 32px))}
+    .relief-layout {grid-template-columns:auto 160px}
+    .relief-card {width:160px}
+    .relief-head output {display:none}
+    [data-paints],.relief-buttons {flex-wrap:wrap;justify-content:center}
+    .relief-card button {font-size:14px}
 }
 
 </style>

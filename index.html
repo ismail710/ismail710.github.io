@@ -23,9 +23,9 @@
     <link rel="modulepreload" href="./chunks/chunk-7MFIFOL2.js">
     <link rel="modulepreload" href="./chunks/chunk-VC46IEJQ.js">
     <link rel="modulepreload" href="./script.js">
-    <link rel="modulepreload" href="./chunks/chunk-TCE4GXTA.js">
-    <link rel="modulepreload" href="./chunks/chunk-KGHGRMR4.js">
-    <link rel="modulepreload" href="./chunks/chunk-ZXBAPLCX.js">
+    <link rel="modulepreload" href="./chunks/chunk-ZD4MXN7J.js">
+    <link rel="modulepreload" href="./chunks/chunk-FKW5OGLE.js">
+    <link rel="modulepreload" href="./chunks/chunk-QGYRD4TH.js">
 </head>
 <body data-stage="loading" data-view="room">
     <!-- The entrance: a plaster façade with a horseshoe arch. The workstation appears through
@@ -90,7 +90,7 @@
                 <button type="button" id="tour-more"></button>
                 <button id="tour-certificates" type="button" hidden>View certificates</button>
                 <button id="tour-play" type="button" hidden>Play AtlasKick</button>
-                <button id="tour-draw" type="button" hidden>Draw on board</button>
+                <button id="tour-color" type="button" hidden>Color the white panel</button>
                 <button id="tour-write" type="button" hidden>Open notebook</button>
                 <button id="tour-laptop" type="button" hidden>Open laptop</button>
                 <button id="tour-turn" type="button" hidden>Turn the page</button>
@@ -140,6 +140,25 @@
             <footer><span data-score></span><button type="button" data-restart>Shuffle</button></footer>
         </section>
     </dialog>
+    <dialog id="wall-panel" aria-label="Color the white wall panel">
+        <div class="relief-layout">
+            <button type="button" data-relief aria-label="Color a band. Press Enter to color the next band." aria-describedby="relief-tip"></button>
+            <div class="relief-card">
+                <div class="relief-head">
+                    <span id="relief-tip">Tap a band or slide across the panel</span>
+                    <output aria-label="Bands colored">0 / 21</output>
+                </div>
+                <div class="relief-actions">
+                    <div role="group" aria-label="Paint colors" data-paints></div>
+                    <div class="relief-buttons">
+                        <button type="button" data-fill>Fill all</button>
+                        <button type="button" data-reset disabled>Reset</button>
+                        <button type="button" data-done>Done</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </dialog>
     <dialog id="kick-game" aria-label="AtlasKick, three shots">
         <header>
             <button data-project-link type="button">View AtlasKick <span aria-hidden="true">↗</span></button>
@@ -151,25 +170,6 @@
             <button data-kick type="button" autofocus>Kick</button>
         </footer>
     </dialog>
-    <dialog id="chalk-editor" aria-labelledby="chalk-title">
-        <header>
-            <h2 id="chalk-title">Draw on the board</h2>
-            <button type="button" data-skills>All skills</button>
-            <button type="button" data-done>Done</button>
-        </header>
-        <div class="chalk-frame"></div>
-        <div class="chalk-tray">
-            <div role="group" aria-label="Chalk colour">
-                <button type="button" data-chalk="#fff9e5" aria-label="White chalk" aria-pressed="true"></button>
-                <button type="button" data-chalk="#ffd088" aria-label="Gold chalk" aria-pressed="false"></button>
-                <button type="button" data-chalk="#90dfef" aria-label="Blue chalk" aria-pressed="false"></button>
-            </div>
-            <button type="button" data-theme aria-label="Change background gradient" title="Change background gradient"><span aria-hidden="true"></span>Background</button>
-            <button type="button" data-undo disabled>Undo</button>
-            <button type="button" data-clear disabled>Clear</button>
-        </div>
-    </dialog>
-
     <dialog id="desk-notes" aria-labelledby="notes-title">
         <section class="notes-sheet">
             <header>
