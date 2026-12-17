@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Zellige Pairs · Ismail Moussaoui</title>
+<title>Byte Run · Ismail Moussaoui</title>
 <style>
 :root{--font-ui:"Segoe UI",system-ui,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:#101e36;color:#fff9e8;font-family:var(--font-ui)}
-canvas{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:77% center;z-index:-2}
+body>canvas{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:77% center;z-index:-2}
 main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:6vw;background:linear-gradient(90deg,#101e3699,transparent 72%)}
 small{letter-spacing:.19em;text-transform:uppercase;color:#f7c580;font-weight:bold}
 h1{font-size:clamp(36px,6vw,88px);line-height:1.1;margin:.34em 0 .24em}
@@ -73,39 +73,36 @@ main button:hover{background:#f7c580}
     .phone-player {display:flex;flex-direction:column;text-align:center;justify-content:center;gap:4px}
     .studio-scene {width:clamp(64px,23dvh,126px);height:clamp(64px,23dvh,126px)}
 }
-#zellige [data-restart] {color:#152342;background:#fff9e8}
-#zellige section {padding:0 clamp(12px,2vw,22px) 12px; background:linear-gradient(#152342,#233758)}
-#zellige output {display:block; text-align:center; padding:4px 0 14px; color:#f7c580; font-size:clamp(16px,3dvh,22px)}
-.tile-board {
-    display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(6px,1.3vmin,11px);
-    width:min(100%, max(238px, 131dvh - 216px)); margin:auto;
+#byte-run {
+    width:min(94vw,590px);background:#101d32;color:#edf3ff;border:1px solid #496386;
+    font-family:"Segoe UI",system-ui,sans-serif;
 }
-.tile-board button {
-    position:relative; aspect-ratio:1; padding:0; width:100%; border-radius:7px; 
-    background:repeating-linear-gradient(45deg,#17325a 0 7px,#203e66 7px 9px);
-    border:1px solid #ceaa6d; box-shadow:0 3px 0 #0a142b; transition:transform .18s ease;
+#byte-run header {height:45px;padding-left:19px}
+#byte-title {font-weight:700;letter-spacing:.02em}
+#byte-run section {padding:0 13px 14px}
+#byte-run canvas {display:block;width:min(100%,max(246px,138dvh - 360px));height:auto;margin:auto;cursor:pointer;touch-action:none}
+#byte-run canvas:focus-visible {outline:2px solid #71efc6;outline-offset:2px;border-radius:12px}
+.run-tools {display:grid;gap:8px;justify-items:center;align-content:center;text-align:center;padding-top:10px}
+.run-tools [data-score],.run-tools small {color:#b3c9e4;font-size:13px}
+.run-tools code {color:#71efc6;font:600 16px/1.35 monospace}
+.run-tools output {color:#ffcb6f;font-size:15px;min-height:1.4em}
+.run-pad {display:flex;gap:6px}
+#byte-run .run-pad button {background:#263f62;width:45px;font:600 22px system-ui;border-radius:9px;touch-action:manipulation}
+#byte-run .run-pad button:is(:hover,:active) {background:#405f88}
+#byte-run [data-restart] {background:#71efc6;color:#102337;font-weight:650;min-width:130px;border-radius:10px;padding-inline:14px}
+@media (orientation:landscape) and (max-height:590px) {
+    #byte-run {width:min(97vw,860px);max-height:98dvh}
+    #byte-run section {display:grid;grid-template-columns:minmax(0,1fr) clamp(202px,34%,260px);gap:10px;padding:0 9px 8px}
+    #byte-run canvas {width:min(100%,135dvh - 78px)}
+    .run-tools {gap:5px;padding-top:0}
+    .run-tools small {display:none}
 }
-.tile-board button::before,.tile-board button::after {
-    content:""; position:absolute; inset:24%; border:2px solid #ecc685; border-radius:2px;
+@media (max-height:295px) {
+    #byte-run header {height:35px}
+    .run-tools {gap:3px}
+    .run-tools output {font-size:13px}
+    .run-tools [data-score] {font-size:12px}
 }
-.tile-board button::after {transform:rotate(45deg)}
-.tile-board span {position:absolute; inset:0; overflow:hidden; border-radius:6px; transform:rotateY(90deg); transition:transform .18s ease-in}
-.tile-board svg {display:block;width:100%;height:100%}
-.tile-board .up span {transform:rotateY(0); z-index:1}
-.tile-board .paired {transform:scale(.94);cursor:default;border-color:#77d2bd;box-shadow:0 0 0 2px #77d2bd}
-@media(hover:hover) { .tile-board button:not(.up):hover {transform:translateY(-3px);background:#305388} }
-#zellige footer {padding:14px 0 0;gap:5px;font-size:clamp(13px,3.6vw,16px)}
-#zellige [data-restart] {padding:0 13px;border-radius:8px;flex-shrink:0}
-#zellige.complete [data-restart] {background:#f7c580}
-@media (max-height:410px) and (orientation:landscape) {
-    #zellige {width:min(95vw,690px)}
-    #zellige section {display:grid; grid-template-columns:1fr 36%; column-gap:14px; padding:2px 14px 12px}
-    .tile-board {grid-column:1;grid-row:1/3;width:min(100%, 121dvh - 76px)}
-    #zellige output {align-self:end}
-    #zellige footer {align-self:start;flex-direction:column;padding:0;gap:10px}
-}
-@media(prefers-reduced-motion:reduce) { .tile-board button,.tile-board span {transition:none} }
-
 /* White wall relief. The transparent square sits over its real 3D surface. */
 #wall-panel {
     --side:min(92vw,calc(100dvh - 154px));
@@ -223,15 +220,26 @@ body[data-theme=dark] #lamp-switch {background:#0f192b;color:#ffcf87}
 </head>
 <body>
 <canvas aria-hidden="true" width="1024" height="600"></canvas>
-<main><small>Ismail Moussaoui · Casablanca</small><h1>Zellige Pairs</h1>
-<p>Find six matching pairs of Moroccan tiles in as few moves as you can.</p>
+<main><small>Ismail Moussaoui · Casablanca</small><h1>Byte Run</h1>
+<p>Collect the code chips in order, dodge red bugs and reach the green terminal.</p>
 <button type="button" id="play">Play game &nbsp; →</button></main>
-<dialog id="zellige" class="studio-window" aria-labelledby="pairs-title">
-        <header><h2 id="pairs-title">Zellige Pairs</h2><button type="button" data-close aria-label="Close game">×</button></header>
+<dialog id="byte-run" class="studio-window" aria-labelledby="byte-title">
+        <header><h2 id="byte-title">Byte Run</h2><button type="button" data-close aria-label="Close game">×</button></header>
         <section>
-            <output aria-live="polite"></output>
-            <div class="tile-board"></div>
-            <footer><span data-score></span><button type="button" data-restart>Shuffle</button></footer>
+            <canvas width="780" height="540" tabindex="0" aria-label="Code maze. Use arrows or WASD to move. Collect the numbers in order, then reach the green terminal."></canvas>
+            <div class="run-tools">
+                <span data-score></span>
+                <code></code>
+                <output aria-live="polite"></output>
+                <div class="run-pad" role="group" aria-label="Move the robot">
+                    <button type="button" data-step="ArrowLeft" aria-label="Left">←</button>
+                    <button type="button" data-step="ArrowUp" aria-label="Up">↑</button>
+                    <button type="button" data-step="ArrowDown" aria-label="Down">↓</button>
+                    <button type="button" data-step="ArrowRight" aria-label="Right">→</button>
+                </div>
+                <small>Tap a path, swipe or use arrow keys</small>
+                <button type="button" data-restart>Restart</button>
+            </div>
         </section>
     </dialog>
 <script>
@@ -327,132 +335,248 @@ function paintSkyline(c, night='#152342', paper='#fff9e8', gold='#f7c580') {
     dusk.addColorStop(0,'#101e36aa'); dusk.addColorStop(.56,'#101e3675'); dusk.addColorStop(1,'#101e3600');
     rect(0,0,1024,600,dusk);
 }
-// Six ceramic motifs, each identifiable by shape as well as colour.
-const motifs = [
-    ['Jade star','#126d66',8,30,19],
-    ['Saffron sun','#aa531e',12,25,14],
-    ['Cobalt flower','#2747a3',6,21,22],
-    ['Ruby diamond','#9e3850',4,22,15],
-    ['Violet rosette','#633d89',10,34,23],
-    ['Ocean cross','#166487',4,38,26]
+// Byte Run is turn-based. No timers run while the player is thinking.
+// A click queues a short walk, while arrows and swipes take single steps.
+const courses=[
+    {
+        map:[
+            '#############',
+            '#@..1...#..2#',
+            '#.#.###.#.#.#',
+            '#.#.......#.#',
+            '#.###.#.###.#',
+            '#...#.#.....#',
+            '###.#.###.#.#',
+            '#3........#E#',
+            '#############'
+        ],
+        bugs:[[3,3,8,3]],tokens:['print(', '"Hi!"', ')'],result:'Hi!'
+    },{
+        map:[
+            '#############',
+            '#@..#..2....#',
+            '#.#.#.#####.#',
+            '#.#...#...#.#',
+            '#1###.#.#.#3#',
+            '#.....#.#...#',
+            '#.###.#.###.#',
+            '#E..#......4#',
+            '#############'
+        ],
+        bugs:[[5,2,5,6],[7,7,10,7]],tokens:['len','(', '"byte"', ')'],result:'4'
+    },{
+        map:[
+            '#############',
+            '#@....#...3.#',
+            '#.###.#.###.#',
+            '#..2......#.#',
+            '###.###.#.#.#',
+            '#1..#...#..4#',
+            '#.#.#.###.#.#',
+            '#...#E....#.#',
+            '#############'
+        ],
+        bugs:[[3,3,8,3],[7,1,11,1],[9,4,9,7]],
+        tokens:['sum(', '[2, ', '3, 5]', ')'],result:'10'
+    }
 ];
+const directions={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
+const storageKey='portfolio.byteRun.best';
 
-function star(n,inner,outer,offset=0) {
-    return Array.from({length:n*2},(_,i)=>{
-        const angle=i*Math.PI/n + offset;
-        const r=i%2 ? inner : outer;
-        return [50+Math.cos(angle)*r,50+Math.sin(angle)*r].map(Math.round).join(',');
-    }).join(' ');
-}
-
-function ceramic([,color,n,inner,center]) {
-    return `<svg viewBox="0 0 100 100" aria-hidden="true">
-        <rect width="100" height="100" fill="#fff7dd"/>
-        <path fill="${color}" d="M0 0h30L0 30zM100 0H70l30 30zM0 100V70l30 30zM100 100V70L70 100z"/>
-        <polygon points="${star(n,inner,47)}" fill="${color}" stroke="#fff7dd" stroke-width="2"/>
-        <polygon points="${star(n,inner*.86,40)}" fill="none" stroke="#f8c778" stroke-width="1.5"/>
-        <polygon points="${star(n,center*.61,center,Math.PI/n)}" fill="#fff7dd"/>
-        <circle cx="50" cy="50" r="6" fill="#ce8844"/>
-    </svg>`;
-}
-
-function shufflePairs(random=Math.random) {
-    const deck=Array.from({length:12},(_,i)=>i%6);
-    for(let i=deck.length-1;i>0;i--){
-        const j=Math.floor(random()*(i+1));
-        [deck[i],deck[j]]=[deck[j],deck[i]];
+function createRun(refresh=()=>{}){
+    let timer;
+    const state={restart,step,go,key,advance,stop,best:0};
+    try{state.best=Number(localStorage.getItem(storageKey))||0;}catch{}
+    function stop(){clearTimeout(timer);timer=null;}
+    function load(index){
+        stop();
+        const level=courses[index];
+        Object.assign(state,{level,index,phase:'playing',count:0,turn:0,x:1,y:1,
+            message:'Collect 1 first. Avoid the red bugs.'});
+        bugs();
     }
-    return deck;
-}
-
-// One round can move between the 3D display and the accessible touch dialog.
-function createPairs(refresh) {
-    const key='portfolio.zellige.best';
-    let timer, first;
-    const round={restart,flip};
-    try {round.best=Number(localStorage.getItem(key)) || 0;} catch {}
     function restart(){
-        clearTimeout(timer);
-        timer=first=null;
-        round.tiles=shufflePairs().map(id=>({id,up:false,paired:false}));
-        round.moves=round.pairs=0;
-        round.message='Turn over two tiles to find a pair.';
-        refresh(round,true);
+        Object.assign(state,{moves:0,lives:3});
+        load(0);refresh();
     }
-    function flip(i){
-        const t=round.tiles[i];
-        if(timer || t.up)return;
-        t.up=true;
-        if(!first){
-            first=t;
-            round.message=motifs[t.id][0]+'. Find its pair.';
-        } else {
-            const other=first;
-            first=null;
-            round.moves++;
-            if(t.id===other.id){
-                t.paired=other.paired=true;
-                round.pairs++;
-                round.message='A match! '+(6-round.pairs)+' to go.';
-                if(round.pairs===6){
-                    const record=!round.best || round.moves<round.best;
-                    if(record){
-                        round.best=round.moves;
-                        try{localStorage.setItem(key,String(round.best));}catch{}
-                    }
-                    round.message=round.moves===6?'Perfect round!':record?'Mosaic complete. New best!':'Mosaic complete!';
+    function bugs(){
+        state.enemies=state.level.bugs.map(([x,y,u,v])=>{
+            const span=Math.abs(u-x)+Math.abs(v-y);
+            const k=span-Math.abs((state.turn%(span*2))-span);
+            return [x+k*Math.sign(u-x),y+k*Math.sign(v-y)];
+        });
+    }
+    function advance(){
+        if(state.phase==='next'){load(state.index+1);refresh();}
+        else restart();
+    }
+    function walk(dx,dy){
+        if(state.phase!=='playing')return false;
+        const x=state.x+dx,y=state.y+dy;
+        const cell=state.level.map[y]?.[x];
+        if(!cell||cell==='#')return false;
+        const previous=state.enemies;
+        state.turn++;state.moves++;bugs();
+        const collided=state.enemies.some(([a,b],i)=>(x===a&&y===b)||
+            (previous[i][0]===x&&previous[i][1]===y&&a===state.x&&b===state.y));
+        if(collided){
+            state.lives--;state.x=1;state.y=1;state.turn=0;bugs();
+            state.message=state.lives?'Bug caught you. Chips kept!':'Out of lives. Try another run.';
+            if(!state.lives)state.phase='lost';
+            refresh();return false;
+        }
+        state.x=x;state.y=y;
+        if(Number(cell)===state.count+1)state.count++;
+        const ready=state.count===state.level.tokens.length;
+        state.message=ready?'Go to the green terminal to run your code.':'Next chip: '+(state.count+1)+'   ·   Avoid the bugs';
+        if(ready && cell==='E'){
+            const won=state.index===courses.length-1;
+            state.phase=won?'won':'next';
+            if(won&&(!state.best||state.moves<state.best)){
+                state.best=state.moves;
+                try{localStorage.setItem(storageKey,String(state.best));}catch{}
+            }
+            state.message='Output: '+state.level.result+(won?'   ·   All programs complete!':'   ·   Program complete!');
+        }
+        refresh();
+        return state.phase==='playing';
+    }
+    function step(dx,dy){stop();walk(dx,dy);}
+    function key(k){
+        const dir=directions[k]||directions[({w:'ArrowUp',s:'ArrowDown',a:'ArrowLeft',d:'ArrowRight'})[k.toLowerCase()]];
+        if(dir){step(...dir);return true;}
+        if(k==='Enter'&&state.phase!=='playing'){advance();return true;}
+        return false;
+    }
+    function go(x,y){
+        stop();
+        if(state.phase!=='playing')return;
+        const queue=[[state.x,state.y,[]]],seen=new Set([state.x+state.y*13]);
+        for(const [a,b,steps] of queue){
+            if(a===x && b===y){
+                let i=0;
+                function tick(){
+                    if(i<steps.length && walk(...steps[i++]) && i<steps.length)timer=setTimeout(tick,125);
                 }
-            }else{
-                round.message='Try another pair.';
-                timer=setTimeout(()=>{
-                    t.up=other.up=false;
-                    timer=null;
-                    refresh(round);
-                },850);
+                tick();return;
+            }
+            for(const dir of Object.values(directions)){
+                const nx=a+dir[0],ny=b+dir[1],id=nx+ny*13;
+                if(state.level.map[ny][nx]==='#'||seen.has(id))continue;
+                seen.add(id);
+                queue.push([nx,ny,[...steps,dir]]);
             }
         }
-        refresh(round);
     }
-    return round;
+    load(0);state.moves=0;state.lives=3;
+    return state;
+}
+
+function runLabel(r){
+    return 'Level '+(r.index+1)+'/3  ·  '+r.moves+(r.moves===1?' move':' moves')+'  ·  '+r.lives+' ♥'+(r.best?'  ·  Best '+r.best:'');
+}
+function runButton(r){
+    return r.phase==='playing'?'Restart':r.phase==='next'?'Next level':'Play again';
+}
+
+function drawRun(c,r,left,top,unit){
+    c.save();c.translate(left,top);c.scale(unit/40,unit/40);
+    function box(x,y,w,h,radius,color){
+        c.beginPath();c.roundRect(x,y,w,h,radius);c.fillStyle=color;c.fill();
+    }
+    const mint='#71efc6',blue='#0c1a2c';
+    box(0,0,520,360,13,blue);
+    c.textBaseline='middle';c.textAlign='center';
+    for(const [row,line] of r.level.map.entries())for(const [col,ch] of [...line].entries()){
+        const x=col*40+20,y=row*40+20;
+        if(ch==='#'){
+            box(x-19,y-19,38,38,7,'#294261');
+            box(x-18,y-18,36,31,6,'#345379');
+            box(x-13,y-16,26,2,1,'#537ba1');
+        }else if(ch==='E'){
+            const open=r.count===r.level.tokens.length;
+            box(x-17,y-15,34,30,6,open?mint:'#37867c');
+            c.font='bold 20px monospace';c.fillStyle=blue;c.fillText('>_',x,y);
+        }else if(+ch>r.count){
+            const next=+ch===r.count+1;
+            if(next)box(x-19,y-19,38,38,12,'#fabe542e');
+            box(x-14,y-14,28,28,8,next?'#ffcb6f':'#9eb2cc');
+            c.font='bold 21px monospace';c.fillStyle=blue;c.fillText(ch,x,y+1);
+        }else box(x-2,y-2,4,4,2,'#3a5671');
+    }
+    for(const [a,b] of r.enemies){
+        const x=a*40+20,y=b*40+20;
+        for(const side of [-1,1]){
+            for(const k of [-8,0,8])box(x+side*13-4,y+k-1.6,8,3.2,1.5,'#ff786c');
+            box(x+side*7-2,y-17,4,9,2,'#ff786c');
+        }
+        box(x-12,y-13,24,27,10,'#ff786c');
+        for(const s of [-1,1])box(x+s*5-2,y-6,4,6,2,blue);
+        box(x-1.5,y+4,3,10,1.5,blue);
+    }
+    const x=r.x*40+20,y=r.y*40+20;
+    box(x-11,y-11,22,24,6,'#38bfa1');
+    box(x-15,y-14,30,24,8,mint);
+    box(x-11,y-9,22,12,5,blue);
+    for(const s of [-1,1]){
+        box(x+s*5-2,y-6,4,6,2,'white');
+        box(x+s*8-3,y+11,6,5,2,mint);
+    }
+    c.restore();
 }
 
 function createLaptopDialogs({wall, panel, invalidate, music, tracks, featured=[]}={}) {
     const mobile=document.getElementById('phone-laptop');
-    const game=document.getElementById('zellige');
-    const grid=game.querySelector('.tile-board');
+    const game=document.getElementById('byte-run');
+    const canvas=game.querySelector('canvas');
     const status=game.querySelector('output');
     const reset=game.querySelector('[data-restart]');
     const score=game.querySelector('[data-score]');
-    const round=createPairs((state,build)=>{
-        if(build)grid.replaceChildren();
-        state.tiles.forEach(({id,up,paired},i)=>{
-            if(build){
-                const button=document.createElement('button');
-                button.type='button';
-                button.innerHTML='<span>'+ceramic(motifs[id])+'</span>';
-                button.onclick=()=>round.flip(i);
-                grid.append(button);
-            }
-            const tile=grid.children[i];
-            tile.classList.toggle('up',up);
-            tile.classList.toggle('paired',paired);
-            tile.setAttribute('aria-disabled',String(paired));
-            tile.setAttribute('aria-label','Tile '+(i+1)+', '+(up?motifs[id][0]:'hidden')+(paired?', matched':''));
-        });
-        status.textContent=state.message;
-        score.textContent=state.moves+(state.moves===1?' move':' moves')+' · '+state.pairs+'/6 pairs'+(state.best?' · Best '+state.best:'');
-        game.classList.toggle('complete',state.pairs===6);
-        reset.textContent=state.pairs===6?'Play again':'Shuffle';
-        if(game.open && state.pairs===6)reset.focus({preventScroll:true});
+    const code=game.querySelector('code');
+    const round=createRun(refresh);
+    function refresh(){
+        if(game.open){
+            drawRun(canvas.getContext('2d'),round,0,0,canvas.width/13);
+            status.textContent=round.message;
+            score.textContent=runLabel(round);
+            code.textContent=round.level.tokens.map((token,i)=>i<round.count?token:' ['+(i+1)+'] ').join('');
+            reset.textContent=runButton(round);
+            if(round.phase!=='playing')reset.focus({preventScroll:true});
+        }
         invalidate?.();
-    });
-    const restart=round.restart;
-    function play(){
-        if(!grid.children.length)restart();
-        game.showModal();
-        (grid.querySelector('button:not(.paired)') || reset).focus({preventScroll:true});
     }
-    reset.onclick=()=>{restart();grid.firstElementChild.focus({preventScroll:true});};
+    function play(){
+        game.showModal();refresh();
+        (round.phase==='playing'?canvas:reset).focus({preventScroll:true});
+    }
+    reset.onclick=()=>{round.advance();canvas.focus({preventScroll:true});};
+    game.addEventListener('close',round.stop);
+    game.onkeydown=e=>{
+        if(e.key==='Enter'&&e.target.closest('button'))return;
+        if(round.key(e.key))e.preventDefault();
+    };
+    for(const b of game.querySelectorAll('[data-step]')){
+        b.onclick=()=>round.key(b.dataset.step);
+    }
+    let start;
+    canvas.onpointerdown=e=>{
+        if(e.button!==0||!e.isPrimary)return;
+        start=[e.clientX,e.clientY,e.pointerId];
+        if(e.isTrusted)canvas.setPointerCapture(e.pointerId);
+    };
+    canvas.onpointercancel=()=>start=null;
+    canvas.onpointerup=e=>{
+        if(!start||start[2]!==e.pointerId)return;
+        const dx=e.clientX-start[0],dy=e.clientY-start[1];
+        start=null;
+        if(Math.max(Math.abs(dx),Math.abs(dy))>14){
+            if(Math.abs(dx)>Math.abs(dy))round.step(Math.sign(dx),0);
+            else round.step(0,Math.sign(dy));
+        }else{
+            const rect=canvas.getBoundingClientRect();
+            round.go(Math.floor(13*(e.clientX-rect.left)/rect.width),Math.floor(9*(e.clientY-rect.top)/rect.height));
+        }
+    };
     for(const dialog of [game,mobile].filter(Boolean)){
         dialog.querySelector('[data-close]').onclick=()=>dialog.close();
         dialog.addEventListener('click',e=>{
@@ -503,7 +627,7 @@ paintSkyline(document.querySelector('canvas').getContext('2d'));
 const puzzle=createLaptopDialogs();
 const launch=document.getElementById('play');
 launch.onclick=puzzle.play;
-document.getElementById('zellige').onclose=()=>launch.textContent='Return to game';
+document.getElementById('byte-run').onclose=()=>launch.textContent='Return to game';
 </script>
 </body>
 </html>
