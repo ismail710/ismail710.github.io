@@ -22,12 +22,12 @@
     <link rel="preload" href="./assets/models/macbook_pro_14-inch_m5.glb" as="fetch" crossorigin>
     <link rel="preload" href="./assets/models/Ismail.glb" as="fetch" crossorigin>
     <link rel="modulepreload" href="./page-shell.js">
-    <link rel="modulepreload" href="./chunks/chunk-7MFIFOL2.js">
+    <link rel="modulepreload" href="./chunks/chunk-RKEI3EJG.js">
     <link rel="modulepreload" href="./chunks/chunk-VC46IEJQ.js">
     <link rel="modulepreload" href="./script.js">
-    <link rel="modulepreload" href="./chunks/chunk-D5I4EYXQ.js">
-    <link rel="modulepreload" href="./chunks/chunk-MOW37V5L.js">
-    <link rel="modulepreload" href="./chunks/chunk-4QCHLVLS.js">
+    <link rel="modulepreload" href="./chunks/chunk-L676HEDH.js">
+    <link rel="modulepreload" href="./chunks/chunk-DGVZHDIP.js">
+    <link rel="modulepreload" href="./chunks/chunk-VRH6WTFU.js">
 </head>
 <body data-theme="light" data-stage="loading" data-view="room">
     <div id="threshold" aria-hidden="true">
@@ -64,7 +64,7 @@
             <svg class="brand-mark" viewBox="-12 -6 124 182" aria-hidden="true" focusable="false"><path d="M0 170V84.37A57 57 0 1 1 100 84.37V170"/></svg>
             <span class="brand-text"><strong>Ismail Moussaoui</strong><span>Software &amp; AI engineer, Casablanca</span></span>
         </div>
-        <a class="tour-cv" href="./assets/documents/Ismail-Moussaoui-Resume.pdf" target="_blank" rel="noopener" aria-label="Open CV as PDF">My CV <span aria-hidden="true">↗</span></a>
+        <a class="tour-cv" href="./assets/documents/Ismail-Moussaoui-CV.pdf" target="_blank" rel="noopener" aria-label="Open CV as PDF">My CV <span aria-hidden="true">↗</span></a>
         <nav class="workspace-nav" aria-label="Workspace navigation">
             <button id="about-button" class="nav-button" type="button">About</button>
             <button id="skills-button" class="nav-button" type="button">Skills</button>
@@ -139,9 +139,17 @@
             </div>
             <div class="phone-sources">
                 <button type="button" data-open-audio>Open MP3</button>
-                <a href="https://open.spotify.com/" target="_blank" rel="noopener">Spotify &nearr;</a>
+                <button type="button" data-open-songs>Spotify picks</button>
             </div>
         </section>
+    </dialog>
+    <dialog id="record-shelf" class="studio-window" aria-labelledby="picks-title">
+        <header><h2 id="picks-title">Spotify picks</h2><button type="button" data-close aria-label="Close Spotify picks">&times;</button></header>
+        <div data-songs role="group" aria-label="Select a track"></div>
+        <div class="record-listen">
+            <div data-player></div>
+            <a target="_blank" rel="noopener noreferrer"></a>
+        </div>
     </dialog>
     <dialog id="byte-run" class="studio-window" aria-labelledby="byte-title">
         <header><h2 id="byte-title">Byte Run</h2><button type="button" data-close aria-label="Close game">×</button></header>
@@ -181,16 +189,16 @@
             </div>
         </div>
     </dialog>
-    <dialog id="kick-game" aria-label="AtlasKick penalty shootout" aria-describedby="kick-help">
+    <dialog id="kick-game" aria-label="AtlasKick keep-ups" aria-describedby="kick-help">
         <header>
             <button data-project-link type="button" aria-label="View the AtlasKick project" title="View AtlasKick project"><img src="./assets/projects/identity/atlaskick-mark.png" width="31" height="31" alt=""></button>
-            <ol aria-label="Five penalties"><li></li><li></li><li></li><li></li><li></li></ol>
+            <strong data-best>Best 0</strong>
             <button type="button" data-exit aria-label="Return to the room">×</button>
         </header>
         <footer>
-            <div><output aria-live="polite">Pick a spot and tap to shoot</output>
-            <small id="kick-help">Drag to aim and release, or use arrows and Space</small></div>
-            <button data-kick type="button" autofocus>Shoot</button>
+            <div><output aria-live="polite">Keep the ball up</output>
+            <small id="kick-help">Tap or press Space as it falls</small></div>
+            <button data-kick type="button" autofocus>Kick</button>
         </footer>
     </dialog>
     <dialog id="desk-notes" aria-labelledby="notes-title">
@@ -232,7 +240,7 @@
             <a class="primary-button" id="project-fallback" href="./projects.html">Browse projects</a>
                 <a class="secondary-button" href="./Byte-Run.html">Play Byte Run</a>
             <a class="primary-button" href="./">Reload the studio</a>
-            <a class="secondary-button" href="./assets/documents/Ismail-Moussaoui-Resume.pdf" target="_blank" rel="noopener">Open the CV (PDF)</a>
+            <a class="secondary-button" href="./assets/documents/Ismail-Moussaoui-CV.pdf" target="_blank" rel="noopener">Open the CV (PDF)</a>
         </div>
     </div>
     <p id="workspace-hint" class="hint">Kick the ball, write in the notebook, or pick an object to look closer.</p>
