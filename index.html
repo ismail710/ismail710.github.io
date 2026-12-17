@@ -6,6 +6,8 @@
     <title>Ismail Moussaoui · Software &amp; AI Engineer</title>
     <meta name="description" content="Explore Ismail Moussaoui’s software and AI work in Casablanca, including Qissat lmaghreb, CodeRAG, Outlook email classification and project management with Microsoft Power Platform.">
     <meta name="theme-color" content="#f4f1eb">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
     <link rel="icon" href="./assets/ui/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="./assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="./assets/fonts/literata-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -27,30 +29,32 @@
     <link rel="modulepreload" href="./chunks/chunk-FKW5OGLE.js">
     <link rel="modulepreload" href="./chunks/chunk-QGYRD4TH.js">
 </head>
-<body data-stage="loading" data-view="room">
-    <!-- The entrance: a plaster façade with a horseshoe arch. The workstation appears through
-         the arch while it loads, then the arch opens onto the room. -->
+<body data-theme="light" data-stage="loading" data-view="room">
     <div id="threshold" aria-hidden="true">
-        <div class="threshold-wall"></div>
         <div class="threshold-frame">
-            <p class="threshold-name">Ismail Moussaoui</p>
-            <div class="entry-portrait"><img src="./assets/profile/ismail-moussaoui.webp" fetchpriority="high" alt=""></div>
-            <div class="entry-rotate">
-                <svg viewBox="0 0 36 36" aria-hidden="true">
-                    <rect x="10" y="5" width="16" height="26" rx="3" transform="rotate(-40 18 18)"/>
-                    <path d="M21 3q11 1 12 13l-4-4m4 4 2-5M15 33Q4 32 3 20l4 4m-4-4-2 5"/>
-                </svg> Rotate for a wider view
+            <div class="entry-portrait">
+                <img src="./assets/profile/ismail-moussaoui.webp" fetchpriority="high" width="600" height="600" alt="">
+                <svg viewBox="0 0 200 200" class="entry-ring">
+                    <circle cx="100" cy="100" r="97"/>
+                    <circle cx="100" cy="100" r="97" class="entry-progress" pathLength="1" transform="rotate(-90 100 100)"/>
+                </svg>
             </div>
-            <svg class="threshold-arch" viewBox="-7 0 114 170" focusable="false">
-                <path class="arch-alfiz" d="M-17 170V-11H117V170"/>
-                <path class="arch-alfiz" d="M-13.5 170V-7.5H113.5V170"/>
-                <path class="arch-sill" d="M-27 170H127"/>
-                <path class="arch-star" d="M-3.00 -3.00L-1.24 -1.24L1.24 -1.24L1.24 1.24L3.00 3.00L1.24 4.76L1.24 7.24L-1.24 7.24L-3.00 9.00L-4.76 7.24L-7.24 7.24L-7.24 4.76L-9.00 3.00L-7.24 1.24L-7.24 -1.24L-4.76 -1.24Z"/>
-                <path class="arch-star" d="M103.00 -3.00L104.76 -1.24L107.24 -1.24L107.24 1.24L109.00 3.00L107.24 4.76L107.24 7.24L104.76 7.24L103.00 9.00L101.24 7.24L98.76 7.24L98.76 4.76L97.00 3.00L98.76 1.24L98.76 -1.24L101.24 -1.24Z"/>
-                <path class="arch-line" d="M0 170V84.37A57 57 0 1 1 100 84.37V170"/>
-                <path class="arch-progress" pathLength="1" d="M0 170V84.37A57 57 0 1 1 100 84.37V170"/>
-            </svg>
-            <p class="threshold-role">Software &amp; AI engineer · Casablanca</p>
+            <div class="entry-copy">
+                <div class="entry-place">Casablanca, Morocco</div>
+                <p class="threshold-name">Ismail Moussaoui</p>
+                <p class="threshold-role">Software &amp; AI Engineer</p>
+                <div class="entry-status">Opening the studio <span id="entry-percent">0%</span></div>
+            </div>
+            <div class="entry-rotate">
+                <svg viewBox="0 0 80 80" fill="none">
+                    <path d="M10 42a30 30 0 0 1 26-32m-8-5 8 5-6 8m40 20a30 30 0 0 1-26 32m8 5-8-5 6-8"/>
+                    <g class="rotate-device">
+                        <rect x="27" y="16" width="26" height="48" rx="5"/>
+                        <path d="M37 21h6m-7 38h8"/>
+                    </g>
+                </svg>
+                <span>Rotate your phone<small>for a wider view</small></span>
+            </div>
         </div>
     </div>
     <div class="room-vignette" aria-hidden="true"></div>
@@ -71,11 +75,18 @@
         </nav>
     </header>
     <div id="ambience" role="group" aria-label="Room controls" hidden>
-        <button type="button" id="lamp-switch" aria-label="Floor lamp" title="Turn on the lamp" aria-pressed="false">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l4 10H4L8 3Zm4 10v8m-4 0h8m1-8v4"/></svg>
+        <button type="button" id="lamp-switch" aria-label="Floor lamp and light mode" title="Turn off the lamp for dark mode" aria-pressed="true">
+            <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A9 9 0 0 1 9.6 3.5a9 9 0 1 0 10.9 10.9Z"/><path d="M17 3v5m-2.5-2.5h5"/></svg>
+            <svg class="lamp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l4 10H4L8 3Zm4 10v8m-4 0h8m1-8v4"/></svg>
         </button>
         <button type="button" id="music-switch" aria-label="Studio music" title="Play music" aria-pressed="false">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-3v12M9 10l11-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></svg>
+        </button>
+        <button id="tour-fullscreen" type="button" aria-label="Full screen" title="Enter full screen" aria-pressed="false" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>
+                <path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/>
+            </svg>
         </button>
     </div>
     <div id="tour-overlay" hidden>

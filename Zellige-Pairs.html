@@ -173,6 +173,51 @@ main button:hover{background:#f7c580}
     .relief-card button {font-size:14px}
 }
 
+/* The shade, room lighting and interface follow one switch. */
+body[data-theme=dark] {
+    color-scheme:dark;
+    --plaster:#101a2b; --plaster-deep:#0d1422; --paper:#192639;
+    --ink:#f4f3ee; --ink-soft:#c5d2e4; --ink-faint:#aebcd2;
+    --cobalt:#a5beff; --cobalt-deep:#c4d5ff; --cobalt-wash:#84adff24;
+    --brass:#e2bd85; --brass-text:#f1c987;
+    --rule:#c0d6ff29; --rule-strong:#c0d6ff55;
+    --glass:#132034eb; --glass-edge:#ddeaff26;
+    --float:0 10px 36px #03091666;
+    --study-ink:var(--ink);--study-paper:var(--paper);--study-plaster:var(--plaster);
+    --study-soft:var(--ink-soft);--study-faint:var(--ink-faint);--study-rule:var(--rule);
+    --study-cobalt:var(--cobalt);--study-brass-text:var(--brass-text);
+    background:var(--plaster);
+}
+body[data-theme=dark] .brand-text {text-shadow:0 1px 6px #0009}
+body[data-theme=dark] .room-picker select {appearance:auto;background-image:none;padding-right:10px}
+body[data-theme=dark] :is(.tour-meta,#lamp-switch) {color:var(--brass-text)}
+body[data-theme=dark] :is(#phone-tour,.workspace-header) {border-color:var(--rule)}
+body[data-theme=dark] :is(.work-summary,#reader-text) {color:var(--ink-soft)}
+body[data-theme=dark] :is(.work-results thead,.certificate-preview:hover,.relief-buttons button:hover:enabled) {background:var(--cobalt-wash)}
+body[data-theme=dark] .tour-pin::before {border-color:#213150}
+body[data-theme=dark] #exhibit-stage {background-color:#25334a}
+body[data-theme=dark] :is(.nav-button.is-primary,.primary-button,#tour-next,#tour-more,#music-switch[aria-pressed=true],.relief-buttons [data-done]) {
+    background:#375bb7;color:white
+}
+body[data-theme=dark] .nav-button.is-primary:hover,body[data-theme=dark] .primary-button:hover {background:#456ed5}
+body[data-theme=dark] #lamp-switch {background:#0f192b;color:#ffcf87}
+#lamp-switch .moon-icon, #lamp-switch[aria-pressed=false] .lamp-icon {display:none}
+#lamp-switch[aria-pressed=false] .moon-icon {display:block}
+@media(prefers-reduced-motion:no-preference) {
+    :is(#ambience,#lamp-switch,#phone-tour,#tour-details,.tour-mode .workspace-header) {transition:background-color .35s,color .35s,border-color .35s}
+}
+
+
+#ambience #tour-fullscreen,
+#tour-fullscreen[aria-pressed=true] path:first-child,
+#tour-fullscreen[aria-pressed=false] path:last-child {display:none}
+@media (orientation:landscape) and (max-height:540px) {
+    .tour-mode #ambience #tour-fullscreen:not([hidden]) {display:grid}
+}
+.tour-mode #ambience #tour-fullscreen[aria-pressed=true] {display:grid}
+.tour-mode[data-theme=dark] #projects-button {background:none;color:var(--ink)}
+
+
 </style>
     <link rel="icon" href="./assets/ui/favicon.svg" type="image/svg+xml">
 </head>
