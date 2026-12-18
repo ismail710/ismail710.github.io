@@ -271,8 +271,29 @@ const profile = {
     summary: 'I’m a software and AI engineer in Casablanca. At OCP ManufacturiX, I built an app that turns contract PDFs into project records. At XAI-TECH, I worked on tools for running language models locally. My own projects include CodeRAG, a search assistant for GitHub repositories, and a Power Automate workflow that sorts incoming email.',
     experience: [
         { role: 'Software Engineering Intern', id: 'ocp', logo: './assets/projects/identity/ocp-logo-mark.png', cover: './assets/projects/identity/projecthub-cover.webp', project: 'ProjectHub', company: 'OCP ManufacturiX', location: 'El Jadida', dates: 'Mar–Jun 2026', description: 'Designed a Power Platform application for project tracking, deliverables, KPIs and reporting. Built an AI-assisted Power Automate workflow to extract document information into Dataverse.' },
-        { role: 'AI / Software Engineering Intern', id: 'xai', project: 'Local model monitoring', company: 'XAI-TECH', location: 'Casablanca', dates: 'Aug-Sep 2025', description: 'Helped host open-source language models locally with Ollama. Worked on a Django API gateway and a Next.js dashboard to monitor model usage and GPU memory.' },
-        { role: 'Full-Stack Development Intern', id: 'green', logo: './assets/projects/identity/green-logo-mark.png', cover: './assets/projects/identity/green-cover.webp', project: 'Integrated collaboration platform', company: 'GreenGenius Energy', dates: 'Jul-Aug 2025', description: 'Built a collaboration platform with React, TypeScript and ASP.NET Core. Integrated video calls with Agora and WebRTC, and implemented sign-in and session management with OAuth 2.0 and Google Identity.' }
+        {
+            id: 'xai', company: 'XAI-TECH', role: 'AI / Software Engineering Intern',
+            project: 'Local model monitoring', location: 'Casablanca', dates: 'Aug–Sep 2025',
+            description: 'Helped host open-source language models locally with Ollama. Worked on a Django API gateway and a Next.js dashboard to monitor model usage and GPU memory.',
+            overview: 'I helped deploy and fine-tune open-source language models on the team’s own servers.',
+            technologies: [
+                ['Ollama and Django', 'Helped build a Django API gateway that routed requests to models running in Ollama.'],
+                ['Next.js', 'Worked on a dashboard showing token usage, response times and GPU memory.'],
+                ['LangSmith and RAGAS', 'Evaluated responses from language models and AI agents.']
+            ]
+        },
+        {
+            id: 'green', company: 'GreenGenius Energy', role: 'Full-Stack Development Intern',
+            project: 'Integrated collaboration platform', dates: 'Jul–Aug 2025',
+            logo: './assets/projects/identity/green-logo-mark.png', cover: './assets/projects/identity/green-cover.webp',
+            description: 'Built a collaboration platform with React, TypeScript and ASP.NET Core. Integrated video calls with Agora and WebRTC, and implemented sign-in and session management with OAuth 2.0 and Google Identity.',
+            overview: 'I built a web app where teammates could sign in and join video meetings from their browser.',
+            technologies: [
+                ['React and TypeScript', 'Built the meeting interface and connected it to an ASP.NET Core backend.'],
+                ['Agora and WebRTC', 'Integrated live audio and video into the meeting room.'],
+                ['Google Identity and OAuth 2.0', 'Implemented Google sign-in and session management.']
+            ]
+        }
     ],
     education: [
         'Engineering Degree · Computer Engineering & Artificial Intelligence — ENSAM Casablanca, 2023–2026',
@@ -882,7 +903,20 @@ function createProjectPanel({ onLaptop } = {}) {
             backToExperience = true; back.textContent='All experience';
             title.textContent = job.project;
             body.append(element('p','project-category',job.company), element('h3','',job.role),
-                element('p','',job.dates), element('p','project-summary',job.description));
+                element('p','',job.dates),
+                element('p','project-summary',job.overview || job.description));
+            if (job.technologies) {
+                const heading = element('h3','experience-heading','Technologies used');
+                heading.id = 'experience-tools';
+                const tools = element('dl','experience-tools');
+                tools.setAttribute('aria-labelledby', heading.id);
+                for (const [technology, contribution] of job.technologies) {
+                    const row = element('div');
+                    row.append(element('dt','',technology), element('dd','',contribution));
+                    tools.append(row);
+                }
+                body.append(heading, tools);
+            }
             if (job.cover) {
                 const link = element('a', 'experience-cover'); link.href = job.cover; link.target = '_blank'; link.rel = 'noopener';
                 const image = element('img'); image.src=job.cover; image.alt=job.project+' report cover, open full size';
