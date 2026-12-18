@@ -22,7 +22,7 @@
     <link rel="preload" href="./assets/models/macbook_pro_14-inch_m5.glb" as="fetch" crossorigin>
     <link rel="preload" href="./assets/models/Ismail.glb" as="fetch" crossorigin>
     <link rel="modulepreload" href="./page-shell.js">
-    <link rel="modulepreload" href="./chunks/chunk-RKEI3EJG.js">
+    <link rel="modulepreload" href="./chunks/chunk-3TXKVCTA.js">
     <link rel="modulepreload" href="./chunks/chunk-VC46IEJQ.js">
     <link rel="modulepreload" href="./script.js">
     <link rel="modulepreload" href="./chunks/chunk-L676HEDH.js">
@@ -189,15 +189,17 @@
             </div>
         </div>
     </dialog>
-    <dialog id="kick-game" aria-label="AtlasKick keep-ups" aria-describedby="kick-help">
+    <dialog id="kick-game" aria-label="AtlasKick target practice" aria-describedby="kick-help">
         <header>
             <button data-project-link type="button" aria-label="View the AtlasKick project" title="View AtlasKick project"><img src="./assets/projects/identity/atlaskick-mark.png" width="31" height="31" alt=""></button>
-            <strong data-best>Best 0</strong>
+            <span class="kick-stat">Score <strong data-score>0</strong></span>
+            <span class="kick-stat">Best <strong data-best>0</strong></span>
+            <span data-lives role="img" aria-label="3 chances left"><i></i><i></i><i></i></span>
             <button type="button" data-exit aria-label="Return to the room">×</button>
         </header>
         <footer>
-            <div><output aria-live="polite">Keep the ball up</output>
-            <small id="kick-help">Tap or press Space as it falls</small></div>
+            <div><output aria-live="polite">Hit the target</output>
+            <small id="kick-help">Tap to shoot or drag to aim</small></div>
             <button data-kick type="button" autofocus>Kick</button>
         </footer>
     </dialog>
