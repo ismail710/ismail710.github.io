@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Byte Run · Ismail Moussaoui</title>
+<title>Pancake Sort · Ismail Moussaoui</title>
 <style>
 :root{--font-ui:"Segoe UI",system-ui,sans-serif}
 *{box-sizing:border-box}
@@ -115,171 +115,77 @@ main button:hover{background:#f7c580}
     .phone-transport {margin:0}
 }
 #byte-run {
-    width:min(94vw,590px);background:#101d32;color:#edf3ff;border:1px solid #496386;
+    --game-height:var(--studio-height,100dvh);
+    --game-width:var(--studio-width,100dvw);
+    width:min(588px,calc(var(--game-width) - 16px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+    max-height:calc(var(--game-height) - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    background:#10243a;color:#fff6de;border-color:#496386;
     font-family:"Segoe UI",system-ui,sans-serif;
 }
-#byte-run header {height:45px;padding-left:19px}
-#byte-title {font-weight:700;letter-spacing:.02em}
-#byte-run section {padding:0 13px 14px}
-#byte-run canvas {display:block;width:min(100%,max(246px,138dvh - 360px));height:auto;margin:auto;cursor:pointer;touch-action:none}
-#byte-run canvas:focus-visible {outline:2px solid #71efc6;outline-offset:2px;border-radius:12px}
-.run-tools {display:grid;gap:8px;justify-items:center;align-content:center;text-align:center;padding-top:10px}
-.run-tools [data-score],.run-tools small {color:#b3c9e4;font-size:13px}
-.run-tools code {color:#71efc6;font:600 16px/1.35 monospace}
-.run-tools output {color:#ffcb6f;font-size:15px;min-height:1.4em}
-.run-pad {display:flex;gap:6px}
-#byte-run .run-pad button {background:#263f62;width:45px;font:600 22px system-ui;border-radius:9px;touch-action:manipulation}
-#byte-run .run-pad button:is(:hover,:active) {background:#405f88}
-#byte-run [data-restart] {background:#71efc6;color:#102337;font-weight:650;min-width:130px;border-radius:10px;padding-inline:14px}
+#byte-run header {height:44px;padding-left:17px}
+#byte-title {font-weight:700}
+#byte-run section {padding:0 12px 13px}
+.run-board {
+    position:relative;margin:auto;
+    width:min(100%,max(212px,calc((var(--game-height) - 219px) * 1.379)));
+}
+.run-board canvas {width:100%;height:auto;display:block}
+#byte-run .run-board button {position:absolute;left:0;width:100%;min-height:0;padding:0;border-radius:11px}
+#byte-run .run-board button:focus-visible {outline:3px solid #9b361b;outline-offset:-3px}
+#byte-run.sorted .run-board button {display:none}
+.run-tools {
+    display:grid;gap:7px;justify-items:center;align-content:center;
+    text-align:center;padding-top:12px;
+}
+.run-tools [data-score] {font:600 14px/1.3 "Segoe UI",system-ui,sans-serif;white-space:pre-wrap;color:#c6d7eb}
+.run-tools output {display:grid;align-content:center;font-size:15px;line-height:1.25;min-height:32px}
+#byte-run.sorted output {color:#ffcf76;font-size:26px;font-weight:750;line-height:1.2}
+.run-actions {display:flex;gap:8px;width:min(100%,384px)}
+#byte-run .run-actions button {background:#284564;font-weight:650;font-size:16px;border-radius:10px;flex:1;padding:0 6px}
+#byte-run .run-actions button:hover {background:#426589}
+#byte-run .run-actions button:disabled {color:#8fa6bf;cursor:default;background:#284564}
+#byte-run .run-actions [data-hint],#byte-run.sorted [data-restart] {background:#ffcf76;color:#182640}
+#byte-run .run-actions [data-hint]:hover,#byte-run.sorted [data-restart]:hover {background:#ffe2a7}
+#byte-run.sorted :is([data-hint],[data-undo]) {display:none}
 @media (orientation:landscape) and (max-height:590px) {
-    #byte-run {width:min(97vw,860px);max-height:98dvh}
-    #byte-run section {display:grid;grid-template-columns:minmax(0,1fr) clamp(202px,34%,260px);gap:10px;padding:0 9px 8px}
-    #byte-run canvas {width:min(100%,135dvh - 78px)}
-    .run-tools {gap:5px;padding-top:0}
-    .run-tools small {display:none}
+    #byte-run {width:min(850px,calc(var(--game-width) - 16px - env(safe-area-inset-left) - env(safe-area-inset-right)))}
+    #byte-run section {display:grid;grid-template-columns:minmax(0,1fr) clamp(174px,34%,258px);gap:10px;padding:0 9px 9px}
+    .run-board {width:min(100%,calc((var(--game-height) - 70px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 1.379))}
+    .run-tools {padding:0;gap:10px}
+    .run-tools [data-score] {font-size:13px;white-space:normal}
+    .run-actions {display:grid;grid-template-columns:1fr 1fr}
+    #byte-run [data-restart] {grid-column:1/-1}
 }
-@media (max-height:295px) {
-    #byte-run header {height:35px}
-    .run-tools {gap:3px}
+@media (max-height:315px) {
+    #byte-run header {height:36px}
+    .run-tools {gap:5px}
     .run-tools output {font-size:13px}
-    .run-tools [data-score] {font-size:12px}
+    #byte-run .run-actions button {min-height:36px}
 }
-/* White wall relief. The transparent square sits over its real 3D surface. */
-#wall-panel {
-    --side:min(92vw,calc(100dvh - 154px));
-    inset:0; width:100%; height:100dvh; max-width:none; max-height:none;
-    margin:0; padding:0; border:0; background:none; overflow:hidden;
-    color:var(--ink); font:500 16px/1.3 var(--font-ui); user-select:none;
-}
-#wall-panel::backdrop {background:transparent}
-#wall-panel[open] {display:grid;place-items:center}
-.relief-layout {display:grid;justify-items:center;align-items:center;gap:18px}
-#wall-panel [data-relief] {
-    width:var(--side); height:var(--side); padding:0; cursor:pointer; touch-action:none;
-    background:transparent; border:0; position:relative; display:block;
-    box-shadow:0 6px 25px #3423132b,0 0 0 150vmax #211e1b54;
-}
-#wall-panel button:focus-visible {outline:3px solid #3666cd;outline-offset:3px}
-.relief-card {
-    position:relative;background:var(--paper); border-radius:16px;
-    padding:13px 16px 10px; box-shadow:0 8px 28px #2c211939;
-}
-.relief-head,.relief-actions,.relief-buttons,[data-paints] {display:flex;align-items:center}
-.relief-head {font-size:14px;color:var(--ink-soft);justify-content:space-between;gap:14px;margin:0 4px 6px}
-.relief-head output {font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px}
-.relief-actions {gap:20px}
-.relief-buttons {gap:5px}
-.relief-card button {
-    min-height:44px;min-width:44px;padding:0 12px;border:0;border-radius:9px;
-    font:inherit;color:inherit;background:none;cursor:pointer;touch-action:manipulation;
-}
-.relief-card button:disabled {opacity:.4;cursor:default}
-.relief-buttons button:hover:enabled {background:#ece9df}
-.relief-buttons [data-done] {color:#fff;background:var(--cobalt);padding:0 18px}
-.relief-buttons [data-done]:hover:enabled {background:var(--cobalt-deep)}
-.relief-buttons [data-fill] {color:var(--cobalt)}
-[data-paints] button {padding:0;display:grid;place-items:center}
-[data-paints] button::after {
-    content:'';display:block;width:29px;height:29px;border-radius:50%;
-    background:var(--paint);box-shadow:inset 0 1px 2px #0002;
-}
-[data-paints] button[aria-pressed=true]::after {outline:2px solid var(--paint);outline-offset:3px}
-[data-paints] button:hover::after {transform:scale(1.08)}
-@media(max-width:540px) {
-    #wall-panel {--side:min(92vw,calc(100dvh - 203px))}
-    .relief-card {width:min(92vw,354px);padding:12px 10px}
-    .relief-layout {gap:13px}
-    .relief-head {font-size:13px}
-    .relief-actions {flex-direction:column;gap:6px}
-    .relief-buttons,[data-paints] {justify-content:space-between;width:100%}
-}
-@media(orientation:landscape) and (max-height:540px) and (min-width:501px) {
-    #wall-panel {--side:min(calc(100vw - 288px),calc(100dvh - 36px))}
-    .relief-layout {grid-template-columns:auto auto;gap:14px}
-    .relief-card {width:244px;padding:12px}
-    .relief-actions {flex-direction:column;gap:12px}
-    .relief-head {font-size:14px;margin-bottom:14px}
-    .relief-card button {font-size:15px}
-    .relief-buttons {width:100%;justify-content:space-between}
-}
-@media(orientation:landscape) and (max-width:500px) {
-    #wall-panel {--side:min(calc(100vw - 200px),calc(100dvh - 32px))}
-    .relief-layout {grid-template-columns:auto 160px}
-    .relief-card {width:160px}
-    .relief-head output {display:none}
-    [data-paints],.relief-buttons {flex-wrap:wrap;justify-content:center}
-    .relief-card button {font-size:14px}
-}
-
-/* The shade, room lighting and interface follow one switch. */
-body[data-theme=dark] {
-    color-scheme:dark;
-    --plaster:#101a2b; --plaster-deep:#0d1422; --paper:#192639;
-    --ink:#f4f3ee; --ink-soft:#c5d2e4; --ink-faint:#aebcd2;
-    --cobalt:#a5beff; --cobalt-deep:#c4d5ff; --cobalt-wash:#84adff24;
-    --brass:#e2bd85; --brass-text:#f1c987;
-    --rule:#c0d6ff29; --rule-strong:#c0d6ff55;
-    --glass:#132034eb; --glass-edge:#ddeaff26;
-    --float:0 10px 36px #03091666;
-    --study-ink:var(--ink);--study-paper:var(--paper);--study-plaster:var(--plaster);
-    --study-soft:var(--ink-soft);--study-faint:var(--ink-faint);--study-rule:var(--rule);
-    --study-cobalt:var(--cobalt);--study-brass-text:var(--brass-text);
-    background:var(--plaster);
-}
-body[data-theme=dark] .brand-text {text-shadow:0 1px 6px #0009}
-body[data-theme=dark] .room-picker select {appearance:auto;background-image:none;padding-right:10px}
-body[data-theme=dark] :is(.tour-meta,#lamp-switch) {color:var(--brass-text)}
-body[data-theme=dark] :is(#phone-tour,.workspace-header) {border-color:var(--rule)}
-body[data-theme=dark] :is(.work-summary,#reader-text) {color:var(--ink-soft)}
-body[data-theme=dark] :is(.work-results thead,.certificate-preview:hover,.relief-buttons button:hover:enabled) {background:var(--cobalt-wash)}
-body[data-theme=dark] .tour-pin::before {border-color:#213150}
-body[data-theme=dark] #exhibit-stage {background-color:#25334a}
-body[data-theme=dark] :is(.nav-button.is-primary,.primary-button,#tour-next,#tour-more,#music-switch[aria-pressed=true],.relief-buttons [data-done]) {
-    background:#375bb7;color:white
-}
-body[data-theme=dark] .nav-button.is-primary:hover,body[data-theme=dark] .primary-button:hover {background:#456ed5}
-body[data-theme=dark] #lamp-switch {background:#0f192b;color:#ffcf87}
-#lamp-switch .moon-icon, #lamp-switch[aria-pressed=false] .lamp-icon {display:none}
-#lamp-switch[aria-pressed=false] .moon-icon {display:block}
-@media(prefers-reduced-motion:no-preference) {
-    :is(#ambience,#lamp-switch,#phone-tour,#tour-details,.tour-mode .workspace-header) {transition:background-color .35s,color .35s,border-color .35s}
-}
-
-
-#ambience #tour-fullscreen,
-#tour-fullscreen[aria-pressed=true] path:first-child,
-#tour-fullscreen[aria-pressed=false] path:last-child {display:none}
-@media (orientation:landscape) and (max-height:540px) {
-    .tour-mode #ambience #tour-fullscreen:not([hidden]) {display:grid}
-}
-.tour-mode #ambience #tour-fullscreen[aria-pressed=true] {display:grid}
-.tour-mode[data-theme=dark] #projects-button {background:none;color:var(--ink)}
-
 
 </style>
     <link rel="icon" href="./assets/ui/favicon.svg" type="image/svg+xml">
 </head>
 <body>
 <canvas aria-hidden="true" width="1024" height="600"></canvas>
-<main><small>Ismail Moussaoui · Casablanca</small><h1>Byte Run</h1>
-<p>Collect the code chips in order, dodge red bugs and reach the green terminal.</p>
+<main><small>Ismail Moussaoui · Casablanca</small><h1>Pancake Sort</h1>
+<p>Flip the top pancakes together. Can you sort all five stacks from smallest to largest?</p>
 <button type="button" id="play">Play game &nbsp; →</button></main>
-<dialog id="byte-run" class="studio-window" aria-labelledby="byte-title">
-        <header><h2 id="byte-title">Byte Run</h2><button type="button" data-close aria-label="Close game">×</button></header>
+<dialog id="byte-run" class="studio-window" aria-labelledby="byte-title" aria-describedby="sort-help">
+        <header><h2 id="byte-title">Pancake Sort</h2><button type="button" data-close aria-label="Close game">×</button></header>
         <section>
-            <canvas width="780" height="540" tabindex="0" aria-label="Code maze. Use arrows or WASD to move. Collect the numbers in order, then reach the green terminal. Press Space to wait."></canvas>
+            <div class="run-board">
+                <canvas width="960" height="696" role="img" aria-label="Pancakes from top to bottom"></canvas>
+            </div>
             <div class="run-tools">
                 <span data-score></span>
-                <code></code>
-                <output aria-live="polite"></output>
-                <div class="run-pad" role="group" aria-label="Move the robot">
-                    <button type="button" data-step="ArrowLeft" aria-label="Left">←</button>
-                    <button type="button" data-step="ArrowUp" aria-label="Up">↑</button>
-                    <button type="button" data-step="ArrowDown" aria-label="Down">↓</button>
-                    <button type="button" data-step="ArrowRight" aria-label="Right">→</button>
+                <output id="sort-help" aria-live="polite" aria-atomic="true"></output>
+                <div class="run-actions">
+                    <button type="button" data-undo aria-keyshortcuts="U">Undo</button>
+                    <button type="button" data-hint aria-keyshortcuts="H">Hint</button>
+                    <button type="button" data-restart>Reset</button>
                 </div>
-                <small>Tap or swipe to move · Tap the robot to wait</small>
-                <button type="button" data-restart>Restart</button>
             </div>
         </section>
     </dialog>
@@ -376,309 +282,380 @@ function paintSkyline(c, night='#152342', paper='#fff9e8', gold='#f7c580') {
     dusk.addColorStop(0,'#101e36aa'); dusk.addColorStop(.56,'#101e3675'); dusk.addColorStop(1,'#101e3600');
     rect(0,0,1024,600,dusk);
 }
-// Byte Run is turn-based. No timers run while the player is thinking.
-// A click queues a short walk, while arrows and swipes take single steps.
-const courses=[
-    {
-        map:[
-            '#############',
-            '#@..1...#..2#',
-            '#.#.###.#.#.#',
-            '#.#.......#.#',
-            '#.###.#.###.#',
-            '#...#.#.....#',
-            '###.#.###.#.#',
-            '#3........#E#',
-            '#############'
-        ],
-        limit:64,bugs:[[3,3,8,3]],tokens:['print(', '"Hi!"', ')'],result:'Hi!'
-    },{
-        map:[
-            '#############',
-            '#@..#..2....#',
-            '#.#.#.#####.#',
-            '#.#...#...#.#',
-            '#1###.#.#.#3#',
-            '#.....#.#...#',
-            '#.###.#.###.#',
-            '#E..#......4#',
-            '#############'
-        ],
-        limit:64,bugs:[[5,2,5,6],[7,7,10,7],[9,3,9,5]],tokens:['len','(', '"byte"', ')'],result:'4'
-    },{
-        map:[
-            '#############',
-            '#@....#...3.#',
-            '#.###.#.###.#',
-            '#..2.|....#.#',
-            '###.###.#.#.#',
-            '#1..#...#..4#',
-            '#.#.#.###.#.#',
-            '#...#E....#.#',
-            '#############'
-        ],
-        limit:63,bugs:[[3,3,8,3],[7,1,11,1],[9,4,9,7]],
-        tokens:['sum(', '[2, ', '3, 5]', ')'],result:'10'
-    },{
-        map:[
-            '#############',
-            '#@..#..3...E#',
-            '#.#.#.###.#.#',
-            '#.#...|...#.#',
-            '#.###.#.###.#',
-            '#2..|...#..4#',
-            '#.#.###.#.#.#',
-            '#...#1..|...#',
-            '#############'
-        ],
-        limit:67,bugs:[[3,3,9,3],[11,2,11,6],[1,5,7,5],[5,7,11,7]],
-        tokens:['max(', '8, ', '13, ', '5)'],result:'13'
-    },{
-        map:[
-            '#############',
-            '#@..|...#..2#',
-            '#.#.###.#.#.#',
-            '#4#...#...#.#',
-            '#.###.|.###.#',
-            '#..5#...#...#',
-            '#.#.#.#.#.#.#',
-            '#1..|E#..3..#',
-            '#############'
-        ],
-        limit:85,bugs:[[3,1,7,1],[5,3,5,7],[7,1,7,6],[11,2,11,7],[1,3,1,6]],
-        tokens:['sum(', 'range(', '1, ', '6)', ')'],result:'15'
-    }
-];
-function patrol(level,turn){
-    return level.bugs.map(([x,y,u,v])=>{
-        const span=Math.abs(u-x)+Math.abs(v-y);
-        const k=span-Math.abs((turn%(span*2))-span);
-        return [x+k*Math.sign(u-x),y+k*Math.sign(v-y)];
-    });
-}
-// Gate colors describe the next step, so the player can plan before moving.
-function gateOpen(x,y,turn){return (x+y+turn)%4<2;}
-const directions={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
-const storageKey='portfolio.byteRun.v2.best';
+// Pancake sorting. Each legal move reverses the first k items.
+const rounds=['231','3241','2413','45231','35142'];
+const reverseTop=(stack,k)=>[...stack.slice(0,k)].reverse().join('')+stack.slice(k);
+const routes=new Map();
 
-function createRun(refresh=()=>{}){
-    let timer;
-    const state={restart,step,go,key,advance,stop,best:0};
-    try{state.best=Number(localStorage.getItem(storageKey))||0;}catch{}
-    function stop(){clearTimeout(timer);timer=null;}
+// Flips undo themselves. A breadth-first search from the sorted order gives
+// an optimal next flip from any position, even after a detour (max 5! states).
+function solutions(n){
+    if(routes.has(n))return routes.get(n);
+    const paths=new Map([['12345'.slice(0,n),'']]);
+    for(const [stack,route] of paths){
+        for(let k=2;k<=n;k++){
+            const previous=reverseTop(stack,k);
+            if(!paths.has(previous))paths.set(previous,k+route);
+        }
+    }
+    routes.set(n,paths);
+    return paths;
+}
+
+function createSort(refresh=()=>{}){
+    let start,paths,frame,replay=false;
+    const moves=[];
+    const state={
+        flip,undo,hint,reset,advance,key,stop,
+        get solved(){return !state.motion && paths.get(state.stack)==='';},
+        get count(){return moves.length;},
+        get score(){return 'Level '+(state.index+1)+' / '+rounds.length+'    ·    '+moves.length+(moves.length===1?' flip':' flips')+'    ·    Aim for '+state.goal;},
+        get message(){
+            if(state.solved)return 'raknadi';
+            if(state.tip)return 'Try Flip '+state.tip+'. '+(paths.get(state.stack).length===1?'Last move!':'It reverses the top '+state.tip+'.');
+            return 'Sort from 1 to '+state.stack.length+'. Each flip reverses the top group.';
+        },
+        get action(){return !state.solved?'Reset':state.index===rounds.length-1?'Play again':'Next level';}
+    };
     function load(index){
+        start=rounds[index];
+        paths=solutions(start.length);
+        const goal=paths.get(start).length;
+        if(replay){
+            const choices=[...paths.keys()].filter(s=>s!==start && paths.get(s).length===goal);
+            start=choices[Math.floor(Math.random()*choices.length)] || start;
+        }
+        state.index=index;
+        state.goal=goal;
+        resetStack();
+    }
+    function stop(){
+        if(frame!=null)cancelAnimationFrame(frame);
+        frame=null;state.motion=null;state.party=1;
+    }
+    function resetStack(){
         stop();
-        const level=courses[index];
-        Object.assign(state,{level,index,phase:'playing',count:0,turn:0,x:1,y:1,
-            message:index>=2?'Cross green gates. Tap the robot to wait.':'Collect chips in order. Avoid the bugs.'});
-        bugs();
+        moves.length=0;
+        Object.assign(state,{stack:start,tip:0});
     }
-    function restart(){
-        Object.assign(state,{moves:0,lives:3});
-        load(0);refresh();
-    }
-    function bugs(){
-        state.enemies=patrol(state.level,state.turn);
-        state.nextEnemies=patrol(state.level,state.turn+1);
+    function reset(){
+        resetStack();refresh();
     }
     function advance(){
-        if(state.phase==='next'){state.lives=Math.min(3,state.lives+1);load(state.index+1);refresh();}
-        else restart();
+        if(!state.solved)return reset();
+        const next=(state.index+1)%rounds.length;
+        if(!next)replay=true;
+        load(next);refresh();
     }
-    function walk(dx,dy){
-        if(state.phase!=='playing')return false;
-        const x=state.x+dx,y=state.y+dy;
-        const cell=state.level.map[y]?.[x];
-        if(!cell||cell==='#')return false;
-        if(cell==='|' && (dx||dy) && !gateOpen(x,y,state.turn)){
-            state.message='Gate closed. Tap the robot or press Space to wait.';
-            refresh();return false;
-        }
-        const previous=state.enemies;
-        state.turn++;state.moves++;bugs();
-        const collided=state.enemies.some(([a,b],i)=>(x===a&&y===b)||
-            (previous[i][0]===x&&previous[i][1]===y&&a===state.x&&b===state.y));
-        if(collided){
-            state.lives--;state.x=1;state.y=1;state.turn=0;bugs();
-            state.message=state.lives?'Bug caught you. Chips kept!':'Out of lives. Try another run.';
-            if(!state.lives)state.phase='lost';
-            refresh();return false;
-        }
-        state.x=x;state.y=y;
-        if(Number(cell)===state.count+1)state.count++;
-        const ready=state.count===state.level.tokens.length;
-        state.message=ready?'Go to the green terminal to run your code.':'Next chip: '+(state.count+1)+'   ·   Avoid the bugs';
-        if(ready && cell==='E'){
-            const won=state.index===courses.length-1;
-            state.phase=won?'won':'next';
-            if(won&&(!state.best||state.moves<state.best)){
-                state.best=state.moves;
-                try{localStorage.setItem(storageKey,String(state.best));}catch{}
-            }
-            state.message='Output: '+state.level.result+(won?'   ·   All programs complete!':'   ·   Program complete!');
-        } else if(state.turn>=state.level.limit){
-            state.lives--;
-            if(state.lives){
-                load(state.index);
-                state.message='Move limit reached. Level reset.';
-            }else{
-                state.phase='lost';state.message='Out of moves. Try another run.';
-            }
-            refresh();return false;
-        }
+    function hint(){
+        if(state.motion || state.solved)return;
+        state.tip=Number(paths.get(state.stack)[0]);
         refresh();
-        return state.phase==='playing';
     }
-    function step(dx,dy){stop();walk(dx,dy);}
-    function key(k){
-        if(k===' ' && state.phase==='playing'){step(0,0);return true;}
-        const dir=directions[k]||directions[({w:'ArrowUp',s:'ArrowDown',a:'ArrowLeft',d:'ArrowRight'})[k.toLowerCase()]];
-        if(dir){step(...dir);return true;}
-        if(k==='Enter'&&state.phase!=='playing'){advance();return true;}
-        return false;
-    }
-    function go(x,y){
-        stop();
-        if(state.phase!=='playing')return;
-        if(x===state.x && y===state.y){step(0,0);return;}
-        const queue=[[state.x,state.y,[]]],seen=new Set([state.x+state.y*13]);
-        for(const [a,b,steps] of queue){
-            if(a===x && b===y){
-                let i=0;
-                function tick(){
-                    if(i<steps.length && walk(...steps[i++]) && i<steps.length)timer=setTimeout(tick,125);
-                }
-                tick();return;
-            }
-            for(const dir of Object.values(directions)){
-                const nx=a+dir[0],ny=b+dir[1],id=nx+ny*13;
-                if(state.level.map[ny][nx]==='#'||seen.has(id))continue;
-                seen.add(id);
-                queue.push([nx,ny,[...steps,dir]]);
-            }
+    function turn(k){
+        const before=state.stack;
+        state.stack=reverseTop(before,k);
+        state.tip=0;
+        const correct=state.solved;
+        if(typeof requestAnimationFrame==='undefined'||globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
+            refresh();return;
         }
+        const began=performance.now(),duration=450;
+        state.motion={before,k,t:0};
+        function tick(now){
+            const elapsed=Math.max(0,now-began);
+            if(elapsed<duration)state.motion.t=elapsed/duration;
+            else state.motion=null;
+            state.party=correct?Math.min(1,Math.max(0,(elapsed-duration)/950)):1;
+            frame=state.motion||state.party<1?requestAnimationFrame(tick):null;
+            refresh();
+        }
+        tick(began);
     }
-    load(0);state.moves=0;state.lives=3;
+    function flip(k){
+        if(state.motion||state.solved||!Number.isInteger(k)||k<2||k>state.stack.length)return;
+        moves.push(k);
+        turn(k);
+    }
+    function undo(){
+        if(!state.motion&&!state.solved&&moves.length)turn(moves.pop());
+    }
+    function key(key){
+        if(/^[2-5]$/.test(key))flip(Number(key));
+        else if(key==='Backspace'||key.toLowerCase()==='u')undo();
+        else if(key.toLowerCase()==='h')hint();
+        else if(key.toLowerCase()==='r')reset();
+        else if(key==='Enter'&&state.solved&&!state.motion)advance();
+        else return false;
+        return true;
+    }
+    // The host renders after construction, once its controls exist.
+    load(0);
     return state;
 }
 
-function runLabel(r){
-    return 'Level '+(r.index+1)+'/'+courses.length+'  ·  '+r.lives+' ♥  ·  '+
-        (r.phase==='playing'?(r.level.limit-r.turn)+' moves left':r.moves+' moves')+
-        (r.best?'  ·  Best '+r.best:'');
-}
-function runButton(r){
-    return r.phase==='playing'?'Restart':r.phase==='next'?'Next level':'Play again';
+// Shared coordinates for the laptop screen, touch buttons and offline game.
+const boardWidth=480,boardHeight=348;
+const pitch=n=>n===3?69:n===4?62:55;
+function flipRows(n){
+    const height=pitch(n);
+    return Array.from({length:n-1},(_,i)=>({k:i+2,y:280-(n-i-2)*height-height/2,height}));
 }
 
-function drawRun(c,r,left,top,unit){
-    c.save();c.translate(left,top);c.scale(unit/40,unit/40);
-    function box(x,y,w,h,radius,color){
-        c.beginPath();c.roundRect(x,y,w,h,radius);c.fillStyle=color;c.fill();
+function box(c,x,y,w,h,r,color){
+    c.fillStyle=color;c.beginPath();c.roundRect(x,y,w,h,r);c.fill();
+}
+function oval(c,x,y,rx,ry,color){
+    c.fillStyle=color;c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fill();
+}
+function words(c,s,x,y,size,color){
+    c.font='bold '+size+'px "Segoe UI",Arial,sans-serif';
+    c.textAlign='center';c.textBaseline='middle';c.fillStyle=color;c.fillText(s,x,y);
+}
+function counter(c){
+    // Glazed tiles, a shaft of morning light and a checked tablecloth.
+    box(c,0,0,480,348,0,'#f9e8cb');
+    for(let y=-14;y<248;y+=54)for(let x=-24;x<480;x+=54){
+        box(c,x,y,52,52,5,'#fff4dd');
+        box(c,x+3,y+3,46,3,2,'#fff9eb');
     }
-    const mint='#71efc6',blue='#0c1a2c';
-    box(0,0,520,360,13,blue);
-    c.textBaseline='middle';c.textAlign='center';
-    for(const [row,line] of r.level.map.entries())for(const [col,ch] of [...line].entries()){
-        const x=col*40+20,y=row*40+20;
-        if(ch==='#'){
-            box(x-19,y-19,38,38,7,'#294261');
-            box(x-18,y-18,36,31,6,'#345379');
-            box(x-13,y-16,26,2,1,'#537ba1');
-        }else if(ch==='|'){
-            const open=gateOpen(col,row,r.turn), color=open?mint:'#ff8876';
-            box(x-18,y-18,36,36,5,color+'26');
-            for(const side of [-1,1])box(x+side*14-2,y-14,4,28,2,color);
-            if(!open)for(const k of [-6,0,6])box(x-12,y+k-1.5,24,3,1,color);
-        }else if(ch==='E'){
-            const open=r.count===r.level.tokens.length;
-            box(x-17,y-15,34,30,6,open?mint:'#37867c');
-            c.font='bold 20px monospace';c.fillStyle=blue;c.fillText('>_',x,y);
-        }else if(+ch>r.count){
-            const next=+ch===r.count+1;
-            if(next)box(x-19,y-19,38,38,12,'#fabe542e');
-            box(x-14,y-14,28,28,8,next?'#ffcb6f':'#9eb2cc');
-            c.font='bold 21px monospace';c.fillStyle=blue;c.fillText(ch,x,y+1);
-        }else box(x-2,y-2,4,4,2,'#3a5671');
+    for(const x of [12,130]){
+        c.fillStyle='#ffffff80';c.beginPath();c.moveTo(x,0);c.lineTo(x+88,0);
+        c.lineTo(x-84,260);c.lineTo(x-172,260);c.fill();
     }
-    for(const [i,[a,b]] of r.nextEnemies.entries()){
-        const [x,y]=r.enemies[i];
-        c.save(); c.translate(x*40+20,y*40+20); c.rotate(Math.atan2(b-y,a-x));
-        c.beginPath();c.moveTo(17,-5);c.lineTo(25,0);c.lineTo(17,5);
-        c.fillStyle='#ffb49b';c.fill();c.restore();
-    }
-    for(const [a,b] of r.enemies){
-        const x=a*40+20,y=b*40+20;
-        for(const side of [-1,1]){
-            for(const k of [-8,0,8])box(x+side*13-4,y+k-1.6,8,3.2,1.5,'#ff786c');
-            box(x+side*7-2,y-17,4,9,2,'#ff786c');
-        }
-        box(x-12,y-13,24,27,10,'#ff786c');
-        for(const s of [-1,1])box(x+s*5-2,y-6,4,6,2,blue);
-        box(x-1.5,y+4,3,10,1.5,blue);
-    }
-    const x=r.x*40+20,y=r.y*40+20;
-    box(x-11,y-11,22,24,6,'#38bfa1');
-    box(x-15,y-14,30,24,8,mint);
-    box(x-11,y-9,22,12,5,blue);
-    for(const s of [-1,1]){
-        box(x+s*5-2,y-6,4,6,2,'white');
-        box(x+s*8-3,y+11,6,5,2,mint);
+    box(c,0,251,480,9,0,'#d79060');
+    box(c,0,260,480,88,0,'#ffe5be');
+    for(let x=4;x<480;x+=36)box(c,x,260,18,88,0,'#ed86655c');
+    for(let y=260;y<348;y+=24)box(c,0,y,480,12,0,'#ed86655c');
+    oval(c,173,322,159,17,'#a8482a40');
+    oval(c,173,314,161,20,'#16444b');
+    oval(c,173,309,166,20,'#22717a');
+    oval(c,173,306,163,18,'#8fd8ca');
+    oval(c,173,305,151,14,'#e8fff5');
+    oval(c,173,306,129,11,'#88aca4');
+}
+
+function orderSlip(c,n){
+    c.save();c.translate(400,48);c.rotate(.05);
+    box(c,-67,-26,134,59,5,'#75411226');
+    box(c,-67,-30,134,59,5,'#fffef7');
+    box(c,-20,-37,40,14,1,'#eea379ac');
+    words(c,'Goal',-32,0,20,'#713d23');
+    for(let i=0;i<n;i++){
+        const width=20+i*9,y=17-8*(n-1-i);
+        box(c,30-width/2,y-6,width,8,4,'#913e1d');
+        box(c,31-width/2,y-6,width-2,6,3,'#ffb335');
     }
     c.restore();
 }
+
+function pancake(c,size,squint,cheer){
+    const half=53+size*19,ink='#522916';
+    // Toasted edges, a soft crumb and the darker top from the griddle.
+    box(c,-half,-23,half*2,52,21,'#803d20');
+    box(c,2-half,-23,half*2-4,47,19,'#dc792c');
+    const edge=c.createLinearGradient(-half,0,half,0);
+    edge.addColorStop(0,'#ef9934');edge.addColorStop(.18,'#ffd37b');
+    edge.addColorStop(.55,'#ffe199');edge.addColorStop(.91,'#ffd06a');edge.addColorStop(1,'#e28c2c');
+    box(c,3-half,-24,half*2-6,43,19,edge);
+    oval(c,0,-17,half-3,12,'#ffca64');
+    oval(c,0,-19,half-5,10,'#bf5b22');
+    oval(c,0,-20,half-11,7.5,'#ed8b32');
+    for(const s of [-1,1]){
+        oval(c,s*(half-12),3,2.8,2.2,'#d8752999');
+        oval(c,s*(half-19),10,1.8,1.8,'#d8752999');
+        oval(c,s*(half-20),-3,2,1.4,'#fff8c3');
+    }
+    // The number is always readable, including for similarly sized cakes.
+    oval(c,-half+35,2,15,15,'#873917');
+    words(c,String(size),-half+35,2,21,'#fff8db');
+    c.save();c.translate(11,2);c.lineWidth=3.2;c.lineCap='round';c.strokeStyle=ink;
+    for(const s of [-1,1]){
+        oval(c,s*26,5,6.7,3.2,'#f69565');
+        if(squint||cheer||(s===1&&size===4)){
+            c.beginPath();c.moveTo(s*18-4,-2);c.quadraticCurveTo(s*18,-9,s*18+4,-2);c.stroke();
+        }else{
+            oval(c,s*18,-3,4,5.2,ink);
+            oval(c,s*18-1,-5,1.4,1.6,'#fff9dc');
+        }
+    }
+    if(squint)oval(c,0,4,4,4.5,ink);
+    else if(cheer||size===2){
+        c.fillStyle=ink;c.beginPath();c.moveTo(-7,0);c.quadraticCurveTo(0,17,7,0);c.fill();
+        oval(c,0,5,3.4,1.8,'#f27e61');
+    }else{
+        c.beginPath();c.moveTo(-6,2);c.quadraticCurveTo(0,9,6,2);c.stroke();
+    }
+    c.restore();
+}
+
+function flipButton(c,k,y,active,tip){
+    const ink=active?'#5f3117':'#fffdf3';
+    c.save();c.translate(344,y);
+    box(c,0,-20,121,44,14,active?'#bd6b20':'#133a41');
+    box(c,0,-22,121,42,14,active?'#ffcd5f':'#1b6368');
+    c.strokeStyle=ink;c.lineWidth=2.6;c.lineCap='round';c.lineJoin='round';
+    c.beginPath();c.arc(23,-1,9,-Math.PI*.88,Math.PI*.63);c.stroke();
+    c.beginPath();c.moveTo(14,-11);c.lineTo(14,-3);c.lineTo(22,-4);c.stroke();
+    words(c,'Flip '+k,75,-1,22,ink);
+    if(tip){c.strokeStyle='#914112';c.lineWidth=2;c.beginPath();c.roundRect(-3,-25,127,52,17);c.stroke();}
+    c.restore();
+}
+
+function celebrate(c,round){
+    const t=round.party;
+    for(let i=0;i<38&&t<1;i++){
+        c.save();
+        c.translate(240+(i%2?1:-1)*(26+i*19%180)*t*1.5,275-(290+i*47%380)*t+405*t*t);
+        c.rotate(i+9*t);c.globalAlpha=1-t**4;
+        box(c,-3,-6,6,12,1,['#e24f36','#24a098','#ffb529','#7454ad'][i%4]);
+        c.restore();
+    }
+    // A butter pat lands on the finished stack.
+    c.save();c.translate(173,254-(round.stack.length-1)*pitch(round.stack.length)-44*Math.max(0,1-3*t));
+    c.rotate(-.1);
+    box(c,-23,-11,46,19,6,'#dc8223');box(c,-23,-14,46,18,6,'#ffda38');
+    box(c,-20,-13,40,8,4,'#fff095');c.restore();
+    c.save();c.translate(391,143);c.rotate(-.08);
+    const pop=1+.12*Math.sin(Math.PI*Math.min(t*2.2,1));c.scale(pop,pop);
+    oval(c,0,5,63,63,'#c46829');oval(c,0,0,63,63,'#ffba35');
+    oval(c,0,0,56,56,'#ffe496');
+    c.strokeStyle='#cc711b';c.lineWidth=2;c.setLineDash([3,5]);c.beginPath();c.arc(0,0,51,0,Math.PI*2);c.stroke();
+    words(c,round.count<=round.goal?'Perfect':'Sorted',0,-19,21,'#813817');
+    words(c,round.count+' flips',0,11,24,'#562316');
+    c.restore();
+}
+
+function drawStack(c,round,hover=0){
+    c.save();c.beginPath();c.roundRect(0,0,boardWidth,boardHeight,18);c.clip();
+    counter(c);
+    const {motion,solved}=round,stack=motion?.before||round.stack;
+    const n=stack.length,step=pitch(n),highlight=round.tip||hover;
+    const turn=motion?Math.PI*(.5-.5*Math.cos(motion.t*Math.PI)):0;
+    const lift=Math.sin(turn);
+    if(!solved)orderSlip(c,n);
+    if(!motion && n<5){
+        c.save();c.translate(173,280-(n-1)*step-53);
+        c.strokeStyle='#cb815980';c.lineWidth=4;c.lineCap='round';
+        for(const x of [-28,0,28]){
+            c.beginPath();c.moveTo(x,0);c.bezierCurveTo(x+14,-13,x-14,-14,x,x===0?-37:-27);c.stroke();
+        }
+        c.restore();
+    }
+    // Turn the selected pancakes together. Leave space above the rest of
+    // the stack, even when the widest pancake passes through vertical.
+    const x=173,first=280-(n-1)*step;
+    const count=motion?.k||0;
+    const radius=count*step/2,mid=first+radius-step/2;
+    const peak=mid-(n===5?15:n===4?33:51)*lift;
+    const cos=Math.abs(Math.cos(turn));
+    const width=motion?53+19*Math.max(...stack.slice(0,count)):0;
+    const room=Math.min(peak-6,mid+radius-peak);
+    const scale=motion?Math.min(1,
+        165/(cos*width+lift*radius),
+        room/(lift*width+cos*radius)):1;
+    for(let i=n-1;i>=0;i--){
+        c.save();
+        if(i<count){
+            c.translate(x,peak);
+            c.rotate(turn);
+            c.scale(scale,scale);
+            c.translate(0,(i-(count-1)/2)*step);
+            if(turn>Math.PI/2)c.rotate(Math.PI);
+        }else{
+            const active=!motion && !solved && i<highlight;
+            c.translate(x,first+i*step-(active?8:0));
+        }
+        c.scale(1,step/55);
+        pancake(c,Number(stack[i]),i<count&&lift>.3,solved);
+        c.restore();
+    }
+    if(solved)celebrate(c,round);
+    else{
+        for(const {k,y,height} of flipRows(n)){
+            const mid=y+height/2,active=(motion?.k||highlight)===k;
+            const from=232+Number(stack[k-1])*19;
+            c.save();c.setLineDash([3,6]);c.lineWidth=2.5;c.strokeStyle=active?'#b56320':'#94735699';
+            c.beginPath();c.moveTo(from,mid);c.lineTo(342,mid);c.stroke();c.restore();
+            flipButton(c,k,mid,active,round.tip===k);
+        }
+    }
+    c.restore();
+}
+
+
 
 function createLaptopDialogs({wall, panel, invalidate, music, tracks, drawIcon, featured=[]}={}) {
     const mobile=document.getElementById('phone-laptop');
     const game=document.getElementById('byte-run');
     const canvas=game.querySelector('canvas');
+    const board=game.querySelector('.run-board');
     const status=game.querySelector('output');
     const reset=game.querySelector('[data-restart]');
+    const undo=game.querySelector('[data-undo]');
+    const hint=game.querySelector('[data-hint]');
     const score=game.querySelector('[data-score]');
-    const code=game.querySelector('code');
-    const round=createRun(refresh);
-    function refresh(){
-        if(game.open){
-            drawRun(canvas.getContext('2d'),round,0,0,canvas.width/13);
-            status.textContent=round.message;
-            score.textContent=runLabel(round);
-            code.textContent=round.level.tokens.map((token,i)=>i<round.count?token:' ['+(i+1)+'] ').join('');
-            reset.textContent=runButton(round);
-            if(round.phase!=='playing')reset.focus({preventScroll:true});
+    const round=createSort(refresh);
+    let hover=0,rowsFor=0,lastStatus='';
+    function buttons(n){
+        for(const button of board.querySelectorAll('button'))button.remove();
+        for(const {k,y,height} of flipRows(n)){
+            const b=document.createElement('button');
+            b.type='button';
+            b.dataset.flip=k;
+            b.setAttribute('aria-label','Flip the top '+k+' pancakes');
+            b.style.top=y/boardHeight*100+'%';
+            b.style.height=height/boardHeight*100+'%';
+            b.onpointerenter=e=>{if(e.pointerType==='mouse'){hover=k;paint();}};
+            b.onpointerleave=()=>{hover=0;paint();};
+            b.onclick=()=>round.flip(k);
+            board.append(b);
         }
-        invalidate?.();
+        rowsFor=n;
+    }
+    function paint(){
+        const c=canvas.getContext('2d');
+        c.save();c.scale(canvas.width/boardWidth,canvas.height/boardHeight);
+        drawStack(c,round,hover);
+        c.restore();
+    }
+    function refresh(){
+        if(!game.open){invalidate?.();return;}
+        paint();
+        const current=[round.index,round.stack,round.count,round.tip,!!round.motion].join('/');
+        if(lastStatus===current)return;
+        lastStatus=current;
+        if(rowsFor!==round.stack.length)buttons(round.stack.length);
+        const wasSolved=game.classList.contains('sorted');
+        game.classList.toggle('sorted',round.solved);
+        const description='Pancakes from top to bottom: '+[...round.stack].join(', ');
+        canvas.setAttribute('aria-label',description);
+        score.textContent=round.score;
+        status.textContent=round.message;
+        status.setAttribute('aria-label',round.message+' '+description);
+        undo.disabled=!round.count||round.solved;
+        hint.disabled=round.solved;
+        reset.textContent=round.action;
+        if(wasSolved!==round.solved){
+            hover=0;
+            (round.solved?reset:board.querySelector('button')).focus({preventScroll:true});
+        }
     }
     function play(){
+        hover=0;
         game.showModal();refresh();
-        (round.phase==='playing'?canvas:reset).focus({preventScroll:true});
+        (round.solved?reset:board.querySelector('button')).focus({preventScroll:true});
     }
-    reset.onclick=()=>{round.advance();canvas.focus({preventScroll:true});};
-    game.addEventListener('close',round.stop);
+    reset.onclick=round.advance;
+    undo.onclick=round.undo;
+    hint.onclick=round.hint;
+    game.addEventListener('close',()=>{
+        round.stop();hover=0;lastStatus='';
+        invalidate?.();
+    });
     game.onkeydown=e=>{
-        if((e.key==='Enter'||e.key===' ')&&e.target.closest('button'))return;
-        if(round.key(e.key))e.preventDefault();
-    };
-    for(const b of game.querySelectorAll('[data-step]')){
-        b.onclick=()=>round.key(b.dataset.step);
-    }
-    let start;
-    canvas.onpointerdown=e=>{
-        if(e.button!==0||!e.isPrimary)return;
-        start=[e.clientX,e.clientY,e.pointerId];
-        if(e.isTrusted)canvas.setPointerCapture(e.pointerId);
-    };
-    canvas.onpointercancel=()=>start=null;
-    canvas.onpointerup=e=>{
-        if(!start||start[2]!==e.pointerId)return;
-        const dx=e.clientX-start[0],dy=e.clientY-start[1];
-        start=null;
-        if(Math.max(Math.abs(dx),Math.abs(dy))>14){
-            if(Math.abs(dx)>Math.abs(dy))round.step(Math.sign(dx),0);
-            else round.step(0,Math.sign(dy));
-        }else{
-            const rect=canvas.getBoundingClientRect();
-            round.go(Math.floor(13*(e.clientX-rect.left)/rect.width),Math.floor(9*(e.clientY-rect.top)/rect.height));
-        }
+        if(e.ctrlKey||e.altKey||e.metaKey||e.key==='Enter'||e.key===' ')return;
+        if(!e.repeat&&round.key(e.key))e.preventDefault();
     };
     for(const dialog of [game,mobile].filter(Boolean)){
         dialog.querySelector('[data-close]').onclick=()=>dialog.close();
@@ -688,7 +665,7 @@ function createLaptopDialogs({wall, panel, invalidate, music, tracks, drawIcon, 
             if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom)dialog.close();
         });
     }
-    if(!mobile)return {play};
+    if(!mobile)return {play,round};
     mobile.querySelector('[data-play]').onclick=play;
     const control=mobile.querySelector('[data-music]');
     const radio=mobile.querySelector('[data-radio]');

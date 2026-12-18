@@ -150,7 +150,7 @@
             <div class="phone-path"><strong><svg viewBox="0 0 24 20" aria-hidden="true"><path fill="#da941d" d="M1 1h9l3 3h10v15H1Z"/><path fill="#ffcb55" d="M0 7h24l-2 12H2Z"/></svg>Pinned projects</strong><button type="button" data-projects>View all &rsaquo;</button></div>
             <div data-featured></div>
         </section>
-        <button type="button" data-play><span aria-hidden="true">&lt;/&gt;</span> Byte Run <b>Play &#9656;</b></button>
+        <button type="button" data-play><span aria-hidden="true">&lt;/&gt;</span> Pancake Sort <b>Play &#9656;</b></button>
     </dialog>
     <dialog id="record-shelf" class="studio-window" aria-labelledby="picks-title">
         <header><h2 id="picks-title">Spotify picks</h2><button type="button" data-close aria-label="Close Spotify picks">&times;</button></header>
@@ -160,22 +160,20 @@
             <a target="_blank" rel="noopener noreferrer"></a>
         </div>
     </dialog>
-    <dialog id="byte-run" class="studio-window" aria-labelledby="byte-title">
-        <header><h2 id="byte-title">Byte Run</h2><button type="button" data-close aria-label="Close game">×</button></header>
+    <dialog id="byte-run" class="studio-window" aria-labelledby="byte-title" aria-describedby="sort-help">
+        <header><h2 id="byte-title">Pancake Sort</h2><button type="button" data-close aria-label="Close game">×</button></header>
         <section>
-            <canvas width="780" height="540" tabindex="0" aria-label="Code maze. Use arrows or WASD to move. Collect the numbers in order, then reach the green terminal. Press Space to wait."></canvas>
+            <div class="run-board">
+                <canvas width="960" height="696" role="img" aria-label="Pancakes from top to bottom"></canvas>
+            </div>
             <div class="run-tools">
                 <span data-score></span>
-                <code></code>
-                <output aria-live="polite"></output>
-                <div class="run-pad" role="group" aria-label="Move the robot">
-                    <button type="button" data-step="ArrowLeft" aria-label="Left">←</button>
-                    <button type="button" data-step="ArrowUp" aria-label="Up">↑</button>
-                    <button type="button" data-step="ArrowDown" aria-label="Down">↓</button>
-                    <button type="button" data-step="ArrowRight" aria-label="Right">→</button>
+                <output id="sort-help" aria-live="polite" aria-atomic="true"></output>
+                <div class="run-actions">
+                    <button type="button" data-undo aria-keyshortcuts="U">Undo</button>
+                    <button type="button" data-hint aria-keyshortcuts="H">Hint</button>
+                    <button type="button" data-restart>Reset</button>
                 </div>
-                <small>Tap or swipe to move · Tap the robot to wait</small>
-                <button type="button" data-restart>Restart</button>
             </div>
         </section>
     </dialog>
@@ -277,7 +275,7 @@
         <p id="loading-error"></p>
         <div id="loading-recovery" hidden>
             <a class="primary-button" id="project-fallback" href="./projects.html">Browse projects</a>
-                <a class="secondary-button" href="./Byte-Run.html">Play Byte Run</a>
+                <a class="secondary-button" href="./Byte-Run.html">Play Pancake Sort</a>
             <a class="primary-button" href="./">Reload the studio</a>
             <a class="secondary-button" href="./assets/documents/Ismail-Moussaoui-CV.pdf" target="_blank" rel="noopener">Open the CV (PDF)</a>
         </div>
