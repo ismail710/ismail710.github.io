@@ -32,46 +32,87 @@ main button:hover{background:#f7c580}
 .studio-window h2 {font:inherit; margin:0}
 .studio-window [data-close] {font-size:26px; width:48px; line-height:1}
 .studio-window [data-close]:hover {background:#bf4544}
-#phone-laptop {background:#253853;border:1px solid #52627d;border-radius:13px;font:500 16px "Segoe UI",system-ui,sans-serif}
-#phone-laptop[open] {display:grid;gap:9px;padding:0 10px 10px}
-#phone-laptop header {padding-left:6px;margin:0 -10px -6px 0}
-#phone-laptop [data-about] {margin-left:auto;font-size:14px}
-.phone-explorer, .phone-player {border-radius:9px;overflow:hidden;min-width:0}
-.phone-explorer {background:#fafcff;color:#16294b;padding:0 10px 10px}
-.phone-path,.phone-explorer button {display:flex;align-items:center;justify-content:space-between}
-.phone-path {padding-left:8px}
-#phone-laptop [data-projects] {color:#234ba0;font-size:14px}
-.phone-explorer [data-featured] button {width:100%;border-top:1px solid #dde6f0;text-align:left;gap:6px}
-.phone-explorer small {color:#526682}
-#phone-laptop [data-play] {width:100%;background:#192e52;border-radius:6px;color:white;padding:0 12px;margin-top:6px}
-#phone-laptop [data-play] span {font-size:24px;color:#ffcf89;margin-right:8px}
-#phone-laptop [data-play] b {color:#ffcf89;margin-left:auto;font-size:14px}
-.phone-player {display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;background:linear-gradient(#673f4e,#121212 85%);color:white;padding:12px 12px 7px}
-.studio-scene {width:64px;height:64px;border-radius:5px;overflow:hidden}
-.studio-scene canvas {width:100%;height:100%;object-fit:cover}
-.phone-track {min-width:0;max-width:100%}
-.phone-track strong {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.phone-sources {display:flex;align-items:center;justify-content:center;gap:4px}
-#phone-laptop .phone-sources button {padding:0 6px;font-size:14px}
-.phone-track small {display:block;color:#ddd;font-size:13px;margin-top:3px}
+#phone-laptop {
+    --space:10px;
+    background:linear-gradient(135deg,#e7f2ff,#d7e4f8 61%,#cbd6f5);color:#142e52;
+    border:1px solid #fff9;border-radius:16px;font:500 15px "Segoe UI",system-ui,sans-serif;
+    width:min(560px,calc(var(--studio-width,100dvw) - 16px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+    max-height:calc(var(--studio-height,100dvh) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);
+    inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+#phone-laptop[open] {display:flex;flex-direction:column;gap:var(--space);padding:0 var(--space) var(--space)}
+#phone-laptop header {padding-left:5px;margin:0 calc(-1 * var(--space)) -7px 0;flex:none}
+#phone-title,.phone-path strong {display:flex;align-items:center;gap:9px;font-size:15px;font-weight:650}
+#phone-title svg {width:17px;color:#186ae7}
+#phone-laptop [data-about] {margin-left:auto;font-size:13px}
+#phone-laptop [data-close]:hover {color:white}
+.phone-player,#local-radio,.phone-explorer,#phone-laptop [data-play] {border-radius:10px;min-width:0;box-shadow:0 2px 4px #0a234514}
+.phone-player,#local-radio {flex:none;display:flex;align-items:center;background:#121817;color:white;gap:6px;padding:6px 9px}
+#phone-laptop [data-open-songs] {display:flex;align-items:center;text-align:left;gap:11px;flex:1;min-width:0;padding:2px 6px}
+[data-open-songs] svg {width:36px;flex:none}
+[data-open-songs] svg:last-child {width:21px}
+.phone-track {display:grid;flex:1;gap:3px;min-width:0}
+.phone-track :is(strong,small) {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.phone-track strong {font-size:14px;font-weight:650}
+.phone-track small {color:#bdc9c5;font-size:12px}
+#phone-laptop :is([data-radio],[data-open-audio]) {font-size:13px;padding-inline:9px}
+#phone-laptop [data-radio] {border-left:1px solid #ffffff2b;padding-left:14px}
+#phone-laptop [data-radio]:is(.listening,[aria-expanded=true]) {color:#6ff5b4}
+#local-radio {background:#243653;flex-wrap:wrap;gap:4px 8px}
+.studio-scene {display:none;min-height:0;overflow:hidden;border-radius:9px}
+.studio-scene canvas {width:100%;height:100%;object-fit:cover;touch-action:pan-y}
 .phone-transport {display:flex;align-items:center}
 .phone-transport button {width:44px;display:grid;place-items:center}
-.phone-transport svg {fill:currentColor;width:22px;height:22px}
-#phone-laptop [data-music] {background:#1ed760;color:#111;border-radius:50%}
+.phone-transport svg {fill:currentColor;width:19px;height:19px}
+#phone-laptop [data-music] {background:#bde6ff;color:#132a4c;border-radius:50%}
 [data-music][aria-pressed=false] path:last-child,[data-music][aria-pressed=true] path:first-child {display:none}
-.phone-player a {color:white;text-decoration:none;display:flex;align-items:center;justify-content:center;font-size:14px;min-height:44px;padding:0 8px}
-@media (orientation:portrait), (max-width:559px) {
-    .phone-player {grid-template-columns:64px 1fr auto}
-    .phone-sources {grid-column:1/-1}
-    .phone-player .phone-transport {grid-column:1/-1;justify-content:center}
-    .phone-player {row-gap:2px}
-    .phone-track {grid-column:2/-1}
+.phone-explorer {min-height:95px;overflow-y:auto;overscroll-behavior:contain;background:#fff;padding:0 11px 5px;scrollbar-width:thin}
+.phone-path,.phone-explorer button {display:flex;align-items:center;justify-content:space-between}
+.phone-path {position:sticky;top:0;padding-left:4px;background:#fff}
+.phone-path svg {width:20px}
+#phone-laptop [data-projects] {color:#234ba0;font-size:13px}
+#phone-laptop [data-featured] button {width:100%;min-height:57px;border-top:1px solid #e4ebf4;text-align:left;gap:10px;padding:4px}
+.phone-explorer [data-featured] button:hover {background:#eef5ff}
+.phone-explorer [data-featured] strong {flex:1;font-size:14px;font-weight:550}
+.phone-explorer canvas {width:32px;height:32px;background:#152740;border-radius:7px;flex:none;touch-action:pan-y}
+.phone-explorer small {color:#536888;font-size:12px}
+#phone-laptop [data-play] {display:flex;align-items:center;gap:10px;width:100%;background:#10223c;color:white;padding:0 12px;min-height:54px;flex:none;font-weight:650}
+#phone-laptop [data-play] span {font:600 19px monospace;color:#71efc6}
+#phone-laptop [data-play] b {color:#101f38;background:#71efc6;border-radius:6px;padding:6px 15px;margin-left:auto;font-size:13px}
+@media (max-width:470px){
+    #local-radio .phone-track {flex-basis:100%;text-align:center}
+    .phone-transport {margin:auto}
+    #phone-laptop [data-open-audio] {margin-right:auto}
 }
-@media (orientation:landscape) and (min-width:560px) {
-    #phone-laptop[open] {width:min(96vw,740px);grid-template-columns:1.24fr 1fr}
-    #phone-laptop header {grid-column:span 2}
-    .phone-player {display:flex;flex-direction:column;text-align:center;justify-content:center;gap:4px}
-    .studio-scene {width:clamp(64px,23dvh,126px);height:clamp(64px,23dvh,126px)}
+@media (max-width:365px){.phone-explorer small {display:none} #phone-title {font-size:13px;gap:5px}}
+@media (orientation:landscape) and (max-height:540px) {
+    #phone-laptop {--space:6px;width:min(820px,calc(var(--studio-width,100dvw) - 22px - env(safe-area-inset-left) - env(safe-area-inset-right)))}
+    #phone-laptop[open] {
+        display:grid;grid-template-columns:minmax(185px, .9fr) minmax(0,1.24fr);
+        grid-template-rows:auto auto minmax(0,1fr) auto;
+        grid-template-areas:"bar bar" "music files" "radio files" "play files";
+        height:min(362px,calc(var(--studio-height,100dvh) - 14px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+    }
+    #phone-laptop header {grid-area:bar}
+    .phone-player {grid-area:music}
+    #local-radio {grid-area:radio;justify-content:center;overflow:auto}
+    #local-radio .phone-track {flex-basis:100%;text-align:center}
+    .studio-scene {display:block;grid-area:radio}
+    .phone-explorer {grid-area:files}
+    #phone-laptop [data-play] {grid-area:play;min-height:45px}
+    #phone-laptop [data-featured] button {min-height:48px}
+    .phone-player {gap:3px;padding:4px}
+    #phone-laptop [data-open-songs] {gap:6px}
+    [data-open-songs] svg {width:28px}
+    [data-open-songs] svg:last-child {display:none}
+    .phone-explorer small {display:none}
+}
+@media (orientation:landscape) and (max-height:340px) {
+    #local-radio {padding:2px 3px}
+    #local-radio .phone-track small {display:none}
+    #phone-laptop [data-open-audio] {padding-inline:3px;font-size:12px}
+    #phone-laptop [data-featured] button {min-height:44px}
+    .phone-transport {margin:0}
 }
 #byte-run {
     width:min(94vw,590px);background:#101d32;color:#edf3ff;border:1px solid #496386;
@@ -226,7 +267,7 @@ body[data-theme=dark] #lamp-switch {background:#0f192b;color:#ffcf87}
 <dialog id="byte-run" class="studio-window" aria-labelledby="byte-title">
         <header><h2 id="byte-title">Byte Run</h2><button type="button" data-close aria-label="Close game">×</button></header>
         <section>
-            <canvas width="780" height="540" tabindex="0" aria-label="Code maze. Use arrows or WASD to move. Collect the numbers in order, then reach the green terminal."></canvas>
+            <canvas width="780" height="540" tabindex="0" aria-label="Code maze. Use arrows or WASD to move. Collect the numbers in order, then reach the green terminal. Press Space to wait."></canvas>
             <div class="run-tools">
                 <span data-score></span>
                 <code></code>
@@ -237,7 +278,7 @@ body[data-theme=dark] #lamp-switch {background:#0f192b;color:#ffcf87}
                     <button type="button" data-step="ArrowDown" aria-label="Down">↓</button>
                     <button type="button" data-step="ArrowRight" aria-label="Right">→</button>
                 </div>
-                <small>Tap a path, swipe or use arrow keys</small>
+                <small>Tap or swipe to move · Tap the robot to wait</small>
                 <button type="button" data-restart>Restart</button>
             </div>
         </section>
@@ -350,7 +391,7 @@ const courses=[
             '#3........#E#',
             '#############'
         ],
-        bugs:[[3,3,8,3]],tokens:['print(', '"Hi!"', ')'],result:'Hi!'
+        limit:64,bugs:[[3,3,8,3]],tokens:['print(', '"Hi!"', ')'],result:'Hi!'
     },{
         map:[
             '#############',
@@ -363,25 +404,62 @@ const courses=[
             '#E..#......4#',
             '#############'
         ],
-        bugs:[[5,2,5,6],[7,7,10,7]],tokens:['len','(', '"byte"', ')'],result:'4'
+        limit:64,bugs:[[5,2,5,6],[7,7,10,7],[9,3,9,5]],tokens:['len','(', '"byte"', ')'],result:'4'
     },{
         map:[
             '#############',
             '#@....#...3.#',
             '#.###.#.###.#',
-            '#..2......#.#',
+            '#..2.|....#.#',
             '###.###.#.#.#',
             '#1..#...#..4#',
             '#.#.#.###.#.#',
             '#...#E....#.#',
             '#############'
         ],
-        bugs:[[3,3,8,3],[7,1,11,1],[9,4,9,7]],
+        limit:63,bugs:[[3,3,8,3],[7,1,11,1],[9,4,9,7]],
         tokens:['sum(', '[2, ', '3, 5]', ')'],result:'10'
+    },{
+        map:[
+            '#############',
+            '#@..#..3...E#',
+            '#.#.#.###.#.#',
+            '#.#...|...#.#',
+            '#.###.#.###.#',
+            '#2..|...#..4#',
+            '#.#.###.#.#.#',
+            '#...#1..|...#',
+            '#############'
+        ],
+        limit:67,bugs:[[3,3,9,3],[11,2,11,6],[1,5,7,5],[5,7,11,7]],
+        tokens:['max(', '8, ', '13, ', '5)'],result:'13'
+    },{
+        map:[
+            '#############',
+            '#@..|...#..2#',
+            '#.#.###.#.#.#',
+            '#4#...#...#.#',
+            '#.###.|.###.#',
+            '#..5#...#...#',
+            '#.#.#.#.#.#.#',
+            '#1..|E#..3..#',
+            '#############'
+        ],
+        limit:85,bugs:[[3,1,7,1],[5,3,5,7],[7,1,7,6],[11,2,11,7],[1,3,1,6]],
+        tokens:['sum(', 'range(', '1, ', '6)', ')'],result:'15'
     }
 ];
+function patrol(level,turn){
+    return level.bugs.map(([x,y,u,v])=>{
+        const span=Math.abs(u-x)+Math.abs(v-y);
+        const k=span-Math.abs((turn%(span*2))-span);
+        return [x+k*Math.sign(u-x),y+k*Math.sign(v-y)];
+    });
+}
+// Gate colors describe the next step, so the player can plan before moving.
+function gateOpen(x,y,turn){return (x+y+turn)%4<2;}
 const directions={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
-const storageKey='portfolio.byteRun.best';
+const storageKey='portfolio.byteRun.v2.best';
 
 function createRun(refresh=()=>{}){
     let timer;
@@ -392,7 +470,7 @@ function createRun(refresh=()=>{}){
         stop();
         const level=courses[index];
         Object.assign(state,{level,index,phase:'playing',count:0,turn:0,x:1,y:1,
-            message:'Collect 1 first. Avoid the red bugs.'});
+            message:index>=2?'Cross green gates. Tap the robot to wait.':'Collect chips in order. Avoid the bugs.'});
         bugs();
     }
     function restart(){
@@ -400,14 +478,11 @@ function createRun(refresh=()=>{}){
         load(0);refresh();
     }
     function bugs(){
-        state.enemies=state.level.bugs.map(([x,y,u,v])=>{
-            const span=Math.abs(u-x)+Math.abs(v-y);
-            const k=span-Math.abs((state.turn%(span*2))-span);
-            return [x+k*Math.sign(u-x),y+k*Math.sign(v-y)];
-        });
+        state.enemies=patrol(state.level,state.turn);
+        state.nextEnemies=patrol(state.level,state.turn+1);
     }
     function advance(){
-        if(state.phase==='next'){load(state.index+1);refresh();}
+        if(state.phase==='next'){state.lives=Math.min(3,state.lives+1);load(state.index+1);refresh();}
         else restart();
     }
     function walk(dx,dy){
@@ -415,6 +490,10 @@ function createRun(refresh=()=>{}){
         const x=state.x+dx,y=state.y+dy;
         const cell=state.level.map[y]?.[x];
         if(!cell||cell==='#')return false;
+        if(cell==='|' && (dx||dy) && !gateOpen(x,y,state.turn)){
+            state.message='Gate closed. Tap the robot or press Space to wait.';
+            refresh();return false;
+        }
         const previous=state.enemies;
         state.turn++;state.moves++;bugs();
         const collided=state.enemies.some(([a,b],i)=>(x===a&&y===b)||
@@ -437,12 +516,22 @@ function createRun(refresh=()=>{}){
                 try{localStorage.setItem(storageKey,String(state.best));}catch{}
             }
             state.message='Output: '+state.level.result+(won?'   ·   All programs complete!':'   ·   Program complete!');
+        } else if(state.turn>=state.level.limit){
+            state.lives--;
+            if(state.lives){
+                load(state.index);
+                state.message='Move limit reached. Level reset.';
+            }else{
+                state.phase='lost';state.message='Out of moves. Try another run.';
+            }
+            refresh();return false;
         }
         refresh();
         return state.phase==='playing';
     }
     function step(dx,dy){stop();walk(dx,dy);}
     function key(k){
+        if(k===' ' && state.phase==='playing'){step(0,0);return true;}
         const dir=directions[k]||directions[({w:'ArrowUp',s:'ArrowDown',a:'ArrowLeft',d:'ArrowRight'})[k.toLowerCase()]];
         if(dir){step(...dir);return true;}
         if(k==='Enter'&&state.phase!=='playing'){advance();return true;}
@@ -451,6 +540,7 @@ function createRun(refresh=()=>{}){
     function go(x,y){
         stop();
         if(state.phase!=='playing')return;
+        if(x===state.x && y===state.y){step(0,0);return;}
         const queue=[[state.x,state.y,[]]],seen=new Set([state.x+state.y*13]);
         for(const [a,b,steps] of queue){
             if(a===x && b===y){
@@ -473,7 +563,9 @@ function createRun(refresh=()=>{}){
 }
 
 function runLabel(r){
-    return 'Level '+(r.index+1)+'/3  ·  '+r.moves+(r.moves===1?' move':' moves')+'  ·  '+r.lives+' ♥'+(r.best?'  ·  Best '+r.best:'');
+    return 'Level '+(r.index+1)+'/'+courses.length+'  ·  '+r.lives+' ♥  ·  '+
+        (r.phase==='playing'?(r.level.limit-r.turn)+' moves left':r.moves+' moves')+
+        (r.best?'  ·  Best '+r.best:'');
 }
 function runButton(r){
     return r.phase==='playing'?'Restart':r.phase==='next'?'Next level':'Play again';
@@ -493,6 +585,11 @@ function drawRun(c,r,left,top,unit){
             box(x-19,y-19,38,38,7,'#294261');
             box(x-18,y-18,36,31,6,'#345379');
             box(x-13,y-16,26,2,1,'#537ba1');
+        }else if(ch==='|'){
+            const open=gateOpen(col,row,r.turn), color=open?mint:'#ff8876';
+            box(x-18,y-18,36,36,5,color+'26');
+            for(const side of [-1,1])box(x+side*14-2,y-14,4,28,2,color);
+            if(!open)for(const k of [-6,0,6])box(x-12,y+k-1.5,24,3,1,color);
         }else if(ch==='E'){
             const open=r.count===r.level.tokens.length;
             box(x-17,y-15,34,30,6,open?mint:'#37867c');
@@ -503,6 +600,12 @@ function drawRun(c,r,left,top,unit){
             box(x-14,y-14,28,28,8,next?'#ffcb6f':'#9eb2cc');
             c.font='bold 21px monospace';c.fillStyle=blue;c.fillText(ch,x,y+1);
         }else box(x-2,y-2,4,4,2,'#3a5671');
+    }
+    for(const [i,[a,b]] of r.nextEnemies.entries()){
+        const [x,y]=r.enemies[i];
+        c.save(); c.translate(x*40+20,y*40+20); c.rotate(Math.atan2(b-y,a-x));
+        c.beginPath();c.moveTo(17,-5);c.lineTo(25,0);c.lineTo(17,5);
+        c.fillStyle='#ffb49b';c.fill();c.restore();
     }
     for(const [a,b] of r.enemies){
         const x=a*40+20,y=b*40+20;
@@ -525,7 +628,7 @@ function drawRun(c,r,left,top,unit){
     c.restore();
 }
 
-function createLaptopDialogs({wall, panel, invalidate, music, tracks, featured=[]}={}) {
+function createLaptopDialogs({wall, panel, invalidate, music, tracks, drawIcon, featured=[]}={}) {
     const mobile=document.getElementById('phone-laptop');
     const game=document.getElementById('byte-run');
     const canvas=game.querySelector('canvas');
@@ -552,7 +655,7 @@ function createLaptopDialogs({wall, panel, invalidate, music, tracks, featured=[
     reset.onclick=()=>{round.advance();canvas.focus({preventScroll:true});};
     game.addEventListener('close',round.stop);
     game.onkeydown=e=>{
-        if(e.key==='Enter'&&e.target.closest('button'))return;
+        if((e.key==='Enter'||e.key===' ')&&e.target.closest('button'))return;
         if(round.key(e.key))e.preventDefault();
     };
     for(const b of game.querySelectorAll('[data-step]')){
@@ -588,13 +691,21 @@ function createLaptopDialogs({wall, panel, invalidate, music, tracks, featured=[
     if(!mobile)return {play};
     mobile.querySelector('[data-play]').onclick=play;
     const control=mobile.querySelector('[data-music]');
+    const radio=mobile.querySelector('[data-radio]');
+    const localRadio=mobile.querySelector('#local-radio');
+    function showRadio(visible){
+        radio.setAttribute('aria-expanded',String(visible));
+        localRadio.hidden=!visible;
+    }
+    radio.onclick=()=>showRadio(localRadio.hidden);
     function syncMusic(){
         if(!music)return;
         const {track,playing,title,error}=music.status();
         control.setAttribute('aria-pressed',String(playing));
         control.setAttribute('aria-label',playing?'Pause music':'Play music');
         mobile.querySelector('[data-track]').textContent=title || tracks[track].title;
-        mobile.querySelector('.phone-track small').textContent=error || (title?'From this device':'Studio radio \u00b7 Local music');
+        localRadio.querySelector('.phone-track small').textContent=error || (title?'From this device':'Studio radio \u00b7 Local music');
+        radio.classList.toggle('listening',playing);
         wall.style.objectPosition=['80% 56%','48% 56%','66% 56%'][track%tracks.length];
     }
     control.onclick=()=>music();
@@ -602,10 +713,18 @@ function createLaptopDialogs({wall, panel, invalidate, music, tracks, featured=[
     for(const button of mobile.querySelectorAll('[data-track-step]')){
         button.onclick=()=>music.select(music.status().track+Number(button.dataset.trackStep));
     }
-    for(const {id,title,topic} of featured){
+    for(const {id,title,topic,appId} of featured){
         const link=document.createElement('button');
         link.type='button';
-        link.textContent=title;
+        if(drawIcon){
+            const icon=document.createElement('canvas');
+            icon.width=icon.height=64;
+            icon.setAttribute('aria-hidden','true');
+            drawIcon(icon.getContext('2d'),appId,7,7,50);
+            link.append(icon);
+        }
+        const titleLabel=document.createElement('strong');
+        titleLabel.textContent=title;link.append(titleLabel);
         const label=document.createElement('small');
         label.textContent=topic;
         link.append(label);
@@ -618,6 +737,7 @@ function createLaptopDialogs({wall, panel, invalidate, music, tracks, featured=[
         // Reuse the GPU screen's backing artwork in the phone window.
         if(!wall.parentNode)mobile.querySelector('.studio-scene').prepend(wall);
         syncMusic();
+        showRadio(Boolean(music.status().playing));
         mobile.showModal();
     }
     return {round,play,open,syncMusic,get active(){return game.open || mobile.open;}};

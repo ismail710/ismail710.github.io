@@ -64,7 +64,7 @@
             <svg class="brand-mark" viewBox="-12 -6 124 182" aria-hidden="true" focusable="false"><path d="M0 170V84.37A57 57 0 1 1 100 84.37V170"/></svg>
             <span class="brand-text"><strong>Ismail Moussaoui</strong><span>Software &amp; AI engineer, Casablanca</span></span>
         </div>
-        <a class="tour-cv" href="./assets/documents/Ismail-Moussaoui-CV.pdf" target="_blank" rel="noopener" aria-label="Open CV as PDF">My CV <span aria-hidden="true">↗</span></a>
+        <button type="button" class="tour-cv" aria-haspopup="dialog" aria-controls="room-reader">My CV</button>
         <nav class="workspace-nav" aria-label="Workspace navigation">
             <button id="about-button" class="nav-button" type="button">About</button>
             <button id="skills-button" class="nav-button" type="button">Skills</button>
@@ -123,25 +123,34 @@
     <svg id="object-tether" aria-hidden="true"><line/><circle r="4"/></svg>
     <div id="room-hover" aria-hidden="true" hidden></div>
     <dialog id="phone-laptop" class="studio-window" aria-labelledby="phone-title">
-        <header><h2 id="phone-title">Ismail Moussaoui</h2><button type="button" data-about>About me</button><button type="button" data-close aria-label="Close laptop">&times;</button></header>
-        <section class="phone-explorer" aria-label="File Explorer">
-            <div class="phone-path"><strong>Projects</strong><button type="button" data-projects>View all &rsaquo;</button></div>
-            <div data-featured></div>
-            <button type="button" data-play><span aria-hidden="true">&lt;/&gt;</span> Byte Run <b>Play &#9656;</b></button>
+        <header>
+            <h2 id="phone-title"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M0 0h9v9H0zm11 0h9v9h-9zM0 11h9v9H0zm11 0h9v9h-9z"/></svg>Ismail’s desktop</h2>
+            <button type="button" data-about>About me</button>
+            <button type="button" data-close aria-label="Close laptop">&times;</button>
+        </header>
+        <section class="phone-player" aria-label="Music">
+            <button type="button" data-open-songs aria-haspopup="dialog">
+                <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1ed760"/><path d="M8 14q13-4 24 2M9 20q12-3 21 2M10 26q11-3 18 2" stroke="#121212" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
+                <span class="phone-track"><strong>Spotify picks</strong><small data-pick></small></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4v16l13-8Z"/></svg>
+            </button>
+            <button type="button" data-radio aria-expanded="false" aria-controls="local-radio">Radio</button>
         </section>
-        <section class="phone-player" aria-label="Studio radio">
-            <div class="studio-scene" aria-hidden="true"></div>
+        <div class="studio-scene" aria-hidden="true"></div>
+        <section id="local-radio" hidden aria-label="Studio radio">
             <div class="phone-track"><strong data-track aria-live="polite"></strong><small>Studio radio &middot; Local music</small></div>
             <div class="phone-transport">
                 <button type="button" data-track-step="-1" aria-label="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h3v14H4zM20 5v14L8 12z"/></svg></button>
                 <button type="button" data-music aria-label="Play music" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9Z"/><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
                 <button type="button" data-track-step="1" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5h3v14h-3zM4 5v14l12-7z"/></svg></button>
             </div>
-            <div class="phone-sources">
-                <button type="button" data-open-audio>Open MP3</button>
-                <button type="button" data-open-songs>Spotify picks</button>
-            </div>
+            <button type="button" data-open-audio>Open MP3</button>
         </section>
+        <section class="phone-explorer" aria-label="File Explorer">
+            <div class="phone-path"><strong><svg viewBox="0 0 24 20" aria-hidden="true"><path fill="#da941d" d="M1 1h9l3 3h10v15H1Z"/><path fill="#ffcb55" d="M0 7h24l-2 12H2Z"/></svg>Pinned projects</strong><button type="button" data-projects>View all &rsaquo;</button></div>
+            <div data-featured></div>
+        </section>
+        <button type="button" data-play><span aria-hidden="true">&lt;/&gt;</span> Byte Run <b>Play &#9656;</b></button>
     </dialog>
     <dialog id="record-shelf" class="studio-window" aria-labelledby="picks-title">
         <header><h2 id="picks-title">Spotify picks</h2><button type="button" data-close aria-label="Close Spotify picks">&times;</button></header>
@@ -154,7 +163,7 @@
     <dialog id="byte-run" class="studio-window" aria-labelledby="byte-title">
         <header><h2 id="byte-title">Byte Run</h2><button type="button" data-close aria-label="Close game">×</button></header>
         <section>
-            <canvas width="780" height="540" tabindex="0" aria-label="Code maze. Use arrows or WASD to move. Collect the numbers in order, then reach the green terminal."></canvas>
+            <canvas width="780" height="540" tabindex="0" aria-label="Code maze. Use arrows or WASD to move. Collect the numbers in order, then reach the green terminal. Press Space to wait."></canvas>
             <div class="run-tools">
                 <span data-score></span>
                 <code></code>
@@ -165,7 +174,7 @@
                     <button type="button" data-step="ArrowDown" aria-label="Down">↓</button>
                     <button type="button" data-step="ArrowRight" aria-label="Right">→</button>
                 </div>
-                <small>Tap a path, swipe or use arrow keys</small>
+                <small>Tap or swipe to move · Tap the robot to wait</small>
                 <button type="button" data-restart>Restart</button>
             </div>
         </section>
@@ -189,19 +198,47 @@
             </div>
         </div>
     </dialog>
-    <dialog id="kick-game" aria-label="AtlasKick target practice" aria-describedby="kick-help">
+    <dialog id="kick-game" aria-label="AtlasKick penalty challenge" aria-describedby="kick-help" data-score-url="/api/atlaskick">
         <header>
-            <button data-project-link type="button" aria-label="View the AtlasKick project" title="View AtlasKick project"><img src="./assets/projects/identity/atlaskick-mark.png" width="31" height="31" alt=""></button>
+            <button data-project-link type="button" aria-label="View the AtlasKick project" title="View AtlasKick project"><img src="./assets/projects/identity/atlaskick-mark.png" width="32" height="32" alt=""></button>
+            <span class="kick-stat">Shot <strong data-attempt>1/10</strong></span>
             <span class="kick-stat">Score <strong data-score>0</strong></span>
             <span class="kick-stat">Best <strong data-best>0</strong></span>
-            <span data-lives role="img" aria-label="3 chances left"><i></i><i></i><i></i></span>
+            <button type="button" data-board aria-label="High scores" title="High scores">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v5c0 5-3 8-6 8s-6-3-6-8zM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 4v5m-5 0h10"/></svg>
+            </button>
             <button type="button" data-exit aria-label="Return to the room">×</button>
+            <span class="kick-clock" hidden><i></i></span>
         </header>
         <footer>
             <div><output aria-live="polite">Hit the target</output>
             <small id="kick-help">Tap to shoot or drag to aim</small></div>
             <button data-kick type="button" autofocus>Kick</button>
         </footer>
+        <section class="kick-board" hidden aria-labelledby="board-title">
+            <div class="kick-head">
+                <span>AtlasKick</span>
+                <button data-return type="button" aria-label="Close scoreboard">×</button>
+            </div>
+            <div class="kick-results">
+                <div>
+                    <h2 id="board-title" tabindex="-1">High scores</h2>
+                    <p data-summary></p>
+                    <form data-submit hidden>
+                        <label for="kick-name">Public nickname</label>
+                        <div><input id="kick-name" name="name" required maxlength="12" minlength="2" placeholder="2–12 letters or digits" autocomplete="off" autocapitalize="characters" spellcheck="false" pattern="[A-Za-z0-9_]{2,12}"><button type="submit">Post score</button></div>
+                    </form>
+                    <p class="kick-status" role="status"></p>
+                    <button type="button" data-continue>Resume</button>
+                    <button type="button" data-room>Back to room</button>
+                </div>
+                <div class="kick-leaders">
+                    <h3>Top 10</h3>
+                    <ol></ol>
+                    <p data-empty></p>
+                </div>
+            </div>
+        </section>
     </dialog>
     <dialog id="desk-notes" aria-labelledby="notes-title">
         <section class="notes-sheet">
@@ -248,7 +285,9 @@
     <p id="workspace-hint" class="hint">Kick the ball, write in the notebook, or pick an object to look closer.</p>
     <dialog id="room-reader" aria-labelledby="reader-title">
         <header><img id="reader-brand" hidden alt=""><h2 id="reader-title"></h2><button type="button" id="reader-close" class="secondary-button" autofocus>Close</button></header>
-        <img id="reader-resume" alt="Ismail Moussaoui’s English résumé, reproduced from the original PDF" hidden>
+        <div id="resume-page" hidden>
+            <img id="reader-resume" alt="Ismail Moussaoui’s English résumé, reproduced from the original PDF" hidden>
+        </div>
         <div id="reader-layout">
             <div id="exhibit-stage" aria-hidden="true"></div>
             <section id="reader-caption" aria-live="polite" hidden>
@@ -259,7 +298,7 @@
         </div>
         <details id="reader-text"><summary>Read as text</summary><h3></h3><p></p></details>
         <nav id="reader-sources" aria-label="Project sources" hidden></nav>
-        <footer><div id="reader-pages"><button id="reader-prev" class="secondary-button">Previous</button><span id="reader-count" aria-live="polite"></span><button id="reader-next" class="secondary-button">Next</button></div><button id="reader-details" class="primary-button">Full project</button><a id="reader-pdf" class="primary-button" target="_blank" rel="noopener">Open PDF</a></footer>
+        <footer><div id="reader-pages"><button id="reader-prev" class="secondary-button">Previous</button><span id="reader-count" aria-live="polite"></span><button id="reader-next" class="secondary-button">Next</button></div><button id="reader-details" class="primary-button">Full project</button><button id="resume-zoom" type="button" class="secondary-button" aria-pressed="false" hidden>Zoom in</button><a id="reader-pdf" class="primary-button" target="_blank" rel="noopener">Open PDF</a></footer>
     </dialog>
     <dialog id="project-dialog" class="project-dialog" aria-labelledby="project-panel-title">
         <div class="panel-shell">
