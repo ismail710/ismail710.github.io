@@ -311,7 +311,7 @@ function createSort(refresh=()=>{}){
         get count(){return moves.length;},
         get score(){return 'Level '+(state.index+1)+' / '+rounds.length+'    ·    '+moves.length+(moves.length===1?' flip':' flips')+'    ·    Aim for '+state.goal;},
         get message(){
-            if(state.solved)return 'raknadi';
+            if(state.solved)return 'rak nadi';
             if(state.tip)return 'Try Flip '+state.tip+'. '+(paths.get(state.stack).length===1?'Last move!':'It reverses the top '+state.tip+'.');
             return 'Sort from 1 to '+state.stack.length+'. Each flip reverses the top group.';
         },
