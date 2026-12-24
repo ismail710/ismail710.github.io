@@ -33,7 +33,12 @@ function floor(kind) {                                       // squares for the 
   if (floors[kind]) return floors[kind]; const f = floors[kind] = document.createElement('canvas'), g = f.getContext('2d'), c = cell * dpr; f.width = canvas.width; f.height = canvas.height;
   g.fillStyle = col.mat; g.fillRect(0, 0, f.width, f.height); g.translate(PAD.x * c, PAD.top * c); g.fillStyle = col['mat-2'];
   if (kind === 'mat') for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) if ((x + y) % 2) g.fillRect(x * c, y * c, c, c);
+  if (kind === 'blue' || kind === 'white') {                // one zellige tile
+    g.setTransform(1, 0, 0, 1, 0, 0); f.width = f.height = Math.ceil(c); const blue = kind === 'blue'; g.fillStyle = blue ? '#2747b8' : '#fff7e4'; g.fillRect(0, 0, c, c); g.fillStyle = blue ? '#1f7a5c' : '#d9a62e'; for (const [x, y] of [[0, 0], [c, 0], [0, c], [c, c]]) { star(g, x, y, c * .3); g.fill(); }
+    g.fillStyle = blue ? '#fff7e4' : '#a5402b'; star(g, c / 2, c / 2, c * (blue ? .36 : .25)); g.fill(); g.fillStyle = blue ? '#d9a62e' : '#fff7e4'; star(g, c / 2, c / 2, c * .15); g.fill(); g.strokeStyle = '#5a452a66'; g.lineWidth = Math.max(1, c * .03); g.strokeRect(0, 0, c, c); return f;
+  }
   g.strokeStyle = col['mat-line']; g.lineWidth = Math.max(1, c / 40); if (kind === 'mat') g.strokeRect(0, 0, W * c, H * c);
+  if (kind === 'bare') return f;
   g.fillStyle = col['mat-line']; for (let x = kind === 'mat' ? 1 : 0; x < W + (kind === 'mat' ? 0 : 1); x++) for (let y = kind === 'mat' ? 1 : 0; y < H + (kind === 'mat' ? 0 : 1); y++) { star(g, x * c, y * c, c * .085); g.fill(); }      // eight-pointed stars, as on zellige tiles
   return f;
 }
@@ -93,6 +98,60 @@ const draw = {
     });
     const now = a.all[a.i]; if (now && (p < .5 || b.i === a.i)) text(`${now.teeth} teeth${now.cracked ? ', cracked' : ''}`, 6.5, 6.5, .55, col.ink);
   },
+  doors(a, b, t) {                                           // a question: three Moroccan doors, and only one is right
+    const c = cell * dpr, foot = 7.05, s = .0235, PAINTED = ['#2747b8', '#1f7a5c', '#a5402b'], calm = still.matches; pen.fillStyle = col['mat-2']; pen.fillRect(-PAD.x * c, foot * c, canvas.width, canvas.height); pen.fillStyle = col['mat-line']; pen.fillRect(-PAD.x * c, foot * c, canvas.width, Math.max(1, c * .06));
+    const arch = x => { pen.beginPath(); pen.moveTo((x - 50 * s) * c, foot * c); pen.lineTo((x - 50 * s) * c, (foot - 85.6 * s) * c); pen.arc(x * c, (foot - 113 * s) * c, 57 * s * c, 2.641, .501 + Math.PI * 2); pen.lineTo((x + 50 * s) * c, foot * c); pen.closePath(); }, rx = a.x + (b.x - a.x) * p;
+    a.doors.forEach((d, i) => {
+      const e = b.doors[i], o = d.open + (e.open - d.open) * p, x = 13 / 3 * (i + .5); pen.fillStyle = col.mat; pen.strokeStyle = col['star-line']; pen.lineWidth = c * .06; pen.beginPath(); pen.roundRect((x - 1.9) * c, 1.1 * c, 3.8 * c, (foot - 1.1) * c, [c * .25, c * .25, 0, 0]); pen.fill(); pen.stroke();
+      for (let k = 0; k < 7; k++) { pen.fillStyle = ['#2747b8', '#d9a62e', '#1f7a5c', '#a5402b'][(k + i) % 4]; star(pen, (x - 1.5 + k * .5) * c, 1.6 * c, c * .2); pen.fill(); }
+      pen.save(); arch(x); pen.clip(); if (e.right) { const g = pen.createLinearGradient(0, 3 * c, 0, foot * c); g.addColorStop(0, '#fff3c9'); g.addColorStop(1, '#f3a94b'); pen.fillStyle = g; } else pen.fillStyle = '#121a33'; pen.fillRect((x - 1.6) * c, 2.8 * c, 3.2 * c, 4.4 * c);
+      if (e.right && o > .1) { pen.fillStyle = '#ffffff66'; for (let k = 0; k < 8; k++) { const q = k * Math.PI / 4 + (calm ? 0 : t / 1600); pen.beginPath(); pen.moveTo(x * c, 5.6 * c); pen.lineTo((x + Math.cos(q) * 4) * c, (5.6 + Math.sin(q) * 4) * c); pen.lineTo((x + Math.cos(q + .3) * 4) * c, (5.6 + Math.sin(q + .3) * 4) * c); pen.fill(); } toyAt('big', [], x, foot - .1, 2.1); }
+      if (!e.right && o > .1 && !d.cat && b.jump !== i && a.jump !== i) for (const k of [-.3, .3]) { pen.fillStyle = '#e8ffd1'; pen.beginPath(); pen.ellipse((x + k) * c, 5.7 * c, .2 * c, .16 * c, 0, 0, 7); pen.fill(); pen.fillStyle = '#121a33'; pen.beginPath(); pen.ellipse((x + k) * c, 5.7 * c, .06 * c, .14 * c, 0, 0, 7); pen.fill(); }
+      const w = 57 * s * (1 - o * .87); for (const side of [-1, 1]) { const L = side < 0 ? x - 57 * s : x + 57 * s - w; pen.fillStyle = PAINTED[i]; pen.fillRect(L * c, 2.8 * c, w * c, 4.4 * c); pen.fillStyle = '#0000002b'; pen.fillRect((side < 0 ? L + w * .82 : L) * c, 2.8 * c, w * .18 * c, 4.4 * c); if (o < .5) { pen.fillStyle = '#ffffff38'; for (const y of [4.2, 5.3, 6.4]) { star(pen, (L + w / 2) * c, y * c, c * .24 * (1 - o)); pen.fill(); } pen.fillStyle = '#e8c27e'; pen.beginPath(); pen.arc((x + side * .16) * c, 5.3 * c, c * .08, 0, 7); pen.fill(); } }
+      pen.restore(); arch(x); pen.strokeStyle = col['star-line']; pen.lineWidth = c * .1; pen.stroke(); if (d.cat || (e.cat && p > .5)) toyAt('cat', [true], x, foot + .22, 1.95);
+      pen.fillStyle = '#c9a468'; pen.beginPath(); pen.arc(x * c, 2.55 * c, c * .42, 0, 7); pen.fill(); text(i + 1, x, 2.58, .56, '#16203a', 'center', 600);
+    });
+    const go = b.step, off = a.off || (b.off && p > .5); robot(0, rx, 8.8, { big: 1.55, off, up: go && !calm ? Math.abs(wave(p)) * .12 : 0, tilt: go && !calm ? Math.sin(p * Math.PI * 2) * .06 : 0, spin: go ? p : undefined, ...cheer(b) });
+    const j = typeof b.jump === 'number' ? [b.jump, p] : typeof a.jump === 'number' && p < .5 ? [a.jump, 1] : null; if (j) { const x = 13 / 3 * (j[0] + .5); toyAt('cat', [false], x + .75 * j[1], foot + .1 + 1.75 * j[1] - (calm ? 0 : wave(j[1]) * 1.1), 2.05); }
+  },
+  tea(a, b, t) {                                             // a glass of mint tea
+    const c = cell * dpr, x = 7.9, low = 7.8, high = 4.5, lvl = clamp((a.tea + (b.tea - a.tea) * p) / a.size, 0, 1), y = low - .15 - (low - high - .3) * lvl, half = q => .82 + .34 * (low - q) / (low - high), pour = b.pour && done, spill = a.spill || (b.spill && p > .2) || b.tea > b.size, lost = a.lost || (b.lost && p > .5);
+    pen.fillStyle = '#a8803f'; pen.beginPath(); pen.ellipse(x * c, 8.08 * c, 3.5 * c, .62 * c, 0, 0, 7); pen.fill(); pen.fillStyle = '#d9b377'; pen.beginPath(); pen.ellipse(x * c, 7.98 * c, 3.5 * c, .6 * c, 0, 0, 7); pen.fill(); pen.strokeStyle = '#a8803f88'; pen.lineWidth = c * .05; pen.beginPath(); pen.ellipse(x * c, 7.98 * c, 2.8 * c, .44 * c, 0, 0, 7); pen.stroke();
+    if (spill) { pen.fillStyle = '#b0701ecc'; pen.beginPath(); pen.ellipse(x * c, 8 * c, 1.9 * c, .34 * c, 0, 0, 7); pen.fill(); }
+    if (pour) { pen.strokeStyle = '#b0701e'; pen.lineCap = 'round'; pen.lineWidth = c * (.13 + Math.sin(t / 40) * .02); pen.beginPath(); pen.moveTo(8.13 * c, 2.62 * c); pen.quadraticCurveTo(7.95 * c, 3.2 * c, 7.93 * c, (y + .1) * c); pen.stroke(); }
+    const body = (top, bottom) => { pen.beginPath(); pen.moveTo((x - half(top)) * c, top * c); pen.lineTo((x + half(top)) * c, top * c); pen.lineTo((x + half(bottom)) * c, bottom * c); pen.lineTo((x - half(bottom)) * c, bottom * c); pen.closePath(); };
+    pen.fillStyle = '#9fc4e833'; body(high, low); pen.fill(); if (lvl > 0) { const g = pen.createLinearGradient(0, y * c, 0, low * c); g.addColorStop(0, '#d9952f'); g.addColorStop(1, '#8a4f12'); pen.fillStyle = g; body(y, low - .15); pen.fill(); }
+    if (lvl > .985) { pen.fillStyle = '#fff4d6'; pen.beginPath(); pen.ellipse(x * c, y * c, half(y) * c, .2 * c, 0, 0, 7); pen.fill(); for (let k = 0; k < 5; k++) { pen.beginPath(); pen.arc((x - .75 + k * .38) * c, (y - .06) * c, .17 * c, 0, 7); pen.fill(); } }
+    if (spill) { pen.strokeStyle = '#b0701e'; pen.lineWidth = c * .13; pen.lineCap = 'round'; for (const k of [-1, 1]) { pen.beginPath(); pen.moveTo((x + k * half(high)) * c, high * c); pen.lineTo((x + k * (half(low) + .04)) * c, low * c); pen.stroke(); } }
+    pen.strokeStyle = col.soft; pen.lineWidth = c * .06; body(high, low); pen.stroke(); for (let k = 0; k < 4; k++) { pen.fillStyle = ['#2747b8', '#d9a62e'][k % 2]; star(pen, (x - .66 + k * .44) * c, 5.15 * c, c * .16); pen.fill(); }
+    toyAt('pot', [], 9.72, 3.95, 3.3, pour ? -.55 : -.12); text('tea', 4.9, 5.3, .5, col.soft, 'right', 400); text(p > .5 ? b.tea : a.tea, 5.3, 5.3, .62, col.ink, 'left', 600); text('size', 4.9, 6.05, .5, col.soft, 'right', 400); text(a.size, 5.3, 6.05, .62, col.ink, 'left', 600); robot(0, 1.9, 8.75, { big: 1.9, off: lost, ...cheer(b) });
+  },
+  souk(a, b) {                                               // a stall, a seller, and all the prices that are still possible
+    const c = cell * dpr, X = n => .9 + (n - 1) / 99 * 11.2, at = b.guess === undefined ? null : a.guess === undefined ? b.guess : a.guess + (b.guess - a.guess) * p, now = p > .45 ? b : a, lost = a.lost || (b.lost && p > .5);
+    pen.fillStyle = '#8d6636'; for (const x of [5.75, 12.35]) pen.fillRect(x * c, 1.2 * c, .16 * c, 5 * c); robot(1, 9.1, 5.65, { big: 1.75, ...(b.deal && b.joy ? cheer(b) : {}) });
+    const wood = pen.createLinearGradient(0, 4.8 * c, 0, 6.3 * c); wood.addColorStop(0, '#b98a4f'); wood.addColorStop(1, '#8d6636'); pen.fillStyle = wood; pen.beginPath(); pen.roundRect(5.45 * c, 4.75 * c, 7.3 * c, 1.5 * c, c * .1); pen.fill(); pen.fillStyle = '#d7b27c'; pen.fillRect(5.45 * c, 4.75 * c, 7.3 * c, .16 * c); for (let k = 0; k < 9; k++) { pen.fillStyle = ['#2747b8', '#fff4dc', '#1f7a5c', '#d9a62e'][k % 4]; star(pen, (5.95 + k * .79) * c, 5.6 * c, c * .24); pen.fill(); }
+    if (!(now.deal)) toyAt('lamp', [], 11.5, 4.85, 1.9); else toyAt('lamp', [], 3.9, 6.2, 1.9);
+    for (let k = 0; k < 8; k++) { pen.fillStyle = k % 2 ? '#fff4dc' : '#c8352b'; pen.beginPath(); pen.moveTo((5.4 + k * .925) * c, .25 * c); pen.lineTo((6.325 + k * .925) * c, .25 * c); pen.lineTo((6.325 + k * .925) * c, 1.3 * c); pen.arc((5.8625 + k * .925) * c, 1.3 * c, .4625 * c, 0, Math.PI); pen.closePath(); pen.fill(); }
+    robot(0, 2.1, 6.2, { big: 1.7, off: lost, ...cheer(b) }); if (now.guess !== undefined) pill(`${now.guess} dh`, 2.1, 2.95, .82, '#2747b8'); if (now.says) pill(now.says, 9.1, 2.45, .78, now.deal ? '#1f7a5c' : '#16203a');
+    const y = 7.45, lo = a.low + (b.low - a.low) * p, hi = a.high + (b.high - a.high) * p; pen.lineCap = 'round'; pen.lineWidth = c * .16; pen.strokeStyle = col['mat-line']; pen.beginPath(); pen.moveTo(X(1) * c, y * c); pen.lineTo(X(100) * c, y * c); pen.stroke(); pen.lineWidth = c * .3; pen.strokeStyle = lost ? '#d8402f' : now.deal ? '#1f7a5c' : col.cobalt; pen.beginPath(); pen.moveTo(X(lo) * c, y * c); pen.lineTo(X(hi) * c, y * c); pen.stroke();
+    const l = Math.round(lo), h = Math.round(hi); if (h - l > 7) { text(l, X(l), 8.2, .5, col.ink); text(h, X(h), 8.2, .5, col.ink); } else text(l === h ? l : `${l} to ${h}`, X((l + h) / 2), 8.2, .5, col.ink); if (at !== null) { const x = X(Math.max(1, Math.min(100, at))); pen.fillStyle = '#d9a62e'; pen.beginPath(); pen.moveTo(x * c, (y - .16) * c); pen.lineTo((x - .24) * c, (y - .62) * c); pen.lineTo((x + .24) * c, (y - .62) * c); pen.closePath(); pen.fill(); }
+  },
+  tiles(a, b) {                                              // the robot lays a zellige floor, one diagonal after the other
+    const c = cell * dpr, lost = a.lost || b.lost; a.plan.forEach((want, i) => { const x = i % W, y = Math.floor(i / W), d = x + y, put = im => pen.drawImage(im, x * c, y * c, c + .5, c + .5); if (d >= b.n) { pen.globalAlpha = .2; put(floor(want ? 'blue' : 'white')); pen.globalAlpha = 1; return; } const fresh = d >= a.n; if (fresh) { pen.globalAlpha = .2 + .8 * p; } put(floor(a.got[i] ? 'blue' : 'white')); pen.globalAlpha = 1; if (lost && a.got[i] !== want) { pen.strokeStyle = '#ff5a47'; pen.lineWidth = c * .09; pen.strokeRect((x + .08) * c, (y + .08) * c, .84 * c, .84 * c); } });
+    const k = Math.min(1, (a.n + (b.n - a.n) * p) / (W + H - 1)); robot(0, .5 + 12 * k, 1 + 8 * k, { ring: true, big: 1.1, off: lost && !b.joy, spin: b.n > a.n ? p : undefined, up: b.n > a.n && !still.matches ? Math.abs(wave(p)) * .09 : 0, ...cheer(b) });
+  },
+  words(a, b) {                                              // words on a map of meaning
+    const c = cell * dpr, q = a.q, x = a.me.x + (b.me.x - a.me.x) * p, y = a.me.y + (b.me.y - a.me.y) * p, lost = a.lost || (b.lost && p > .3); pen.strokeStyle = col['star-line']; pen.lineWidth = c * .04; for (const r of [2, 4, 6, 8]) { pen.globalAlpha = .55 - r * .05; pen.beginPath(); pen.arc(q.x * c, q.y * c, r * c, 0, 7); pen.stroke(); } pen.globalAlpha = 1;
+    if (b.to) { pen.strokeStyle = col.cobalt; pen.lineWidth = c * .09; pen.lineCap = 'round'; pen.setLineDash([.02 * c, .24 * c]); pen.beginPath(); pen.moveTo(q.x * c, q.y * c); pen.lineTo(x * c, y * c); pen.stroke(); pen.setLineDash([]); }
+    for (const w of a.list) pill(w.word, w.x, w.y, .66, b.to?.word === w.word && (lost || b.joy) ? (lost ? '#c8352b' : '#1f7a5c') : '#3a4a6b'); pill(q.word, q.x, q.y, .82, '#a8701a'); const go = b.me.x !== a.me.x || b.me.y !== a.me.y; robot(0, x, y - .28, { big: 1.05, off: lost, up: go && !still.matches ? Math.abs(wave(p)) * .1 : 0, spin: go ? p : undefined, ...cheer(b) });
+  },
+  hill(a, b, t) {                                            // a valley. The lower the robot stands, the smaller the error
+    const c = cell * dpr, L = a.low, Y = x => 7.75 - 5.5 * Math.min(1.25, ((x - L) / 7.4) ** 2), x = a.x + (b.x - a.x) * p, lost = a.lost || (b.lost && p > .6), right = canvas.width / c;
+    pen.fillStyle = col['mat-line']; for (const [px, h, w] of [[1.6, 3.4, 3.2], [4.6, 2.3, 2.6], [8, 3, 3.4], [11.4, 3.9, 3]]) { pen.beginPath(); pen.moveTo((px - w * 1.4) * c, 8.4 * c); pen.lineTo(px * c, (7 - h) * c); pen.lineTo((px + w * 1.4) * c, 8.4 * c); pen.fill(); }
+    const g = pen.createLinearGradient(0, 2 * c, 0, 9 * c); g.addColorStop(0, '#d9a868'); g.addColorStop(1, '#a5683a'); pen.fillStyle = g; pen.beginPath(); pen.moveTo(-1 * c, 10 * c); for (let k = -1; k <= right; k += .2) pen.lineTo(k * c, Y(k) * c); pen.lineTo(right * c, 10 * c); pen.fill(); pen.strokeStyle = '#7a4a24'; pen.lineWidth = c * .09; pen.beginPath(); for (let k = -1; k <= right; k += .2) pen[k === -1 ? 'moveTo' : 'lineTo'](k * c, Y(k) * c); pen.stroke();
+    toyAt('flag', [], L + .3, Y(L) + .02, 1.6); for (const q of a.path) { pen.fillStyle = '#fff4dc'; pen.beginPath(); pen.arc(q * c, (Y(q) + .28) * c, c * .11, 0, 7); pen.fill(); }
+    const go = b.x !== a.x; robot(0, x, Y(x) + .06, { big: 1.15, off: lost, tilt: Math.max(-.35, Math.min(.35, (x - L) * -.05)), up: go && !still.matches ? Math.abs(wave(p)) * .14 : 0, spin: go ? p : undefined, ...(b.joy ? cheer(b) : {}) }); text('error', 12.7, 8.3, .46, '#fff4dc', 'right', 400); text(((x - L) ** 2).toFixed(1), 12.7, 8.85, .58, '#fff4dc', 'right', 600);
+  },
   sky(a, b, t) {                                             // the toy rocket over its pad, with a ruler
     const c = cell * dpr, top = a.top * 1.12, Y = h => 8.25 - Math.min(1.25, h / top) * 6.9, h = a.y + (b.y - a.y) * p, lost = a.lost || (b.lost && p > .7), bad = lost && b.y === 0, x = 5.6, y = Y(h) - (b.joy && !still.matches ? wave(p) * .12 : 0);
     pen.fillStyle = '#ffc933'; pen.fillRect(.3 * c, .1 * c, 1.15 * c, 8.35 * c); pen.fillStyle = '#16203a'; for (let k = 0; k <= a.top + 20; k += 5) { const y = Y(k); if (y < .3) break; const big = k % 20 === 0; pen.fillRect(.3 * c, y * c - dpr, (big ? .32 : .18) * c, 2 * dpr); if (big && k) text(k, 1.37, y, .34, '#16203a', 'right', 600); }
@@ -104,5 +163,5 @@ const draw = {
 };
 function paint(t) {
   const a = frames[i], c = cell * dpr; if (!a || !c || !col.mat) return; let b = frames[i + 1] || a; if (b.cut) b = a; const keep = p; if (b === a) p = 0;
-  pen.setTransform(1, 0, 0, 1, 0, 0); pen.drawImage(floor(a.k === 'mat' ? 'mat' : 'plain'), 0, 0); pen.translate(PAD.x * c, PAD.top * c); draw[a.k](a, b, t); p = keep;
+  pen.setTransform(1, 0, 0, 1, 0, 0); pen.drawImage(floor(a.k === 'mat' ? 'mat' : ['doors', 'tea', 'souk', 'tiles', 'hill'].includes(a.k) ? 'bare' : 'plain'), 0, 0); pen.translate(PAD.x * c, PAD.top * c); draw[a.k](a, b, t); p = keep;
 }

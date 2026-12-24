@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Tin Bot Arena · Ismail Moussaoui</title>
-    <meta name="description" content="Eight tiny coding challenges. Fill in the missing piece of code and watch what your tin robot does with it.">
+    <meta name="description" content="Ten quick rounds of code, AI and Morocco. Answer, watch what your tin robot does with it, and climb the ranking.">
     <meta name="theme-color" content="#f4f1eb">
     <link rel="icon" href="../assets/ui/favicon.svg" type="image/svg+xml">
     <script>
@@ -17,15 +17,18 @@
     </script>
     <link rel="preload" href="../assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../assets/fonts/fonts.css">
-    <link rel="stylesheet" href="./arena.css">
-    <link rel="modulepreload" href="./challenges.js">
-    <link rel="modulepreload" href="./runner.js">
-    <link rel="modulepreload" href="./referee.js">
-    <link rel="modulepreload" href="./art.js">
-    <link rel="modulepreload" href="./mat.js">
-    <link rel="modulepreload" href="./scores.js">
-    <link rel="modulepreload" href="./secp256k1.js">
-    <script type="module" src="./game.js"></script>
+    <link rel="stylesheet" href="./arena.css?v=2">
+    <!-- One version for every file of the game. Raise it with each change, so that nobody gets a mix of old and new files. -->
+    <script type="importmap">{ "imports": { "./art.js": "./art.js?v=2", "./challenges.js": "./challenges.js?v=2", "./game.js": "./game.js?v=2", "./mat.js": "./mat.js?v=2", "./quiz.js": "./quiz.js?v=2", "./referee.js": "./referee.js?v=2", "./runner.js": "./runner.js?v=2", "./scores.js": "./scores.js?v=2", "./secp256k1.js": "./secp256k1.js?v=2" } }</script>
+    <link rel="modulepreload" href="./challenges.js?v=2">
+    <link rel="modulepreload" href="./quiz.js?v=2">
+    <link rel="modulepreload" href="./runner.js?v=2">
+    <link rel="modulepreload" href="./referee.js?v=2">
+    <link rel="modulepreload" href="./art.js?v=2">
+    <link rel="modulepreload" href="./mat.js?v=2">
+    <link rel="modulepreload" href="./scores.js?v=2">
+    <link rel="modulepreload" href="./secp256k1.js?v=2">
+    <script type="module" src="./game.js?v=2"></script>
 </head>
 <body data-view="home">
     <header id="top">
@@ -35,14 +38,14 @@
         <header id="bar">
             <ol id="dots" aria-label="Progress"></ol>
             <span id="sum"></span>
-            <span id="power" title="Points for this challenge. They run down with time and with wrong answers."><i></i><b></b></span>
+            <span id="power" title="Points for this round. They run down with time and with wrong answers."><i></i><b></b></span>
             <button id="sound" type="button" aria-label="Sound" title="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18.2 6.3a8 8 0 0 1 0 11.4"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
         </header>
         <section id="room" aria-hidden="true"><div id="tray"><canvas id="mat"></canvas></div></section>
         <aside id="side">
             <section id="start">
                 <h1>Tin Bot Arena</h1>
-                <p class="lead">Eight tiny coding challenges. Fill in the missing piece of code and watch what your robot does with it.</p>
+                <p class="lead">Ten quick rounds of code, AI and Morocco. Answer, and watch what your robot does. The faster you are, the more you score.</p>
                 <form id="go">
                     <button id="look" type="button" aria-label="Change your robot" title="Change your robot"></button>
                     <label class="unseen" for="name">Your name</label>
@@ -54,9 +57,10 @@
             <section id="ask" hidden>
                 <h2 id="what" tabindex="-1"></h2>
                 <p id="text"></p>
+                <img id="art" alt="" width="720" height="480" hidden>
                 <pre id="code"></pre>
                 <div id="foot">
-                    <div id="bits" role="group" aria-label="Pick the missing code"></div>
+                    <div id="bits" role="group" aria-label="Answers"></div>
                     <div id="said" role="status"></div>
                 </div>
             </section>
@@ -75,6 +79,7 @@
                     <button class="plain" id="share" type="button">Challenge a friend</button>
                     <button class="plain" id="other" type="button">Change name or robot</button>
                 </div>
+                <p id="credit" hidden>The paintings come from <a href="../moroccan-history/" target="_blank" rel="noopener">Qissat lmaghreb</a>, Ismail's story of Morocco.</p>
             </section>
             <section id="ranks">
                 <h2>Top players</h2>

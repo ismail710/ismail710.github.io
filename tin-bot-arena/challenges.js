@@ -4,6 +4,7 @@
 // play(ask, test) resolves to {frames, why}. why is empty when the challenge is solved, else it says in a few words what went wrong.
 
 import { arena, think, RIVALS, W, H } from './referee.js';
+import { QUIZ, TOPIC } from './quiz.js';
 
 const at = (x, y) => ({ x, y }), same = (a, b) => a.x === b.x && a.y === b.y, WAY = { UP: [0, -1], DOWN: [0, 1], LEFT: [-1, 0], RIGHT: [1, 0], WAIT: [0, 0] };
 const shown = v => { const s = typeof v === 'string' ? `"${v}"` : JSON.stringify(v) ?? 'nothing'; return s === 'null' ? 'nothing' : s.length > 26 ? s.slice(0, 25) + '…' : s; };
@@ -57,6 +58,16 @@ export const CHALLENGES = [
       pair('function aim(mice) {\n  let target = mice[0];\n  for (const m of mice) {\n    if (▢) target = m;\n  }\n  return target;\n}', ['m.dist < target.dist', 'm.dist > target.dist', 'm.dist === 0'], [[5, 3, 1, 2]]),
       pair('function aim(mice) {\n  const all = mice.map(m => m.dist);\n  const near = Math.▢(...all);\n  return mice.find(m => m.dist === near);\n}', ['min', 'max', 'abs'], [[3, 1, 5, 2]]),
     ] },
+  { id: 'tea', level: 1, name: 'Mint tea', fn: 'pour', text: 'Pour the tea until the glass is full. One drop more, and it runs over.',
+    async play(ask, { size, tea, adds }) {
+      const { v } = await ask([{ size, tea }]), to = Number(v), frames = [{ k: 'tea', ms: 300, tea, size }]; if (v === null || !isFinite(to)) return { frames: [{ ...frames[0], lost: true }], why: `Your code said ${shown(v)}, and that is not an amount of tea.` };
+      const end = adds ? tea + to : to, last = Math.min(end, size + 1), more = f => frames.push({ k: 'tea', ms: 300, size, ...f }); for (let k = tea + 1; k <= last; k++) more({ tea: k, pour: true });
+      if (end === size) { for (let i = 0; i < 4; i++) more({ tea: size, ms: 230, joy: true }); return { frames, why: '' }; } if (end > size) { more({ tea: size + 1, lost: true, spill: true, ms: 420 }); return { frames, why: 'Too much. The tea ran over.' }; } more({ tea: Math.max(tea, last), lost: true }); return { frames, why: 'The glass is not full.' };
+    },
+    kinds: [
+      pair('function pour(glass) {\n  let tea = glass.tea;\n  while (tea ▢ glass.size) {\n    tea++;\n  }\n  return tea;\n}', ['<', '<=', '>'], [{ size: 8, tea: 1 }]),
+      pair('function pour(glass) {\n  // how much tea still fits?\n  return glass.size ▢ glass.tea;\n}', ['-', '+', '/'], [{ size: 8, tea: 2, adds: true }]),
+    ] },
   // ---- level 2 -------------------------------------------------------------------------------------------------------------------------
   { id: 'gears', level: 2, name: 'Sorting line', fn: 'sort', text: 'Keep gears with 8 teeth or more and no crack. Everything else goes in the bin.',
     async play(ask, line) {
@@ -97,6 +108,43 @@ export const CHALLENGES = [
     kinds: [
       pair('function move(turn) {\n  if (turn % 3 ▢ 0) return "WAIT";\n  return "RIGHT";\n}', ['===', '!==', '>'], [[3, 9, 6]]),
       pair('function move(turn) {\n  const looks = ▢;\n  return looks ? "WAIT" : "RIGHT";\n}', ['turn % 3 === 0', 'turn / 3 === 0', 'turn === 3'], [[2, 9, 5]]),
+    ] },
+  { id: 'souk', level: 2, name: 'In the souk', fn: 'guess', text: 'A lamp costs between 1 and 100 dirhams. Find the price in 7 guesses. The seller only says higher or lower.',
+    async play(ask, { price, update }) {
+      let low = 1, high = 100; const frames = [{ k: 'souk', ms: 300, low, high }], add = f => frames.push({ k: 'souk', ms: 640, low, high, ...f });
+      for (let n = 1; n <= 7; n++) {
+        const g = update ? Math.floor((low + high) / 2) : (await ask([low, high])).v; if (!Number.isInteger(g) || g < 1 || g > 100) { add({ guess: g, says: 'Ha!', lost: true }); return { frames, why: `Your code said ${shown(g)}. The seller laughs.` }; }
+        if (g === price) { add({ guess: g, says: 'Deal!', deal: true }); for (let i = 0; i < 4; i++) add({ guess: g, says: 'Deal!', deal: true, joy: true, ms: 230 }); return { frames, why: '' }; }
+        const says = g < price ? 'higher' : 'lower'; add({ guess: g, says }); if (update) { const { v } = await ask([{ low, high }, g, says]); low = v?.low; high = v?.high; } else if (says === 'higher') low = Math.max(low, g + 1); else high = Math.min(high, g - 1);
+        if (!Number.isInteger(low) || !Number.isInteger(high) || low > high || low > price || high < price) { low = Math.max(1, Math.min(100, low || 1)); high = Math.max(low, Math.min(100, high || 100)); add({ guess: g, says: 'No!', lost: true }); return { frames, why: 'The price was in the part your code threw away.' }; }
+      }
+      add({ says: 'Too late', lost: true }); return { frames, why: 'Seven guesses, and no deal.' };
+    },
+    kinds: [
+      pair('function guess(low, high) {\n  // the middle of what is left\n  return Math.floor((low ▢ high) / 2);\n}', ['+', '-', '*'], [{ price: 68 }]),
+      pair('function guess(left, price, answer) {\n  if (answer === "higher")\n    left.low = price ▢;\n  else\n    left.high = price - 1;\n  return left;\n}', ['+ 1', '- 1', '* 2'], [{ price: 84, update: true }], { text: 'A lamp costs between 1 and 100 dirhams. After each guess, keep only the prices that are still possible.' }),
+    ] },
+  { id: 'zellige', level: 2, name: 'Zellige', fn: 'tile', text: 'Lay the tiles exactly like the faint pattern on the floor.',
+    async play(ask, want) {
+      const all = []; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) all.push([x, y]); const { v } = await ask(all, {}, true), as = c => c === 'blue' ? 1 : c === 'white' ? 0 : null, got = v.map(as), odd = v.findIndex(c => as(c) === null), plan = all.map(([x, y]) => want(x, y) ? 1 : 0);
+      const frames = [{ k: 'tiles', ms: 90, plan, got, n: 0 }]; if (odd >= 0) return { frames: [{ ...frames[0], lost: true }], why: `Your code said ${shown(v[odd])}, not "blue" or "white".` };
+      for (let n = 1; n <= W + H - 1; n++) frames.push({ k: 'tiles', ms: 95, plan, got, n }); const wrong = got.filter((g, i) => g !== plan[i]).length; if (wrong) { frames.push({ ...frames.at(-1), ms: 500, lost: true }); return { frames, why: `${wrong} of ${plan.length} tiles are not like the pattern.` }; }
+      for (let i = 0; i < 5; i++) frames.push({ ...frames.at(-1), ms: 230, joy: true }); return { frames, why: '' };
+    },
+    kinds: [
+      pair('function tile(x, y) {\n  if ((x + y) % 2 ▢ 0) return "blue";\n  return "white";\n}', ['===', '!==', '>='], [(x, y) => (x + y) % 2 === 0]),
+      pair('function tile(x, y) {\n  if (x % 3 === 0 ▢ y % 3 === 1)\n    return "blue";\n  return "white";\n}', ['&&', '||', '!=='], [(x, y) => x % 3 === 0 && y % 3 === 1]),
+      pair('function tile(x, y) {\n  const dx = Math.abs(x - 6);\n  const dy = Math.abs(y - 4);\n  const ring = dx ▢ dy;\n  return ring % 3 === 0 ? "blue" : "white";\n}', ['+', '-', '*'], [(x, y) => (Math.abs(x - 6) + Math.abs(y - 4)) % 3 === 0]),
+    ] },
+  { id: 'words', level: 2, name: 'Close in meaning', fn: 'search', text: 'Words with a similar meaning lie close together. That is how AI search works. Find the closest one.',
+    async play(ask, { ask: word, at: from, words, best }) {
+      const list = words.map(([w, x, y]) => ({ word: w, x, y })), { v } = await ask([{ word, x: from[0], y: from[1] }, list]), to = list.find(w => w.word === (v?.word ?? v)), first = { k: 'words', ms: 200, me: at(...from), q: { word, x: from[0], y: from[1] }, list }; if (!to) return { frames: [{ ...first, lost: true }], why: `Your code said ${shown(v)}, and that is not one of the words.` };
+      const n = Math.max(3, Math.round(Math.hypot(to.x - from[0], to.y - from[1]) / .8)), ok = to.word === best, frames = [first]; for (let k = 1; k <= n; k++) frames.push({ ...first, ms: 130, to, me: at(from[0] + (to.x - from[0]) * k / n, from[1] + (to.y - from[1]) * k / n) }); const f = { ...frames.at(-1), ms: 230 };
+      if (ok) for (let i = 0; i < 4; i++) frames.push({ ...f, joy: true }); else frames.push({ ...f, ms: 420, lost: true }); return { frames, why: ok ? '' : `"${to.word}" is not the closest to "${word}".` };
+    },
+    kinds: [
+      pair('function search(ask, words) {\n  const far = w =>\n    Math.hypot(w.x - ask.x, w.y - ask.y);\n  words.sort((a, b) => ▢);\n  return words[0];\n}', ['far(a) - far(b)', 'far(b) - far(a)', 'a.x - b.x'], [{ ask: 'tagine', at: [4.2, 3.4], best: 'couscous', words: [['git', 11, 1.4], ['harira', 1.8, 5.6], ['python', 10.6, 3.4], ['couscous', 5.8, 4.9], ['medina', 7.6, 7.6], ['robot', 9.7, 5.7]] }]),
+      pair('function search(ask, words) {\n  const far = w =>\n    Math.hypot(w.x - ask.x, w.y - ask.y);\n  return words.reduce((a, b) =>\n    far(a) ▢ far(b) ? a : b);\n}', ['<', '>', '==='], [{ ask: 'camel', at: [9, 5.4], best: 'caravan', words: [['server', 2.2, 1.6], ['desert', 10.9, 2.9], ['docker', 3.4, 3.4], ['caravan', 10.6, 6.9], ['lantern', 6.2, 6.4], ['token', 5.4, 1.4]] }]),
     ] },
   // ---- level 3 -------------------------------------------------------------------------------------------------------------------------
   { id: 'rocket', level: 3, name: 'Soft landing', fn: 'engine', text: 'Touch down at speed 5 or less. Full power is 4, and there is little fuel.',
@@ -139,6 +187,19 @@ export const CHALLENGES = [
       pair('function score(square, cat, flag) {\n  if (steps(square, cat) ▢) return -99;\n  return -steps(square, flag);\n}', ['< 3', '> 3', '=== 0'], [{ me: [0, 6], cat: [4, 6], flag: [10, 7] }]),
       pair('function score(square, cat, flag) {\n  if (steps(square, cat) < 3) return -99;\n  return ▢;\n}', ['-steps(square, flag)', 'steps(square, flag)', '-steps(square, cat)'], [{ me: [0, 0], cat: [6, 2], flag: [12, 7] }]),
     ] },
+  { id: 'hill', level: 3, name: 'Down the valley', fn: 'step', text: 'This is how AI learns: feel the slope, take a step, again and again. Bring the robot to the lowest point.',
+    async play(ask, { from, low }) {
+      let x = from; const path = [x], frames = [{ k: 'hill', ms: 260, x, low, path: [x] }];
+      for (let n = 0; n < 16; n++) {
+        const { v } = await ask([x], { low }); if (typeof v !== 'number') { frames.push({ ...frames.at(-1), lost: true }); return { frames, why: `Your code said ${shown(v)}, and that is not a place.` }; } const was = x; x = Math.max(-2, Math.min(15, v)); path.push(x); const out = x < 0 || x > 13; frames.push({ k: 'hill', ms: 260, x, low, path: path.slice(), lost: out, out });
+        if (out) return { frames, why: 'The robot went over the top and out of the picture.' }; if (Math.abs(x - low) < .12) { for (let i = 0; i < 4; i++) frames.push({ ...frames.at(-1), x: low, ms: 230, joy: true }); return { frames, why: '' }; } if (Math.abs(x - was) < .001) break;
+      }
+      frames.push({ ...frames.at(-1), lost: true }); return { frames, why: 'The robot never got to the lowest point.' };
+    },
+    kinds: [
+      pair('function step(x) {\n  const rate = 0.2;\n  // slope(x) is above 0 where it goes up\n  return x ▢ rate * slope(x);\n}', ['-', '+', '*'], [{ from: 11.2, low: 4.5 }]),
+      pair('function step(x) {\n  // how big is one step?\n  const rate = ▢;\n  return x - rate * slope(x);\n}', ['0.2', '2', '0'], [{ from: 2.2, low: 8 }]),
+    ] },
   // ---- the last one --------------------------------------------------------------------------------------------------------------------
   { id: 'arena', level: 4, name: 'The arena', fn: 'worth', text: 'Get more points than Copper, who always takes the closest battery. The red one counts 4.',
     async play(ask, seed) {
@@ -153,10 +214,15 @@ export const CHALLENGES = [
 ];
 function shortest(m) { const seen = new Map([[m.me.y * W + m.me.x, 0]]); for (const q = [m.me]; q.length;) { const p = q.shift(), d = seen.get(p.y * W + p.x); if (same(p, m.flag)) return d; for (const [x, y] of [[0, -1], [0, 1], [-1, 0], [1, 0]]) { const n = at(p.x + x, p.y + y), k = n.y * W + n.x; if (n.x >= 0 && n.y >= 0 && n.x < W && n.y < H && !seen.has(k) && !m.walls.some(w => same(w, n))) { seen.set(k, d + 1); q.push(n); } } } return 99; }
 
-// A run: two easy ones, three in the middle, two hard ones, and the arena at the end. turn picks other versions every time.
-const mix = list => { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-export function pick(turn) {
-  return [[1, 2], [2, 3], [3, 2], [4, 1]].flatMap(([level, n]) => mix(CHALLENGES.filter(c => c.level === level)).slice(0, n)).map(c => { const k = c.kinds[(turn + c.id.length) % c.kinds.length]; return { ...c, ...k, text: k.text || c.text, options: mix(k.options), key: `${c.id}${c.kinds.indexOf(k)}`, best: k.options[0] }; });
+// A run has ten rounds: code and questions take turns, it gets harder on the way, and the arena comes last.
+// turn picks other versions of the challenges every time. asked: which questions this player has had already, by topic.
+const PLAN = [1, 'morocco', 'software', 2, 'ai', 'morocco', 3, 'software', 'ai', 4], mix = list => { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+export function pick(turn, asked) {
+  return PLAN.map(what => {
+    if (typeof what === 'number') { const c = mix(CHALLENGES.filter(c => c.level === what))[0], k = c.kinds[(turn + c.id.length) % c.kinds.length]; return { ...c, ...k, text: k.text || c.text, options: mix(k.options), key: `${c.id}${c.kinds.indexOf(k)}`, best: k.options[0] }; }
+    const all = QUIZ[what], had = asked[what] ||= []; if (had.length >= all.length) had.splice(0, had.length - 2); const n = mix(all.map((_, i) => i).filter(i => !had.includes(i)))[0]; had.push(n); const q = all[n];
+    return { quiz: what, name: TOPIC[what], text: q.ask, options: mix(q.options), best: q.options[0], fact: q.fact, art: q.art, key: `${what}${n}` };
+  });
 }
 // Runs one answer. program(code, name) gives something with ask() and stop(). Resolves to every picture, and why it did not work.
 export async function attempt(ch, answer, program) {

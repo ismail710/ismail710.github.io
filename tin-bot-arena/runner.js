@@ -9,6 +9,7 @@ export function kit(now, said) {
   const steps = (a, b) => { const seen = { [a.x + ',' + a.y]: 0 }; for (const q = [a]; q.length;) { const p = q.shift(), d = seen[p.x + ',' + p.y]; if (p.x === b.x && p.y === b.y) return d; for (const n of around(p)) if (seen[n.x + ',' + n.y] === undefined) { seen[n.x + ',' + n.y] = d + 1; q.push(n); } } return 99; };
   return {
     near, steps,
+    slope: x => 2 * (x - now.low),                          // how steep the valley is at x
     step: way => { said.push(way); if (said.length > 40) throw new Error('the robot never stops walking'); },
     opposite: way => ({ UP: 'DOWN', DOWN: 'UP', LEFT: 'RIGHT', RIGHT: 'LEFT' })[way],
     free: p => { if (!said.length) said.push(p); const out = around(p).filter(q => !said.some(s => s.x === q.x && s.y === q.y)); said.push(...out); return out; },

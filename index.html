@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="./phone-tour.css">
     <link rel="stylesheet" href="./assets/projects/case-studies/case-studies.css">
     <link rel="stylesheet" href="./projects.css">
-    <link rel="stylesheet" href="./studio-play.css?v=20261224">
+    <link rel="stylesheet" href="./studio-play.css?v=20261224b">
     <link rel="preload" href="./assets/models/office_desk_with_drawers.glb" as="fetch" crossorigin>
     <link rel="preload" href="./assets/models/Walnut.glb" as="fetch" crossorigin>
     <link rel="preload" href="./assets/models/macbook_pro_14-inch_m5.glb" as="fetch" crossorigin>
@@ -24,7 +24,7 @@
     <link rel="modulepreload" href="./page-shell.js">
     <link rel="modulepreload" href="./chunks/chunk-KGAMH3ZY.js">
     <link rel="modulepreload" href="./chunks/chunk-VC46IEJQ.js">
-    <link rel="modulepreload" href="./script.js?v=20261224">
+    <link rel="modulepreload" href="./script.js?v=20261224b">
     <link rel="modulepreload" href="./chunks/chunk-L676HEDH.js">
     <link rel="modulepreload" href="./chunks/chunk-DGVZHDIP.js">
     <link rel="modulepreload" href="./chunks/chunk-VRH6WTFU.js">
@@ -142,7 +142,7 @@
             <div class="phone-path"><strong><svg viewBox="0 0 24 20" aria-hidden="true"><path fill="#da941d" d="M1 1h9l3 3h10v15H1Z"/><path fill="#ffcb55" d="M0 7h24l-2 12H2Z"/></svg>Pinned projects</strong><button type="button" data-projects>View all &rsaquo;</button></div>
             <div data-featured></div>
         </section>
-        <button type="button" data-play><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="6.5" cy="26" r="2.6" fill="#9aa5ba"/><circle cx="33.5" cy="26" r="2.6" fill="#9aa5ba"/><path d="M8 35v-9a12 12 0 0 1 24 0v9z" fill="#4a70f0"/><path d="M26 35q3-11-3-20.6A12 12 0 0 1 32 26v9z" fill="#2f4fc0"/><path d="M12 15.5l2-10q6-2.5 12 0l2 10q-8-3.1-16 0z" fill="#d8402f"/><path d="M20 4.4q8-.4 10 6.1" stroke="#ffd166" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="30.2" cy="11.4" r="1.7" fill="#ffd166"/><circle cx="15.2" cy="25" r="4.7" fill="#16203a"/><circle cx="24.8" cy="25" r="4.7" fill="#16203a"/><circle cx="15.2" cy="25" r="3.6" fill="#fff6dd"/><circle cx="24.8" cy="25" r="3.6" fill="#fff6dd"/><circle cx="15.9" cy="25.4" r="1.8" fill="#16203a"/><circle cx="25.5" cy="25.4" r="1.8" fill="#16203a"/></svg><span class="phone-track"><strong>Tin Bot Arena</strong><small>Eight tiny coding challenges</small></span><b>Play &#9656;</b></button>
+        <button type="button" data-play><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="6.5" cy="26" r="2.6" fill="#9aa5ba"/><circle cx="33.5" cy="26" r="2.6" fill="#9aa5ba"/><path d="M8 35v-9a12 12 0 0 1 24 0v9z" fill="#4a70f0"/><path d="M26 35q3-11-3-20.6A12 12 0 0 1 32 26v9z" fill="#2f4fc0"/><path d="M12 15.5l2-10q6-2.5 12 0l2 10q-8-3.1-16 0z" fill="#d8402f"/><path d="M20 4.4q8-.4 10 6.1" stroke="#ffd166" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="30.2" cy="11.4" r="1.7" fill="#ffd166"/><circle cx="15.2" cy="25" r="4.7" fill="#16203a"/><circle cx="24.8" cy="25" r="4.7" fill="#16203a"/><circle cx="15.2" cy="25" r="3.6" fill="#fff6dd"/><circle cx="24.8" cy="25" r="3.6" fill="#fff6dd"/><circle cx="15.9" cy="25.4" r="1.8" fill="#16203a"/><circle cx="25.5" cy="25.4" r="1.8" fill="#16203a"/></svg><span class="phone-track"><strong>Tin Bot Arena</strong><small>Code, AI and Morocco quiz</small></span><b>Play &#9656;</b></button>
     </dialog>
     <dialog id="record-shelf" class="studio-window" aria-labelledby="picks-title">
         <header><h2 id="picks-title">Spotify picks</h2><button type="button" data-close aria-label="Close Spotify picks">&times;</button></header>
@@ -293,7 +293,7 @@
             const { showRoomError } = await import('./page-shell.js');
             status.textContent = 'Starting the 3D renderer…';
             try {
-                await import('./script.js?v=20261224');
+                await import('./script.js?v=20261224b');
             } catch (error) {
                 showRoomError(error);
             }

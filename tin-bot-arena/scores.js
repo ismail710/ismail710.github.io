@@ -29,9 +29,9 @@ export function rude(name) {
 }
 
 // ---- the rows ---------------------------------------------------------------------------------------------------------------
-export const EACH = 1000, LEAST = 100, COUNT = 8;           // points for one challenge at most and at least, and challenges in a run
+export const EACH = 1000, LEAST = 100, COUNT = 10;          // points for one round at most and at least, and rounds in a run
 // Four targets between the players, so that there is something to pass from the first day.
-const targets = RIVALS.map((r, i) => ({ target: true, name: r.name, look: { c: r.c, h: r.h }, score: [2000, 4000, 5500, 7000][i] }));
+const targets = RIVALS.map((r, i) => ({ target: true, name: r.name, look: { c: r.c, h: r.h }, score: [2500, 5000, 7000, 9000][i] }));
 const found = new Map();                                    // player key -> every score we have heard of from them
 export const board = { state: 'load', rows: targets.slice().sort((a, b) => b.score - a.score), players: 0, best: 0, rank: 0, changed() {} };
 
@@ -62,7 +62,7 @@ function read(n) {                                          // a note from a rel
   if (!n || n.kind !== KIND || !HEX.test(n.id) || !HEX.test(n.pubkey) || HIDDEN.has(n.pubkey) || typeof n.content !== 'string' || n.content.length > 600 || !Array.isArray(n.tags) || !n.tags.some(t => t?.[0] === 't' && t[1] === APP)) return null;
   let d; try { d = JSON.parse(n.content); } catch { return null; }
   if (!d || !Array.isArray(d.p) || !d.p.length || d.p.length > COUNT || !d.p.every(p => Number.isInteger(p) && p >= LEAST && p <= EACH)) return null;
-  const name = cleanName(d.n); return { id: n.id, key: n.pubkey, note: n, name: !name || rude(name) ? 'Player' : name, look: LOOKS[d.l] || LOOKS[0], score: d.p.reduce((a, b) => a + b), solved: d.p.length, at: Number(n.created_at) || 0 };
+  const name = cleanName(d.n); return { id: n.id, key: n.pubkey, note: n, name: !name || rude(name) ? 'Player' : name, look: LOOKS[d.l] || LOOKS[0], score: d.p.reduce((a, b) => a + b), time: Number.isInteger(d.t) && d.t > 0 && d.t < 36000 ? d.t : 0, at: Number(n.created_at) || 0 };
 }
 function take(n) {
   const e = read(n); if (!e) return; const list = found.get(e.key) || []; if (list.some(x => x.id === e.id)) return;
@@ -94,11 +94,11 @@ export function connect(changed) {
   redraw(); relays.forEach(open); addEventListener('online', () => relays.forEach(r => { r.tries = 0; open(r); }));
 }
 
-// Puts a run on the board. points: one number for each solved challenge. Resolves to 'saved' once a relay has it, 'later' when none can be
+// Puts a run on the board. points: one number for each solved round. time: seconds spent thinking. Resolves to 'saved' once a relay has it, 'later' when none can be
 // reached, 'old' when an earlier run was better.
-export async function save({ name, look, points }) {
+export async function save({ name, look, points, time }) {
   if (points.reduce((a, b) => a + b, 0) <= board.best) return 'old';
-  const note = { pubkey: player, created_at: Math.floor(Date.now() / 1000), kind: KIND, tags: [['d', APP], ['t', APP]], content: JSON.stringify({ n: name, l: look, p: points }) };
+  const note = { pubkey: player, created_at: Math.floor(Date.now() / 1000), kind: KIND, tags: [['d', APP], ['t', APP]], content: JSON.stringify({ n: name, l: look, p: points, t: time }) };
   if (TESTING) note.tags.push(['expiration', String(note.created_at + 86400)]);
   note.id = await idOf(note); note.sig = hex(await schnorr.signAsync(bytes(note.id), bytes(secret)));
   keep.set('last', note); take(note);
