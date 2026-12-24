@@ -1,79 +1,67 @@
-/* The way in: a Moroccan door that opens when the studio is ready. On a computer it stands in a wide wall, with the name beside it.
-   On a phone you stand right in front of it, and the name is on the door. --u is the door's unit, --x and --y the middle of its arch, --load how much is ready. */
-#threshold{--u:min(.14dvh,.115vw);--x:65vw;--y:calc(6.5dvh + 200*var(--u));--walk:3.6;position:fixed;inset:0;z-index:5;overflow:hidden;isolation:isolate}
-#threshold *{box-sizing:border-box}
-.entry-defs{position:absolute}
-.entry-house,.entry-wall,.entry-halo{position:absolute;inset:0}
-.entry-house{transform-origin:var(--x) calc(var(--y) + 40*var(--u));will-change:transform}
-.entry-door{position:absolute;left:calc(var(--x) - 200*var(--u));top:calc(var(--y) - 200*var(--u));width:calc(400*var(--u));height:calc(1100*var(--u));perspective:calc(1100*var(--u));perspective-origin:50% 30%}
-.entry-leaf,.entry-sun{position:absolute;top:0;height:100%;width:50%}
-.entry-leaf{will-change:transform;overflow:visible}
-.entry-leaf.l{left:0;transform-origin:0 0}
-.entry-leaf.r{left:50%;transform-origin:100% 0}
-.entry-sun{left:0;width:100%;background:radial-gradient(circle at 50% 24%,#fffdf4,#ffefc6 34%,#ffd98f 70%)}
-.entry-leaf .plank{fill:none;stroke:#12236a;stroke-width:1.6;opacity:.5}
-.entry-leaf .edge{fill:none;stroke:#7e9af5;stroke-width:1.2;opacity:.35}
-.entry-leaf .panel{opacity:.55}
-.entry-leaf .panel>rect:first-child{fill:#1b328d;stroke:#7089e4;stroke-width:1.4}
-.entry-leaf .dark{fill:#13246a;stroke:#5673dd;stroke-width:1;stroke-opacity:.55}
-.entry-leaf .lit path{fill:url(#entry-gold);opacity:calc(var(--load,0)*17 - var(--i));transition:opacity .5s}
-.entry-leaf .ring{fill:none;stroke:#cda662;stroke-width:1.6}
-.entry-leaf .knocker{fill:#d8b36d}
-.entry-leaf .knocker .o{fill:none;stroke:#c79f58;stroke-width:4}
-.entry-leaf .seam{fill:#0d1b55}
-.entry-leaf .light{fill:#ffe2a0;opacity:var(--load,0);transition:opacity .5s}
-.entry-wall{background:radial-gradient(ellipse at 40% 34%,#fffefbd9 8%,#fffcf542 65%,#d8b98528),#f4f1eb url(./assets/ui/plaster-wall.webp) center/512px;--hole:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-200 -200 400 1100' preserveAspectRatio='none'%3E%3Cpath d='M-175.4 900V96.1A200 200 0 1 1 175.4 96.1V900z'/%3E%3C/svg%3E");-webkit-mask:var(--hole) calc(var(--x) - 200*var(--u)) calc(var(--y) - 200*var(--u))/calc(400*var(--u)) calc(1100*var(--u)) no-repeat,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:var(--hole) calc(var(--x) - 200*var(--u)) calc(var(--y) - 200*var(--u))/calc(400*var(--u)) calc(1100*var(--u)) no-repeat,linear-gradient(#000 0 0);mask-composite:exclude}
-.entry-frame{position:absolute;left:calc(var(--x) - 260*var(--u));top:calc(var(--y) - 260*var(--u));width:calc(520*var(--u));height:calc(1160*var(--u));overflow:visible}
-.entry-frame path{fill:none}
-.entry-frame .jamb{fill:#e2d6bf}
-.entry-frame .tiles{stroke:#fbf6ea;stroke-width:19}
-.entry-frame .tiles.b,.entry-frame .tiles.c{stroke:#2a4bb9;stroke-width:6;stroke-dasharray:7 7}
-.entry-frame .tiles.c{stroke:#1f7a5a;stroke-dashoffset:7}
-.entry-frame .brass{stroke:#b9965c;stroke-width:3}
-.entry-frame .hair{stroke:#b08d57;stroke-width:1;opacity:.45}
-.entry-portrait{position:absolute;left:calc(var(--x) - 92*var(--u));top:calc(var(--y) - 92*var(--u));width:calc(184*var(--u));height:calc(184*var(--u));border-radius:50%;background:#fffefb;box-shadow:0 0 0 calc(4.5*var(--u)) #dcb974,0 0 0 calc(6*var(--u)) #7d5f2f,0 calc(10*var(--u)) calc(26*var(--u)) #0a154699}
-.entry-portrait img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
-.entry-copy{position:absolute;left:max(8vw,calc(env(safe-area-inset-left) + 22px));top:50%;transform:translateY(-50%);color:var(--ink)}
-.entry-place{display:flex;align-items:center;gap:12px;text-transform:uppercase;letter-spacing:.17em;font-size:clamp(11px,1.7dvh,19px);font-weight:500;color:var(--brass-text)}
-.entry-place:after{content:"";height:1px;width:44px;background:var(--brass)}
-.threshold-name{margin:12px 0 4px;font:500 clamp(22px,min(5.2vw,11dvh,calc((var(--x) - 246*var(--u) - 10vw)/7.4)),124px)/1.06 var(--font-ui);letter-spacing:-.04em}
-.threshold-role{margin:0;font:italic 400 clamp(15px,min(1.9vw,4dvh),42px)/1.4 var(--font-read);color:var(--ink-soft)}
-.entry-status{margin-top:clamp(18px,6dvh,72px);font-size:clamp(14px,2.2dvh,23px);letter-spacing:.015em;color:var(--ink-soft)}
-#entry-percent{margin-left:6px;font-weight:600;color:var(--cobalt);font-variant-numeric:tabular-nums}
-@media (orientation:landscape) and (max-width:700px){.entry-place:after{display:none}}
-@media (orientation:landscape) and (max-aspect-ratio:3/2){#threshold{--u:min(.13dvh,.1vw);--x:63vw;--y:calc(14dvh + 200*var(--u))}}
+/* The way in: a calm plaster wall, the portrait in an arch, and a ring that fills up. Small things show what has arrived so far.
+   At the end the arch becomes a real opening, and you walk through it into the studio.
+   --load: how much is ready. --r and --top: half the width of the arch, and where it begins. */
+@property --shown{syntax:"<number>";inherits:true;initial-value:0}
+#threshold{--r:max(35dvh,25vw);--top:10dvh;--walk:2.1;--shown:var(--load,0);position:fixed;inset:0;z-index:5;isolation:isolate;display:grid;place-items:center;overflow:hidden;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));transition:--shown .8s cubic-bezier(.3,.6,.3,1)}
+.entry-panel,.entry-house,.entry-wall{position:absolute;inset:0}
+.entry-panel{z-index:-2}
+.entry-house{z-index:-1;transform-origin:50% calc(var(--top) + 1.25*var(--r));will-change:transform}
+.entry-panel,.entry-wall{background:radial-gradient(ellipse at 50% 37%,#fffefbd9 8%,#fffcf542 65%,#d8b98528),#f4f1eb url(./assets/ui/plaster-wall.webp) center/512px}
+.entry-wall{--mid:calc(var(--top) + var(--r));-webkit-mask:radial-gradient(circle at 50% 100%,#0000 calc(var(--r) - .5px),#000 calc(var(--r) + .5px)) 0 0/100% var(--mid) no-repeat,linear-gradient(90deg,#000 calc(50% - var(--r)),#0000 0 calc(50% + var(--r)),#000 0) 0 100%/100% calc(100% - var(--mid) + 1px) no-repeat;mask:radial-gradient(circle at 50% 100%,#0000 calc(var(--r) - .5px),#000 calc(var(--r) + .5px)) 0 0/100% var(--mid) no-repeat,linear-gradient(90deg,#000 calc(50% - var(--r)),#0000 0 calc(50% + var(--r)),#000 0) 0 100%/100% calc(100% - var(--mid) + 1px) no-repeat}
+.entry-arch{position:absolute;left:50%;top:var(--top);width:calc(2*var(--r));height:150%;transform:translate(-50%);border-radius:50vw 50vw 0 0;border:1px solid #b08d573d;box-shadow:inset 0 0 0 6px #ffffff52,0 0 0 6px #ffffff3b,0 0 0 7px #b08d572b}
+.entry-arch+.entry-arch{top:4dvh;width:max(81dvh,56vw);opacity:.65}
+.threshold-frame{display:grid;justify-items:center;align-items:center;text-align:center;gap:clamp(16px,3.8dvh,40px)}
+.entry-portrait{width:clamp(112px,min(32dvh,42vw),256px);aspect-ratio:1;position:relative;border-radius:50%;background:var(--paper);box-shadow:0 18px 44px -18px #51361045}
+.entry-portrait img{position:absolute;inset:4.5%;display:block;width:91%;height:91%;border-radius:50%;object-fit:cover}
+.entry-ring{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#e4d7bf;stroke-width:1.5}
+.entry-progress{stroke:var(--cobalt);stroke-width:2.7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--shown))}
+.entry-star{position:absolute;inset:0;transform:rotate(calc(var(--shown)*1turn))}
+.entry-star:before,.entry-star:after{content:"";position:absolute;left:50%;top:1.5%;width:max(12px,7%);aspect-ratio:1;transform:translate(-50%,-50%);background:#a87f42;clip-path:var(--star)}
+.entry-star:before{width:max(17px,10%);background:#fffdf8;clip-path:circle()}
+.entry-place{display:flex;justify-content:center;align-items:center;gap:12px;text-transform:uppercase;letter-spacing:.17em;font-size:clamp(11px,1.6dvh,13px);font-weight:500;color:var(--brass-text);white-space:nowrap}
+.entry-place:before,.entry-place:after{content:"";height:1px;width:26px;background:var(--brass)}
+#entry-time{font-variant-numeric:tabular-nums}
+#entry-time:not(:empty):before{content:"\B7";margin:0 .55em}
+.threshold-name{margin:10px 0 4px;font:500 clamp(29px,min(7.8dvw,6.3dvh),64px)/1.12 var(--font-ui);letter-spacing:-.04em}
+.threshold-role{margin:0;font:italic 400 clamp(16px,2.5dvh,23px)/1.4 var(--font-read);color:var(--ink-soft)}
+.entry-things{display:flex;justify-content:center;gap:clamp(15px,2.6dvh,24px);margin-top:clamp(14px,3.7dvh,36px)}
+.entry-things svg{width:clamp(19px,2.9dvh,25px);fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.2;transition:opacity .6s ease,stroke .6s ease,fill .6s ease}
+.entry-things .on{opacity:1;stroke:var(--cobalt)}
+.entry-things .on:last-child{stroke:#8d6a31;fill:#ffdf9c}
+.entry-status{margin-top:clamp(10px,2dvh,20px);font-size:14px;letter-spacing:.015em;color:var(--ink-soft)}
+#entry-step{display:inline-block}
+#entry-percent{margin-left:5px;font-weight:500;color:var(--cobalt);font-variant-numeric:tabular-nums}
 @media (orientation:portrait){
-#threshold{--u:min(.235vw,.125dvh);--x:50vw;--y:calc(max(7dvh,env(safe-area-inset-top) + 14px) + 200*var(--u));--walk:1.7}
-.entry-copy{left:0;right:0;top:calc(var(--y) + 214*var(--u));transform:none;text-align:center}
-.entry-plate{width:calc(300*var(--u));margin:0 auto;padding:calc(17*var(--u)) 0 calc(15*var(--u));border-radius:calc(11*var(--u));background:radial-gradient(circle,#9a7738 1.6px,#0000 2.1px) 0 0/calc(18*var(--u)) calc(18*var(--u)) no-repeat,radial-gradient(circle,#9a7738 1.6px,#0000 2.1px) 100% 0/calc(18*var(--u)) calc(18*var(--u)) no-repeat,radial-gradient(circle,#9a7738 1.6px,#0000 2.1px) 0 100%/calc(18*var(--u)) calc(18*var(--u)) no-repeat,radial-gradient(circle,#9a7738 1.6px,#0000 2.1px) 100% 100%/calc(18*var(--u)) calc(18*var(--u)) no-repeat,linear-gradient(#fffdf8,#f4e8cf);box-shadow:0 0 0 1.5px #c9a366,0 0 0 calc(4*var(--u)) #20399c,0 0 0 calc(5*var(--u)) #d8b36d99,0 calc(12*var(--u)) calc(26*var(--u)) #09133f99}
-.entry-place{justify-content:center;font-size:max(9.5px,calc(11.5*var(--u)));gap:calc(9*var(--u))}
-.entry-place:before{content:"";height:1px;background:var(--brass)}
-.entry-place:before,.entry-place:after{width:calc(18*var(--u))}
-.threshold-name{margin:calc(5*var(--u)) 0 0;font-size:calc(36*var(--u));line-height:1.16}
-.threshold-role{font-size:max(13px,calc(18.5*var(--u)))}
-.entry-status{display:inline-block;margin-top:calc(24*var(--u));padding:calc(5*var(--u)) calc(15*var(--u)) calc(6*var(--u));border-radius:99px;background:#152a80;font-size:max(13px,calc(16.5*var(--u)));color:#e9eeff}
-#entry-percent{color:#ffd98f}
-.entry-leaf .knocker{display:none}
+#threshold{--r:45.5vw;--top:8dvh;--walk:1.45}
+.entry-arch+.entry-arch{top:5dvh;width:97vw}
 }
-/* ready: the door opens and you walk in. Only movements that the graphics card does alone, so that they stay smooth while the room is starting */
-.entry-leaf{transition:transform 1s cubic-bezier(.5,.02,.28,1) .1s}
-.entry-sun{transition:opacity .65s ease .5s}
-.entry-house{transition:transform 1.25s cubic-bezier(.62,0,.4,1) .35s,opacity .4s ease 1.15s}
-.entry-copy,.entry-portrait{transition:opacity .3s ease,transform .3s ease}
-#threshold{transition:visibility 0s 1.7s}
-body[data-stage=ready] #threshold{visibility:hidden;pointer-events:none}
-body[data-stage=ready] .entry-leaf.l{transform:rotateY(104deg)}
-body[data-stage=ready] .entry-leaf.r{transform:rotateY(-104deg)}
-body[data-stage=ready] :is(.entry-sun,.entry-copy,.entry-portrait){opacity:0}
-body[data-stage=ready] .entry-portrait{transform:scale(.9)}
+@media (orientation:portrait) and (max-width:360px){.entry-place{gap:8px;letter-spacing:.13em}.entry-place:before,.entry-place:after{width:14px}}
+@media (orientation:landscape) and (max-height:540px){
+#threshold{--r:43vw;--top:-23dvh;--walk:1.4}
+.entry-arch+.entry-arch{top:-30dvh;width:92vw}
+.threshold-frame{grid-template-columns:auto auto;gap:5vw}
+.entry-portrait{width:min(51dvh,30vw)}
+.threshold-name{font-size:min(5vw,10dvh)}
+}
+/* ready: the arch opens and you walk in. Only movements that the graphics card does alone, so that they stay smooth while the room is starting */
+.entry-panel{transition:opacity .55s ease .12s}
+.threshold-frame{transition:opacity .35s ease,transform .6s var(--ease)}
+.entry-house{transition:transform 1.15s cubic-bezier(.6,0,.35,1) .28s,opacity .4s ease 1s}
+body[data-stage=ready] #threshold{visibility:hidden;pointer-events:none;transition:visibility 0s 1.45s}
+body[data-stage=ready] :is(.entry-panel,.threshold-frame){opacity:0}
+body[data-stage=ready] .threshold-frame{transform:translateY(-2%) scale(1.045)}
 body[data-stage=ready] .entry-house{transform:scale(var(--walk));opacity:0}
-@media (prefers-reduced-motion:reduce){#threshold,#threshold *{transition:none!important}#threshold{transition:opacity .3s ease,visibility 0s .3s!important}body[data-stage=ready] #threshold{opacity:0}body[data-stage=ready] :is(.entry-house,.entry-leaf.l,.entry-leaf.r,.entry-portrait){transform:none;opacity:1}}
-
-/* on a computer the menu can already be used while the studio is loading */
+/* on a computer the menu can already be used while the studio is loading. On phones there is a quiet way to the projects, when it takes long */
+#entry-skip{display:none}
 @media (orientation:landscape) and (min-width:900px) and (min-height:541px){
 body.menu-ready[data-stage=loading] .workspace-header{visibility:visible;z-index:6;animation:entry-menu .6s ease both}
 body[data-stage=loading] :is(.nav-rule,#room-button,#sip-button){display:none}
 }
+@media (max-width:899px),(max-height:540px),(orientation:portrait){
+body[data-stage=loading] #entry-skip{position:fixed;z-index:6;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translate(-50%);display:grid;place-items:center;min-height:44px;padding:0 16px;font:500 14px/1.2 var(--font-ui);color:var(--cobalt);white-space:nowrap;text-underline-offset:4px;visibility:hidden;animation:entry-skip .8s ease 8s both}
+}
 @keyframes entry-menu{0%{opacity:0}}
-/* a file is missing: only the door and the message */
-body:has(#loading-panel[data-failed]) :is(.entry-copy,.entry-portrait){opacity:0}
+@keyframes entry-skip{0%{opacity:0;visibility:hidden}1%{visibility:visible}to{opacity:1;visibility:visible}}
+/* a file is missing: only the wall and the message */
+body:has(#loading-panel[data-failed]) :is(.threshold-frame,#entry-skip){opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#threshold,#threshold *{transition:none!important}body[data-stage=ready] #threshold{opacity:0;transition:opacity .3s ease,visibility 0s .3s!important}body[data-stage=ready] :is(.entry-house,.threshold-frame){transform:none;opacity:1}}
