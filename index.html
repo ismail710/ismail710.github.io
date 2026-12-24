@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="./phone-tour.css">
     <link rel="stylesheet" href="./assets/projects/case-studies/case-studies.css">
     <link rel="stylesheet" href="./projects.css">
-    <link rel="stylesheet" href="./studio-play.css">
+    <link rel="stylesheet" href="./studio-play.css?v=20261224">
     <link rel="preload" href="./assets/models/office_desk_with_drawers.glb" as="fetch" crossorigin>
     <link rel="preload" href="./assets/models/Walnut.glb" as="fetch" crossorigin>
     <link rel="preload" href="./assets/models/macbook_pro_14-inch_m5.glb" as="fetch" crossorigin>
@@ -24,7 +24,7 @@
     <link rel="modulepreload" href="./page-shell.js">
     <link rel="modulepreload" href="./chunks/chunk-KGAMH3ZY.js">
     <link rel="modulepreload" href="./chunks/chunk-VC46IEJQ.js">
-    <link rel="modulepreload" href="./script.js">
+    <link rel="modulepreload" href="./script.js?v=20261224">
     <link rel="modulepreload" href="./chunks/chunk-L676HEDH.js">
     <link rel="modulepreload" href="./chunks/chunk-DGVZHDIP.js">
     <link rel="modulepreload" href="./chunks/chunk-VRH6WTFU.js">
@@ -128,29 +128,21 @@
             <button type="button" data-about>About me</button>
             <button type="button" data-close aria-label="Close laptop">&times;</button>
         </header>
-        <section class="phone-player" aria-label="Music">
-            <button type="button" data-open-songs aria-haspopup="dialog">
+        <section class="phone-player" aria-label="Spotify">
+            <button type="button" data-open-songs aria-haspopup="dialog" title="Choose a song">
                 <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1ed760"/><path d="M8 14q13-4 24 2M9 20q12-3 21 2M10 26q11-3 18 2" stroke="#121212" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
-                <span class="phone-track"><strong>Spotify picks</strong><small data-pick></small></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4v16l13-8Z"/></svg>
+                <span class="phone-track"><strong data-track aria-live="polite">Spotify</strong><small data-artist></small></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
             </button>
-            <button type="button" data-radio aria-expanded="false" aria-controls="local-radio">Radio</button>
+            <button type="button" data-music aria-label="Play music" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9Z"/><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
+            <button type="button" data-track-step="1" aria-label="Next song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5h3v14h-3zM4 5v14l12-7z"/></svg></button>
         </section>
         <div class="studio-scene" aria-hidden="true"></div>
-        <section id="local-radio" hidden aria-label="Studio radio">
-            <div class="phone-track"><strong data-track aria-live="polite"></strong><small>Studio radio &middot; Local music</small></div>
-            <div class="phone-transport">
-                <button type="button" data-track-step="-1" aria-label="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h3v14H4zM20 5v14L8 12z"/></svg></button>
-                <button type="button" data-music aria-label="Play music" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9Z"/><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
-                <button type="button" data-track-step="1" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5h3v14h-3zM4 5v14l12-7z"/></svg></button>
-            </div>
-            <button type="button" data-open-audio>Open MP3</button>
-        </section>
         <section class="phone-explorer" aria-label="File Explorer">
             <div class="phone-path"><strong><svg viewBox="0 0 24 20" aria-hidden="true"><path fill="#da941d" d="M1 1h9l3 3h10v15H1Z"/><path fill="#ffcb55" d="M0 7h24l-2 12H2Z"/></svg>Pinned projects</strong><button type="button" data-projects>View all &rsaquo;</button></div>
             <div data-featured></div>
         </section>
-        <button type="button" data-play><span aria-hidden="true">&lt;/&gt;</span> Pancake Sort <b>Play &#9656;</b></button>
+        <button type="button" data-play><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="6.5" cy="26" r="2.6" fill="#9aa5ba"/><circle cx="33.5" cy="26" r="2.6" fill="#9aa5ba"/><path d="M8 35v-9a12 12 0 0 1 24 0v9z" fill="#4a70f0"/><path d="M26 35q3-11-3-20.6A12 12 0 0 1 32 26v9z" fill="#2f4fc0"/><path d="M12 15.5l2-10q6-2.5 12 0l2 10q-8-3.1-16 0z" fill="#d8402f"/><path d="M20 4.4q8-.4 10 6.1" stroke="#ffd166" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="30.2" cy="11.4" r="1.7" fill="#ffd166"/><circle cx="15.2" cy="25" r="4.7" fill="#16203a"/><circle cx="24.8" cy="25" r="4.7" fill="#16203a"/><circle cx="15.2" cy="25" r="3.6" fill="#fff6dd"/><circle cx="24.8" cy="25" r="3.6" fill="#fff6dd"/><circle cx="15.9" cy="25.4" r="1.8" fill="#16203a"/><circle cx="25.5" cy="25.4" r="1.8" fill="#16203a"/></svg><span class="phone-track"><strong>Tin Bot Arena</strong><small>Eight tiny coding challenges</small></span><b>Play &#9656;</b></button>
     </dialog>
     <dialog id="record-shelf" class="studio-window" aria-labelledby="picks-title">
         <header><h2 id="picks-title">Spotify picks</h2><button type="button" data-close aria-label="Close Spotify picks">&times;</button></header>
@@ -160,22 +152,8 @@
             <a target="_blank" rel="noopener noreferrer"></a>
         </div>
     </dialog>
-    <dialog id="byte-run" class="studio-window" aria-labelledby="byte-title" aria-describedby="sort-help">
-        <header><h2 id="byte-title">Pancake Sort</h2><button type="button" data-close aria-label="Close game">×</button></header>
-        <section>
-            <div class="run-board">
-                <canvas width="960" height="696" role="img" aria-label="Pancakes from top to bottom"></canvas>
-            </div>
-            <div class="run-tools">
-                <span data-score></span>
-                <output id="sort-help" aria-live="polite" aria-atomic="true"></output>
-                <div class="run-actions">
-                    <button type="button" data-undo aria-keyshortcuts="U">Undo</button>
-                    <button type="button" data-hint aria-keyshortcuts="H">Hint</button>
-                    <button type="button" data-restart>Reset</button>
-                </div>
-            </div>
-        </section>
+    <dialog id="tin-bot-arena" class="studio-window" aria-labelledby="tin-bot-title">
+        <header><h2 id="tin-bot-title"><svg viewBox="0 0 40 40" width="28" height="28" aria-hidden="true"><circle cx="6.5" cy="26" r="2.6" fill="#9aa5ba"/><circle cx="33.5" cy="26" r="2.6" fill="#9aa5ba"/><path d="M8 35v-9a12 12 0 0 1 24 0v9z" fill="#4a70f0"/><path d="M26 35q3-11-3-20.6A12 12 0 0 1 32 26v9z" fill="#2f4fc0"/><path d="M12 15.5l2-10q6-2.5 12 0l2 10q-8-3.1-16 0z" fill="#d8402f"/><path d="M20 4.4q8-.4 10 6.1" stroke="#ffd166" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="30.2" cy="11.4" r="1.7" fill="#ffd166"/><circle cx="15.2" cy="25" r="4.7" fill="#16203a"/><circle cx="24.8" cy="25" r="4.7" fill="#16203a"/><circle cx="15.2" cy="25" r="3.6" fill="#fff6dd"/><circle cx="24.8" cy="25" r="3.6" fill="#fff6dd"/><circle cx="15.9" cy="25.4" r="1.8" fill="#16203a"/><circle cx="25.5" cy="25.4" r="1.8" fill="#16203a"/></svg>Tin Bot Arena</h2><button type="button" data-close aria-label="Close game">&times;</button></header>
     </dialog>
     <dialog id="wall-panel" aria-label="Color the white wall panel">
         <div class="relief-layout">
@@ -275,7 +253,6 @@
         <p id="loading-error"></p>
         <div id="loading-recovery" hidden>
             <a class="primary-button" id="project-fallback" href="./projects.html">Browse projects</a>
-                <a class="secondary-button" href="./Byte-Run.html">Play Pancake Sort</a>
             <a class="primary-button" href="./">Reload the studio</a>
             <a class="secondary-button" href="./assets/documents/Ismail-Moussaoui-CV.pdf" target="_blank" rel="noopener">Open the CV (PDF)</a>
         </div>
@@ -316,7 +293,7 @@
             const { showRoomError } = await import('./page-shell.js');
             status.textContent = 'Starting the 3D renderer…';
             try {
-                await import('./script.js');
+                await import('./script.js?v=20261224');
             } catch (error) {
                 showRoomError(error);
             }
