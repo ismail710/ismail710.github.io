@@ -1,14 +1,13 @@
-// Tin Bot Arena: the shared ranking. There is no account and no server of our own: a score is a small signed note that several public
-// Nostr relays keep. A player gets a key on their first visit, and that key is the only thing that identifies them.
+// The shared ranking of the studio's games, Tin Bot Arena and AtlasKick. There is no account and no server of our own: a score is a small
+// signed note that several public Nostr relays keep. A player gets a key on their first visit, and that key is the only thing that
+// identifies them. Every game has its own list, the name is the same in all of them.
 // The points are counted in the player's own browser, as in any small web game, so they are good for fun and not for prizes.
 
 import { schnorr, utils, etc } from './secp256k1.js';
-import { RIVALS } from './referee.js';
-import { LOOKS } from './art.js';
 
 const RELAYS = ['wss://relay.damus.io', 'wss://relay.primal.net', 'wss://nos.lol', 'wss://offchain.pub', 'wss://nostr.mom', 'wss://relay.ditto.pub'];
-const TESTING = /^(localhost|127\.)/.test(location.hostname), APP = TESTING ? 'tin-bot-arena-test' : 'tin-bot-arena', KIND = 30078, TOP = 30;
-// To take somebody off the board, add their public key here. It is the data-key of their row.
+const TESTING = /^(localhost|127\.)/.test(location.hostname), KIND = 30078, TOP = 30;
+// To take somebody off all boards, add their public key here. It is the data-key of their row.
 const HIDDEN = new Set([]);
 
 // ---- what this browser remembers ------------------------------------------------------------------------------------------
@@ -28,12 +27,13 @@ export function rude(name) {
   return [low, plain].some(t => { const words = t.split(/[^\p{L}\p{N}]+/u), joined = words.join(''); return BAD.a.some(b => joined.includes(b)) || BAD.w.some(b => words.includes(b) || joined === b); });
 }
 
-// ---- the rows ---------------------------------------------------------------------------------------------------------------
-export const EACH = 1000, LEAST = 100, COUNT = 10;          // points for one round at most and at least, and rounds in a run
-// Four targets between the players, so that there is something to pass from the first day.
-const targets = RIVALS.map((r, i) => ({ target: true, name: r.name, look: { c: r.c, h: r.h }, score: [2500, 5000, 7000, 9000][i] }));
+// ---- one list ---------------------------------------------------------------------------------------------------------------
+// app: the name of the list. targets: rows between the players that are only there to be passed: {target, name, score}.
+// read(d): takes what a stranger's note says about a run and returns {score, ...} for the row, or null if it makes no sense.
+export function ranking({ app, targets = [], read: understand }) {
+const APP = TESTING ? app + '-test' : app, LAST = app === 'tin-bot-arena' ? 'last' : 'last.' + app;
 const found = new Map();                                    // player key -> every score we have heard of from them
-export const board = { state: 'load', rows: targets.slice().sort((a, b) => b.score - a.score), players: 0, best: 0, rank: 0, changed() {} };
+const board = { state: 'load', rows: targets.slice().sort((a, b) => b.score - a.score), players: 0, best: 0, rank: 0, changed() {} };
 
 const claims = () => { const out = []; for (const list of found.values()) { let top = null; for (const e of list) if (e.ok !== false && (!top || e.score > top.score)) top = e; if (top) out.push(top); } return out.sort((a, b) => b.score - a.score || a.at - b.at); };
 function redraw() {
@@ -60,9 +60,8 @@ async function check() {                                    // from the highest 
 
 function read(n) {                                          // a note from a relay is only text from a stranger: take nothing for granted
   if (!n || n.kind !== KIND || !HEX.test(n.id) || !HEX.test(n.pubkey) || HIDDEN.has(n.pubkey) || typeof n.content !== 'string' || n.content.length > 600 || !Array.isArray(n.tags) || !n.tags.some(t => t?.[0] === 't' && t[1] === APP)) return null;
-  let d; try { d = JSON.parse(n.content); } catch { return null; }
-  if (!d || !Array.isArray(d.p) || !d.p.length || d.p.length > COUNT || !d.p.every(p => Number.isInteger(p) && p >= LEAST && p <= EACH)) return null;
-  const name = cleanName(d.n); return { id: n.id, key: n.pubkey, note: n, name: !name || rude(name) ? 'Player' : name, look: LOOKS[d.l] || LOOKS[0], score: d.p.reduce((a, b) => a + b), time: Number.isInteger(d.t) && d.t > 0 && d.t < 36000 ? d.t : 0, at: Number(n.created_at) || 0 };
+  let d; try { d = JSON.parse(n.content); } catch { return null; } const run = d && typeof d === 'object' && understand(d); if (!run) return null;
+  const name = cleanName(d.n); return { ...run, id: n.id, key: n.pubkey, note: n, name: !name || rude(name) ? 'Player' : name, at: Number(n.created_at) || 0 };
 }
 function take(n) {
   const e = read(n); if (!e) return; const list = found.get(e.key) || []; if (list.some(x => x.id === e.id)) return;
@@ -89,22 +88,24 @@ function heal(r) {
   if (!r.ready || busy) return; const own = found.get(player) || [], list = [...claims().filter(e => e.ok).slice(0, 10), ...own.filter(e => e.score === board.best)];
   for (const e of list) if (!r.has.has(e.id) && r.sent < 3) { r.has.add(e.id); setTimeout(() => r.ready && r.ws.send(JSON.stringify(['EVENT', e.note])), 1500 * ++r.sent); }       // a few, and slowly
 }
-export function connect(changed) {
-  board.changed = changed; const old = keep.get('last'); if (old) take(old);       // my own best is on the board right away, even offline
+function connect(changed) {
+  board.changed = changed; const old = keep.get(LAST); if (old) take(old);       // my own best is on the board right away, even offline
   redraw(); relays.forEach(open); addEventListener('online', () => relays.forEach(r => { r.tries = 0; open(r); }));
 }
 
-// Puts a run on the board. points: one number for each solved round. time: seconds spent thinking. Resolves to 'saved' once a relay has it, 'later' when none can be
+// Puts a run on the board. content: what the note says, with the name in n. Resolves to 'saved' once a relay has it, 'later' when none can be
 // reached, 'old' when an earlier run was better.
-export async function save({ name, look, points, time }) {
-  if (points.reduce((a, b) => a + b, 0) <= board.best) return 'old';
-  const note = { pubkey: player, created_at: Math.floor(Date.now() / 1000), kind: KIND, tags: [['d', APP], ['t', APP]], content: JSON.stringify({ n: name, l: look, p: points, t: time }) };
+async function save(content, score) {
+  if (score <= board.best) return 'old';
+  const note = { pubkey: player, created_at: Math.floor(Date.now() / 1000), kind: KIND, tags: [['d', APP], ['t', APP]], content: JSON.stringify(content) };
   if (TESTING) note.tags.push(['expiration', String(note.created_at + 86400)]);
   note.id = await idOf(note); note.sig = hex(await schnorr.signAsync(bytes(note.id), bytes(secret)));
-  keep.set('last', note); take(note);
+  keep.set(LAST, note); take(note);
   return new Promise(done => {
     const end = r => { clearTimeout(t); waiting.delete(note.id); done(r); }, t = setTimeout(() => end('later'), 14000), again = new Set();
     waiting.set(note.id, (ok, r) => { if (ok) end('saved'); else if (!again.has(r)) { again.add(r); setTimeout(() => r.ready && r.ws.send(JSON.stringify(['EVENT', note])), 4000); } });     // too busy: ask once more
     for (const r of relays) if (r.ready) { r.has.add(note.id); r.ws.send(JSON.stringify(['EVENT', note])); } else { r.tries = 0; open(r); }
   });
+}
+return { board, connect, save };
 }

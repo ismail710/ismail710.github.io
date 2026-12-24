@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="./phone-tour.css">
     <link rel="stylesheet" href="./assets/projects/case-studies/case-studies.css">
     <link rel="stylesheet" href="./projects.css">
-    <link rel="stylesheet" href="./studio-play.css?v=20261224c">
+    <link rel="stylesheet" href="./studio-play.css?v=20261225">
     <link rel="preload" href="./assets/models/office_desk_with_drawers.glb" as="fetch" crossorigin>
     <link rel="preload" href="./assets/models/Walnut.glb" as="fetch" crossorigin>
     <link rel="preload" href="./assets/models/macbook_pro_14-inch_m5.glb" as="fetch" crossorigin>
@@ -24,7 +24,7 @@
     <link rel="modulepreload" href="./page-shell.js">
     <link rel="modulepreload" href="./chunks/chunk-KGAMH3ZY.js">
     <link rel="modulepreload" href="./chunks/chunk-VC46IEJQ.js">
-    <link rel="modulepreload" href="./script.js?v=20261224c">
+    <link rel="modulepreload" href="./script.js?v=20261225">
     <link rel="modulepreload" href="./chunks/chunk-L676HEDH.js">
     <link rel="modulepreload" href="./chunks/chunk-DGVZHDIP.js">
     <link rel="modulepreload" href="./chunks/chunk-VRH6WTFU.js">
@@ -174,38 +174,33 @@
             </div>
         </div>
     </dialog>
-    <dialog id="kick-game" aria-label="AtlasKick penalty challenge" aria-describedby="kick-help" data-score-url="/api/atlaskick">
+    <dialog id="kick-game" aria-label="AtlasKick quick shots">
         <header>
             <button data-project-link type="button" aria-label="View the AtlasKick project" title="View AtlasKick project"><img src="./assets/projects/identity/atlaskick-mark.png" width="32" height="32" alt=""></button>
-            <span class="kick-stat">Shot <strong data-attempt>1/10</strong></span>
             <span class="kick-stat">Score <strong data-score>0</strong></span>
-            <span class="kick-stat">Best <strong data-best>0</strong></span>
-            <button type="button" data-board aria-label="High scores" title="High scores">
+            <span class="kick-stat">Combo <strong data-combo>&times;1</strong></span>
+            <span class="kick-stat">Lives <strong data-lives role="img" aria-label="3 lives"><i></i><i></i><i></i></strong></span>
+            <button type="button" data-board aria-label="Pause and see the high scores" title="High scores">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v5c0 5-3 8-6 8s-6-3-6-8zM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 4v5m-5 0h10"/></svg>
             </button>
-            <button type="button" data-exit aria-label="Return to the room">×</button>
-            <span class="kick-clock" hidden><i></i></span>
+            <button type="button" data-exit aria-label="Return to the room">&times;</button>
         </header>
-        <footer>
-            <div><output aria-live="polite">Hit the target</output>
-            <small id="kick-help">Tap to shoot or drag to aim</small></div>
-            <button data-kick type="button" autofocus>Kick</button>
-        </footer>
+        <output class="kick-say" aria-live="polite"></output>
         <section class="kick-board" hidden aria-labelledby="board-title">
             <div class="kick-head">
                 <span>AtlasKick</span>
-                <button data-return type="button" aria-label="Close scoreboard">×</button>
+                <button data-return type="button" aria-label="Close scoreboard">&times;</button>
             </div>
             <div class="kick-results">
                 <div>
-                    <h2 id="board-title" tabindex="-1">High scores</h2>
+                    <h2 id="board-title" tabindex="-1">Quick shots</h2>
                     <p data-summary></p>
                     <form data-submit hidden>
-                        <label for="kick-name">Public nickname</label>
-                        <div><input id="kick-name" name="name" required maxlength="12" minlength="2" placeholder="2–12 letters or digits" autocomplete="off" autocapitalize="characters" spellcheck="false" pattern="[A-Za-z0-9_]{2,12}"><button type="submit">Post score</button></div>
+                        <label for="kick-name">Your name</label>
+                        <div><input id="kick-name" name="name" maxlength="14" autocomplete="nickname" autocapitalize="words" spellcheck="false" enterkeyhint="done"><button type="submit">Save score</button></div>
                     </form>
                     <p class="kick-status" role="status"></p>
-                    <button type="button" data-continue>Resume</button>
+                    <button type="button" data-continue>Continue</button>
                     <button type="button" data-room>Back to room</button>
                 </div>
                 <div class="kick-leaders">
@@ -293,7 +288,7 @@
             const { showRoomError } = await import('./page-shell.js');
             status.textContent = 'Starting the 3D renderer…';
             try {
-                await import('./script.js?v=20261224c');
+                await import('./script.js?v=20261225');
             } catch (error) {
                 showRoomError(error);
             }

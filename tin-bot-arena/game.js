@@ -7,7 +7,14 @@ import { Program } from './runner.js';
 import { LOOKS, face } from './art.js';
 import { RIVALS } from './referee.js';
 import { rest, play, fit, colours, hear } from './mat.js';
-import { board, connect, save, cleanName, rude, keep, EACH, LEAST, COUNT } from './scores.js';
+import { ranking, cleanName, rude, keep } from './scores.js';
+
+const EACH = 1000, LEAST = 100, COUNT = 10;                  // points for one round at most and at least, and rounds in a run
+const { board, connect, save: putUp } = ranking({
+    app: 'tin-bot-arena', targets: RIVALS.map((r, i) => ({ target: true, name: r.name, look: { c: r.c, h: r.h }, score: [2500, 5000, 7000, 9000][i] })),
+    read: d => Array.isArray(d.p) && d.p.length && d.p.length <= COUNT && d.p.every(p => Number.isInteger(p) && p >= LEAST && p <= EACH) ? { score: d.p.reduce((a, b) => a + b), look: LOOKS[d.l] || LOOKS[0], time: Number.isInteger(d.t) && d.t > 0 && d.t < 36000 ? d.t : 0 } : null,
+});
+const save = ({ name, look, points, time }) => putUp({ n: name, l: look, p: points, t: time }, points.reduce((a, b) => a + b, 0));
 
 const $ = id => document.getElementById(id), body = document.body, still = matchMedia('(prefers-reduced-motion: reduce)'), touch = matchMedia('(hover: none)').matches;
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), put = (el, html) => { if (el.was !== html) el.innerHTML = el.was = html; }, num = n => n.toLocaleString('en-US'), nap = ms => new Promise(r => setTimeout(r, ms)), clock = s => `${Math.floor(s / 60)}:${String(Math.round(s) % 60).padStart(2, '0')}`;
