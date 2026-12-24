@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="./phone-tour.css">
     <link rel="stylesheet" href="./assets/projects/case-studies/case-studies.css">
     <link rel="stylesheet" href="./projects.css">
-    <link rel="stylesheet" href="./studio-play.css?v=20261225">
+    <link rel="stylesheet" href="./studio-play.css?v=20261225b">
     <link rel="preload" href="./assets/models/office_desk_with_drawers.glb" as="fetch" crossorigin>
     <link rel="preload" href="./assets/models/Walnut.glb" as="fetch" crossorigin>
     <link rel="preload" href="./assets/models/macbook_pro_14-inch_m5.glb" as="fetch" crossorigin>
@@ -24,7 +24,7 @@
     <link rel="modulepreload" href="./page-shell.js">
     <link rel="modulepreload" href="./chunks/chunk-KGAMH3ZY.js">
     <link rel="modulepreload" href="./chunks/chunk-VC46IEJQ.js">
-    <link rel="modulepreload" href="./script.js?v=20261225">
+    <link rel="modulepreload" href="./script.js?v=20261225b">
     <link rel="modulepreload" href="./chunks/chunk-L676HEDH.js">
     <link rel="modulepreload" href="./chunks/chunk-DGVZHDIP.js">
     <link rel="modulepreload" href="./chunks/chunk-VRH6WTFU.js">
@@ -174,7 +174,7 @@
             </div>
         </div>
     </dialog>
-    <dialog id="kick-game" aria-label="AtlasKick quick shots">
+    <dialog id="kick-game" aria-label="AtlasKick knock-out">
         <header>
             <button data-project-link type="button" aria-label="View the AtlasKick project" title="View AtlasKick project"><img src="./assets/projects/identity/atlaskick-mark.png" width="32" height="32" alt=""></button>
             <span class="kick-stat">Score <strong data-score>0</strong></span>
@@ -193,7 +193,7 @@
             </div>
             <div class="kick-results">
                 <div>
-                    <h2 id="board-title" tabindex="-1">Quick shots</h2>
+                    <h2 id="board-title" tabindex="-1">Knock-out</h2>
                     <p data-summary></p>
                     <form data-submit hidden>
                         <label for="kick-name">Your name</label>
@@ -288,7 +288,7 @@
             const { showRoomError } = await import('./page-shell.js');
             status.textContent = 'Starting the 3D renderer…';
             try {
-                await import('./script.js?v=20261225');
+                await import('./script.js?v=20261225b');
             } catch (error) {
                 showRoomError(error);
             }
