@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="./phone-tour.css">
     <link rel="stylesheet" href="./assets/projects/case-studies/case-studies.css">
     <link rel="stylesheet" href="./projects.css">
-    <link rel="stylesheet" href="./studio-play.css?v=20261225d">
+    <link rel="stylesheet" href="./studio-play.css?v=20261225e">
     <link rel="preload" href="./assets/models/office_desk_with_drawers.glb" as="fetch" crossorigin>
     <link rel="preload" href="./assets/models/Walnut.glb" as="fetch" crossorigin>
     <link rel="preload" href="./assets/models/macbook_pro_14-inch_m5.glb" as="fetch" crossorigin>
@@ -24,7 +24,7 @@
     <link rel="modulepreload" href="./page-shell.js">
     <link rel="modulepreload" href="./chunks/chunk-KGAMH3ZY.js">
     <link rel="modulepreload" href="./chunks/chunk-VC46IEJQ.js">
-    <link rel="modulepreload" href="./script.js?v=20261225d">
+    <link rel="modulepreload" href="./script.js?v=20261225e">
     <link rel="modulepreload" href="./chunks/chunk-L676HEDH.js">
     <link rel="modulepreload" href="./chunks/chunk-DGVZHDIP.js">
     <link rel="modulepreload" href="./chunks/chunk-VRH6WTFU.js">
@@ -45,16 +45,6 @@
                 <p class="threshold-role">Software &amp; AI Engineer</p>
                 <div class="entry-status">Opening the studio <span id="entry-percent">0%</span></div>
             </div>
-            <div class="entry-rotate">
-                <svg viewBox="0 0 80 80" fill="none">
-                    <path d="M10 42a30 30 0 0 1 26-32m-8-5 8 5-6 8m40 20a30 30 0 0 1-26 32m8 5-8-5 6-8"/>
-                    <g class="rotate-device">
-                        <rect x="27" y="16" width="26" height="48" rx="5"/>
-                        <path d="M37 21h6m-7 38h8"/>
-                    </g>
-                </svg>
-                <span>Rotate your phone<small>for a wider view</small></span>
-            </div>
         </div>
     </div>
     <div class="room-vignette" aria-hidden="true"></div>
@@ -70,7 +60,7 @@
             <button id="skills-button" class="nav-button" type="button">Skills</button>
             <button id="projects-button" class="nav-button is-primary" type="button">Projects</button>
             <span class="nav-rule" aria-hidden="true"></span>
-            <button id="room-button" class="nav-button with-icon" type="button">Reset view</button>
+            <button id="room-button" class="nav-button with-icon" type="button" title="Reset view">Reset view</button>
             <button id="sip-button" class="nav-button with-icon" type="button" aria-label="Take a sip" hidden></button>
         </nav>
     </header>
@@ -288,7 +278,7 @@
             const { showRoomError } = await import('./page-shell.js');
             status.textContent = 'Starting the 3D renderer…';
             try {
-                await import('./script.js?v=20261225d');
+                await import('./script.js?v=20261225e');
             } catch (error) {
                 showRoomError(error);
             }
