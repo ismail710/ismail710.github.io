@@ -136,7 +136,37 @@ function Cu(e,t,o,n){let a=stackTourWall(t),i={wall:a?[Ve(-3.07,1.856,-2.81),Ve(
     // Three resets the drawing buffer on setSize, even for identical dimensions.
     const size=e.getSize(new Qe);
     if(V!==size.x||ee!==size.y)e.setSize(V,ee,false);
-    let bt=u.offsetHeight&&window.getComputedStyle(u).position==="absolute"?Math.max(0,ee-u.offsetTop):0,Ro=Math.max(ee*.64,ee-bt);if(q=te?_.readingFrame(V/Ro,38,Math.min(.22,60/Ro)):Cu(se().id,V/Ro,_,W),ho(stackTourWall(V/Ro)),n.enabled=!1,o.fov=q.fov,bt?o.setViewOffset(V,Ro,0,0,V,ee):(o.aspect=V/ee,o.clearViewOffset()),oe=je=0,N=null,F=null,L&&!v.matches){let ws=o.position.clone(),wf=n.target.clone(),Tr=ws.clone().lerp(q.position,.5);Tr.y+=L==="inspect"?.18:.78,L==="travel"&&(Tr.z+=.48),F={path:new $s(ws,Tr,q.position),aim:wf,time:performance.now(),duration:L==="inspect"?280:420}}w.hidden=!!F,Te=!0,Y(performance.now()),L&&!F&&(Yd=0),document.querySelector("dialog[open]")&&!document.body.matches(".playing-kick,.coloring-wall")&&e.render(t,o)}function Y(L){if(F){let V=Z.clamp((L-F.time)/F.duration,0,1),ee=V*V*(3-2*V);F.path.getPoint(ee,o.position),n.target.lerpVectors(F.aim,q.target,ee),V===1&&(F=null,w.hidden=!1)}else if(Te)n.target.copy(q.target),z.setFromVector3(o.position.subVectors(q.position,q.target)),z.theta+=oe,z.phi=Z.clamp(z.phi+je,.12,1.61),o.position.setFromSpherical(z).add(q.target);else return;o.lookAt(n.target),o.updateMatrixWorld(),F||Lt(),Te=!1}function ie(L){C&&(S=le(L),W=null,te=!1,fe(),lt("travel"))}function Ke(){if(!M)return!1;if(y.matches){let L=!C;return C=!0,Et(),document.body.classList.add("tour-mode"),u.hidden=b.hidden=!1,L&&fe(),lt(),!0}return C&&(C=!1,F=N=W=null,te=!1,u.hidden=b.hidden=!0,document.body.classList.remove("tour-mode"),document.body.style.removeProperty("--studio-width"),document.body.style.removeProperty("--studio-height"),document.body.style.removeProperty("--studio-left"),document.body.style.removeProperty("--studio-top"),o.clearViewOffset(),ho(!1),g.setAttribute("aria-label",E),r()),!1}let D=()=>d(J.get("resume"));(ms=document.querySelector(".tour-cv"))==null||ms.addEventListener("click",D),p("tour-more").onclick=()=>(W||se()).open(),p("tour-certificates").onclick=()=>a.showCertifications(),p("tour-play").onclick=l,p("tour-color").onclick=()=>{R(!1),f()},p("tour-write").onclick=s,p("tour-laptop").onclick=m;function U(){!C||se().id!=="story"||(c(),!te&&(te=!0,fe(),lt("inspect")))}
+    let bt=u.offsetHeight&&window.getComputedStyle(u).position==="absolute"?Math.max(0,ee-u.offsetTop):0,Ro=Math.max(ee*.64,ee-bt);if(q=te?_.readingFrame(V/Ro,38,Math.min(.22,60/Ro)):Cu(se().id,V/Ro,_,W),ho(stackTourWall(V/Ro)),n.enabled=!1,o.fov=q.fov,bt?o.setViewOffset(V,Ro,0,0,V,ee):(o.aspect=V/ee,o.clearViewOffset()),oe=je=0,N=null,F=null,L&&!v.matches){
+        const start = o.position.clone();
+        const distance = start.distanceTo(q.position);
+        const inspect = L === "inspect";
+        const control = start.clone().lerp(q.position, .5);
+        // Keep the arc low for nearby objects, with room to clear the desk on longer trips.
+        const arc = Math.min(1, distance / (inspect ? 1 : 2.5));
+        control.y += (inspect ? .18 : .78) * arc;
+        if (!inspect) control.z += .48 * arc;
+        const path = new $s(start, control, q.position);
+        path.arcLengthDivisions = 32;
+        F = {
+            path, aim: n.target.clone(), time: performance.now(),
+            duration: inspect ? 340 : Z.clamp(490 + 22 * distance, 510, 610)
+        };
+    }w.hidden=!!F,Te=!0,Y(performance.now()),L&&!F&&(Yd=0),document.querySelector("dialog[open]")&&!document.body.matches(".playing-kick,.coloring-wall")&&e.render(t,o)}
+// Ramp speed up and down smoothly, with a steady middle third.
+function tourProgress(t) {
+    const phase = Math.min(t, 1 - t);
+    const u = Math.min(1, phase * 3);
+    const progress = phase < 1/3 ? .5 * u ** 3 * (1 - .5 * u) : 1.5 * phase - .25;
+    return t < .5 ? progress : 1 - progress;
+}
+function Y(L){if(F){
+    const t = Z.clamp((L - F.time) / F.duration, 0, 1);
+    const progress = tourProgress(t);
+    // Measure progress along the curve so its bends do not change camera speed.
+    F.path.getPointAt(progress, o.position);
+    n.target.lerpVectors(F.aim, q.target, progress);
+    if (t === 1) { F = null; w.hidden = false; }
+}else if(Te)n.target.copy(q.target),z.setFromVector3(o.position.subVectors(q.position,q.target)),z.theta+=oe,z.phi=Z.clamp(z.phi+je,.12,1.61),o.position.setFromSpherical(z).add(q.target);else return;o.lookAt(n.target),o.updateMatrixWorld(),F||Lt(),Te=!1}function ie(L){C&&(S=le(L),W=null,te=!1,fe(),lt("travel"))}function Ke(){if(!M)return!1;if(y.matches){let L=!C;return C=!0,Et(),document.body.classList.add("tour-mode"),u.hidden=b.hidden=!1,L&&fe(),lt(),!0}return C&&(C=!1,F=N=W=null,te=!1,u.hidden=b.hidden=!0,document.body.classList.remove("tour-mode"),document.body.style.removeProperty("--studio-width"),document.body.style.removeProperty("--studio-height"),document.body.style.removeProperty("--studio-left"),document.body.style.removeProperty("--studio-top"),o.clearViewOffset(),ho(!1),g.setAttribute("aria-label",E),r()),!1}let D=()=>d(J.get("resume"));(ms=document.querySelector(".tour-cv"))==null||ms.addEventListener("click",D),p("tour-more").onclick=()=>(W||se()).open(),p("tour-certificates").onclick=()=>a.showCertifications(),p("tour-play").onclick=l,p("tour-color").onclick=()=>{R(!1),f()},p("tour-write").onclick=s,p("tour-laptop").onclick=m;function U(){!C||se().id!=="story"||(c(),!te&&(te=!0,fe(),lt("inspect")))}
 function bindTourArrow(button, direction) {
     // A tap following a swipe can arrive without a compatibility click.
     let start, handledTouch = false;
