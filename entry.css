@@ -51,17 +51,16 @@ body[data-stage=ready] #threshold{visibility:hidden;pointer-events:none;transiti
 body[data-stage=ready] :is(.entry-panel,.threshold-frame){opacity:0}
 body[data-stage=ready] .threshold-frame{transform:translateY(-2%) scale(1.045)}
 body[data-stage=ready] .entry-house{transform:scale(var(--walk));opacity:0}
-/* on a computer the menu can already be used while the studio is loading. On phones there is a quiet way to the projects, when it takes long */
+/* Keep the project gallery available throughout loading. */
 #entry-skip{display:none}
 @media (orientation:landscape) and (min-width:900px) and (min-height:541px){
 body.menu-ready[data-stage=loading] .workspace-header{visibility:visible;z-index:6;animation:entry-menu .6s ease both}
 body[data-stage=loading] :is(.nav-rule,#room-button,#sip-button){display:none}
 }
-@media (max-width:899px),(max-height:540px),(orientation:portrait){
-body[data-stage=loading] #entry-skip{position:fixed;z-index:6;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translate(-50%);display:grid;place-items:center;min-height:44px;padding:0 16px;font:500 14px/1.2 var(--font-ui);color:var(--cobalt);white-space:nowrap;text-underline-offset:4px;visibility:hidden;animation:entry-skip .8s ease 8s both}
-}
+body[data-stage=loading] #entry-skip{position:fixed;z-index:6;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translate(-50%);display:grid;place-items:center;min-height:44px;padding:0 16px;font:500 14px/1.2 var(--font-ui);color:var(--cobalt);white-space:nowrap;text-underline-offset:4px;animation:entry-skip .35s ease both}
 @keyframes entry-menu{0%{opacity:0}}
 @keyframes entry-skip{0%{opacity:0;visibility:hidden}1%{visibility:visible}to{opacity:1;visibility:visible}}
+@media (prefers-reduced-motion:reduce){body[data-stage=loading] #entry-skip{animation:none}}
 /* a file is missing: only the wall and the message */
 body:has(#loading-panel[data-failed]) :is(.threshold-frame,#entry-skip){opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){#threshold,#threshold *{transition:none!important}body[data-stage=ready] #threshold{opacity:0;transition:opacity .3s ease,visibility 0s .3s!important}body[data-stage=ready] :is(.entry-house,.threshold-frame){transform:none;opacity:1}}
